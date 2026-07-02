@@ -59,6 +59,12 @@ Before writing ANY copy, internalize these non-negotiable truths:
 - **"Contractor" is banned in marketing copy.** The audience is the *subtrades* — the crews and owner-operators who do the work — not the general contractors who hire them. Approved terms: subtrades, blue collars, owner-operators, the trades, crews, business owners. Applies to every public-facing surface: ops-site, try-ops, ads, App Store copy.
 - **Never lead with "AI."** Describe the behavior, or say "intelligent." The approved roadmap line is "supercharging your workflows with AI." (Internal docs and code may say AI/LLM freely — this rule is about public-facing copy only.)
 
+### Two Copy Registers
+
+- **Product / app copy** (UI labels, empty states, errors, onboarding, push notifications): serious, confident, SpaceX-register terse. Understated conviction — "hell. yeah.", never "Hell yeah!". This is the restrained end of the voice.
+- **Long-form marketing copy** (blog posts, landing-page long copy, email sequences, social): the same foundation, blended with **Sam Parr's style, pace, and tempo** — punchy short sentences, conversational momentum, story-driven hooks. Reference draft: `OPS-Social-Parr-Style-Drafts.md` at the OPS project root.
+- Internal docs are exempt from both registers.
+
 ### Quick Voice Check (DO vs DON'T)
 
 **Headlines:**
