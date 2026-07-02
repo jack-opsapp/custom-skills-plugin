@@ -25,7 +25,7 @@ Before writing ANY copy, internalize these non-negotiable truths:
 - **Origin**: Built by a contractor who scaled a deck & railing business from $0 to $1.6M in 4 years
 - **Problem solved**: Existing software (Jobber, ServiceTitan, Housecall Pro) was too complicated - crews refused to use it
 - **Differentiator**: No training required. Crew opens it, sees their jobs, knows what to do
-- **Audience**: Trade contractors running 1-10 person crews (residential construction, HVAC, painting, landscaping, plumbing, electrical, deck & rail)
+- **Audience**: Subtrades and owner-operators running 1-10 person crews — the people who do the work, not the GCs who hire them (residential construction, HVAC, painting, landscaping, plumbing, electrical, deck & rail). In copy, call them subtrades / crews / owner-operators / the trades — never "contractors" (see Banned Terms & Framing)
 - **Tagline**: "Built by trades, for trades."
 - **Price point**: Free trial, then tiered by crew size. All features included at every tier.
 
@@ -51,6 +51,13 @@ Before writing ANY copy, internalize these non-negotiable truths:
 - Emojis in primary copy (acceptable in social only, sparingly)
 - Talking down to the reader
 - Over-promising
+- The word "contractor" in marketing copy (the audience is the subtrades — see Banned Terms & Framing below)
+- Leading with "AI" (describe the behavior, or say "intelligent" — see Banned Terms & Framing below)
+
+### Banned Terms & Framing (brand-critical)
+
+- **"Contractor" is banned in marketing copy.** The audience is the *subtrades* — the crews and owner-operators who do the work — not the general contractors who hire them. Approved terms: subtrades, blue collars, owner-operators, the trades, crews, business owners. Applies to every public-facing surface: ops-site, try-ops, ads, App Store copy.
+- **Never lead with "AI."** Describe the behavior, or say "intelligent." The approved roadmap line is "supercharging your workflows with AI." (Internal docs and code may say AI/LLM freely — this rule is about public-facing copy only.)
 
 ### Quick Voice Check (DO vs DON'T)
 
