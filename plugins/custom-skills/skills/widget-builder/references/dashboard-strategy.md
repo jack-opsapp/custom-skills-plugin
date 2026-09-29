@@ -25,9 +25,18 @@ Widgets render skeletons immediately, hydrate within 1-2s. No layout shift after
 Every computation must be verifiable. Tooltips show underlying numbers, not just derived metrics.
 
 ### 6. Role-Based Defaults
-- **Owner:** Revenue, profit, pipeline, cash, action required (strategic)
-- **Office:** Schedule, tasks, invoices, estimates, follow-ups (tactical)
-- **Crew:** My tasks today, team status (operational, minimal)
+The starting layouts live in `getDefaultWidgetInstances()` (`src/lib/utils/widget-defaults.ts`) — four of them:
+- **Owner:** Revenue, profit, win rate, backlog, pipeline, receivables, crew, action required, activity (strategic)
+- **Admin:** Tasks, team schedule, action required, crew, estimates, invoices, activity, client attention, notifications (tactical)
+- **Operator:** Tasks, crew board, team schedule, action required, activity (dispatch)
+- **Crew:** My tasks, my schedule today, tasks due today (operational, minimal)
+
+**Which layout a user starts with** comes from their permission-system role:
+- The account holder → Owner layout.
+- Preset roles map to their own layout — Owner, Admin, Operator, Crew — with **Office → Admin layout** and **Unassigned → Crew layout**.
+- A custom role falls back to the legacy `users.role`.
+- The role layout is applied only when the user has **no saved layout**. It never overwrites an arrangement the user made.
+- **Reset to defaults** returns the dashboard to that role's layout.
 
 ### 7. Benchmarks Give Context
 Show actuals against targets where benchmarks exist:
@@ -53,7 +62,7 @@ OPS: Simple enough to scan in 2 minutes, actionable enough to drive decisions, r
 
 ## Color for Data Visualization
 
-**Problem:** Raw error color `#93321A` is too heavy for chart fills. It was designed for tiny status badges, not chart segments representing 13 overdue tasks.
+**Problem:** Full-strength negative colour is too heavy for large chart fills, and brick (`#93321A` — `WT.destructive` / `WT.overdue`) is heavier still. DESIGN.md §3 reserves brick for destructive borders and dots (and the 90d+ step of the A/R aging ramp), never text and never a chart segment representing 13 overdue tasks. `WT.error` is rose (`#B58289`).
 
 **Solution — severity tiers, not binary pass/fail:**
 
@@ -64,7 +73,7 @@ OPS: Simple enough to scan in 2 minutes, actionable enough to drive decisions, r
 | Background tint | 10-15% opacity |
 | Threshold line | Dashed, 40% opacity |
 
-Never use raw error color as a chart fill. Reserve for badges and critical alerts only.
+Never use full-strength error colour as a chart fill — use `WT.errorMuted` (rose at 70%). Reserve brick for status dots and destructive borders; error text uses rose (`WT.error` / `text-status-error`), and any mark colour that reaches text goes through `textColorFor()`. Series with no meaning take the neutral `seriesColor(index)` ramp, never a rainbow.
 
 ## Dashboard Composition
 
@@ -82,5 +91,5 @@ Never use raw error color as a chart fill. Reserve for badges and critical alert
 ### Empty States
 - Show "$0" or "0" as real values — zero is data
 - Constructive subtitle: "No payments received" not "No data"
-- At SM+: call-to-action ("Create your first invoice")
+- At SM+: call-to-action (`NEW INVOICE` — a terse verb, never "Create your first invoice"; DESIGN.md §2)
 - Never a floating icon in empty space

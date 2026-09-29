@@ -4,13 +4,13 @@ Optional reference. Load when working on default widget selection, setup flow, o
 
 ## How It Works
 
-During web onboarding, users answer 13 "starfield" questions. Answers feed a tag-based scoring system that determines which widgets appear on their dashboard and in what order.
+During web onboarding, users answer up to 14 "starfield" questions (Q1–Q13 feed widget scoring; Q14 `weather` does not). Answers feed a tag-based scoring system that determines which widgets appear on their dashboard and in what order.
 
 **Source files:**
-- `OPS-Web/src/stores/setup-store.ts` — questions + state
-- `OPS-Web/src/lib/utils/widget-defaults.ts` — scoring logic
+- `ops-web/src/stores/setup-store.ts` — questions + state
+- `ops-web/src/lib/utils/widget-defaults.ts` — scoring logic
 
-## Widget Tags (7 total)
+## Widget Tags (8 total)
 
 | Tag | Domain |
 |-----|--------|
@@ -45,7 +45,7 @@ During web onboarding, users answer 13 "starfield" questions. Answers feed a tag
 
 ## Inference for Unanswered Questions
 
-Minimum 4 of 13 questions required. For unanswered:
+Minimum 4 answers required (`MIN_STARFIELD_ANSWERS` in `src/app/(onboarding)/setup/page.tsx`). For unanswered:
 - crew="just-me" + no scheduling → scheduling low
 - crew="multiple-crews" + no scheduling → scheduling high
 - estimates="pen-paper" + no close_rate → pipeline high
@@ -62,6 +62,7 @@ After scoring, build the default dashboard:
 
 ## Role Overrides
 
-Setup answers determine the **owner's** dashboard. Other roles use fixed defaults:
-- Office: schedule-heavy, admin-focused (see dashboard-strategy.md)
-- Crew: minimal — today's tasks + team status only
+Setup answers (`getDefaultWidgetInstancesFromSetup`) seed the dashboard of the account holder who completes onboarding. Everyone else starts from their role's fixed layout (`getDefaultWidgetInstances`, see dashboard-strategy.md §6):
+- The layout is picked from the user's permission-system role — account holder → Owner; preset roles Owner / Admin / Office / Operator / Crew / Unassigned, with Office using the Admin layout and Unassigned the Crew layout; custom roles fall back to the legacy `users.role`.
+- It applies only when the user has no saved layout.
+- **Reset to defaults** resets to that role's layout.

@@ -33,17 +33,17 @@ Per-widget specifications. Each widget answers one business question, maps to sp
 
 | Tier | Content |
 |------|---------|
-| **XS** | Hero: Total outstanding AR. Color shifts by severity (accent if healthy, warning if > 30d balance exists, error only if 90d+ exists). |
+| **XS** | Hero: Total outstanding AR. Color = the worst non-empty bucket's ramp color (olive when everything is current). |
 | **SM** | Hero + horizontal stacked bar showing bucket proportions. Footer: "View Invoices" |
 | **MD** | Hero + individual bucket bars (horizontal, proportional width). Each bucket labeled with count + total. Top 3 overdue invoices listed. |
 | **LG** | Full bucket breakdown + scrollable invoice list per bucket. Action: tap invoice → navigate. "Send Reminder" button on 30d+ invoices. |
 
-**Color severity tiers (NOT binary red/green):**
-- Current: `WT.accent`
-- 1-30d: `WT.warning`
+**Color severity tiers — the canonical A/R aging ramp (DESIGN.md §3; same as Books AGING):**
+- Current: `WT.current` (olive — never the steel-blue accent)
+- 1-30d: `WT.warning` (tan)
 - 31-60d: `WT.receivables`
-- 61-90d: blend toward error
-- 90d+: `WT.error` (only tier that uses error red)
+- 61-90d: `WT.cost` (rose)
+- 90d+: `WT.overdue` (brick — the only destructive-tone tier)
 
 ---
 
@@ -87,7 +87,7 @@ Per-widget specifications. Each widget answers one business question, maps to sp
 
 | Tier | Content |
 |------|---------|
-| **XS** | Hero: Net cash flow this month (positive = green, negative = red). Arrow indicating direction. |
+| **XS** | Hero: Net cash flow this month (positive = olive `WT.success`, negative = rose `WT.error` — brick `WT.destructive` never colors text). Arrow indicating direction. |
 | **SM** | Hero + "In" and "Out" supporting stats below. |
 | **MD** | Hero + dual-bar chart (payments in vs expenses out, monthly). Net line overlay. |
 | **LG** | Dual-bar chart + upcoming obligations (invoices due to you, expenses pending). Cash forecast. |
@@ -171,6 +171,8 @@ Per-widget specifications. Each widget answers one business question, maps to sp
 | **MD** | Horizontal bar chart: all sources, sorted by count or value. Win rate annotation per source. |
 | **LG** | Source bars + conversion funnel per source. ROI indicators if cost data available. |
 
+**Color:** Sources carry no semantic meaning, so they are ranked on the neutral `seriesColor(index)` ramp (`WT_SERIES` — brightest = most leads), never a hue per source. Source names and counts in text use `textColorFor()` / `text-text-3` or brighter — the dim steps of the ramp are marks only.
+
 ---
 
 ## OPERATIONS — "What needs doing today?"
@@ -189,12 +191,12 @@ Per-widget specifications. Each widget answers one business question, maps to sp
 | **LG** | Full bar + scrollable task list grouped by category. Action: tap task → navigate to project. Mark complete inline. |
 
 **Color severity for segments:**
-- Overdue: `WT.error` (muted — see color note below)
-- Due today: `WT.warning`
-- In progress: `WT.accent`
+- Overdue: `WT.errorMuted` (see color note below)
+- Due today: `WT.warningMuted`
+- In progress: `WT.successMuted` (olive = in-progress per `uploads/system.md`; accent never colors a data bar)
 - Upcoming: `WT.muted`
 
-**Color note:** The overdue segment should use a MUTED version of the error color for chart fills, not the raw `#93321A` which is too dark/heavy at scale. The raw error color is reserved for status badges and critical alerts. For data visualization fills, use `WT.error` at 70-80% opacity or define a `WT.errorMuted` token.
+**Color note:** Chart fills use the 70% muted tokens (`WT.errorMuted`, `WT.warningMuted`, `WT.successMuted`), not full-strength color, which is too heavy at scale. Full-strength color is reserved for status badges and critical alerts.
 
 ---
 
@@ -215,7 +217,7 @@ Per-widget specifications. Each widget answers one business question, maps to sp
 
 ### Crew Board
 **Question:** Is my team loaded right?
-**Data:** `Users` (active, role = crew/operator). `ProjectTasks` assigned to each user. Utilization = assigned tasks / available slots.
+**Data:** `Users` (all active team members — never filter by role; gate with permissions). `ProjectTasks` assigned to each user. Utilization = assigned tasks / available slots.
 **Permission:** `team.view`
 **Tags:** `essential`, `field-ops`
 **Conditional:** Hidden if setup answer crew = "solo"
@@ -320,7 +322,7 @@ Per-widget specifications. Each widget answers one business question, maps to sp
 | **LG** | Bar chart by month (next 3 months). Source breakdown per month. Top upcoming deals list with probability. |
 
 **Why this matters:** Answers "can I make payroll next month?" before it's a crisis. Trades owners check cash position every morning — this extends the view forward.
-**Color:** Invoiced (high confidence) = `WT.accent`. Pipeline (weighted) = `WT.warning`. Booked (not yet invoiced) = `WT.muted`.
+**Color:** Invoiced (high confidence) = `WT.current` (olive, as current receivables). Pipeline (weighted) = `WT.warning`. Booked (not yet invoiced) = `WT.muted`. Never the accent — WT has no accent token; accent is CTA + focus only.
 
 ---
 
@@ -496,51 +498,70 @@ Per-widget specifications. Each widget answers one business question, maps to sp
 
 ## DEFAULT DASHBOARD LAYOUTS BY ROLE
 
+The shipped layouts are `OWNER_DEFAULT`, `ADMIN_DEFAULT`, `OPERATOR_DEFAULT` and `CREW_DEFAULT` in `src/lib/utils/widget-defaults.ts`, returned by `getDefaultWidgetInstances(role)`. Read that file before changing a default — the lists below mirror it in order.
+
+### Which layout a user gets
+
+- Picked from the user's permission-system role: the account holder → Owner layout; preset roles Owner / Admin / Office / Operator / Crew / Unassigned → their layout, with **Office using the Admin layout** and **Unassigned using the Crew layout**; a custom role falls back to the legacy `users.role`.
+- Applied only when the user has **no saved layout** — it never replaces an arrangement the user made.
+- **Reset to defaults** returns the dashboard to that role's layout.
+- The account holder who completes web onboarding is seeded from the setup answers instead (`setup-personalization.md`).
+
 ### Owner (Strategic — "Morning Check")
-7 widgets, 2-minute scan:
-1. Business Health Score (XS) — "How's my business?" (the temperature check)
-2. Revenue Pulse (SM) — "Am I collecting?"
-3. Cash Position (XS) — "Can I make payroll?"
-4. Receivables Aging (XS) — "Who owes me?"
-5. Pipeline Funnel (SM) — "Is work coming?"
-6. Action Required (MD) — "What needs attention?"
-7. Today's Schedule (MD) — "What's happening today?"
+1. Revenue Pulse (SM, YTD)
+2. Profit Gauge (XS, MTD)
+3. Win Rate (XS, 90d)
+4. Backlog Depth (XS)
+5. Pipeline Funnel (MD)
+6. Receivables Aging (MD)
+7. Task Pulse (SM)
+8. Crew Board (MD)
+9. Action Required (MD)
+10. Activity Feed (SM)
 
-### Office Manager (Tactical)
-6 widgets:
-1. Action Required (MD)
-2. Today's Schedule (MD)
-3. Task Pulse (SM)
-4. Receivables Aging (SM)
-5. Estimates Overview (SM)
-6. Activity Feed (SM)
+### Admin — also Office (Tactical)
+1. Task Pulse (SM)
+2. Today's Schedule (MD, team)
+3. Action Required (MD)
+4. Crew Board (MD)
+5. Estimates Overview (MD)
+6. Invoice List (MD, all open)
+7. Activity Feed (SM)
+8. Clients Needing Attention (SM)
+9. Notifications (SM)
 
-### Field Crew (Operational)
-3 widgets:
-1. Today's Schedule (MD) — My tasks today
-2. Task Pulse (XS) — Overdue count
-3. Crew Board (SM) — Team status
+### Operator (Dispatch)
+1. Task Pulse (SM)
+2. Crew Board (MD)
+3. Today's Schedule (LG, team)
+4. Action Required (SM)
+5. Activity Feed (SM)
+
+### Crew — also Unassigned (Operational)
+1. Task Pulse (XS)
+2. Today's Schedule (SM, personal)
+3. Task List (MD, due today)
 
 ---
 
 ## COLOR PHILOSOPHY FOR DATA VISUALIZATION
 
-**Problem:** The raw error color `#93321A` is too heavy for chart fills. It was designed as a status badge color, not a data visualization fill. When it represents the largest segment (e.g., 13 overdue tasks), it dominates the dashboard.
+**Problem:** Full-strength negative colour is too heavy for chart fills. `WT.error` is rose (`#B58289`, safe for text). Brick (`#93321A` — `WT.destructive` / `WT.overdue`) is heavier still: DESIGN.md §3 reserves it for destructive borders and dots — never text on black — and its one data use is the 90d+ step of the A/R aging ramp (`WT.overdue`). When a strong negative colour represents the largest segment (e.g., 13 overdue tasks), it dominates the dashboard.
 
 **Solution: Severity tiers, not binary pass/fail.**
 
 | Visual Context | Color Approach |
 |----------------|----------------|
-| Status badge (tiny) | Full saturation: `WT.error`, `WT.warning`, `WT.success` |
+| Status badge / dot (tiny) | Badges are the shared `<Tag>` (§9 tones via `statusTagVariant()`); their dots and bars take `TAG_VARIANT_MARK[variant]`. Error text in rose (`WT.error` / `text-status-error`); brick (`WT.destructive`) only as a dot or border |
 | Chart segment/bar fill | Muted: 70% opacity or lightened variant |
 | Background tint | Very subtle: 10-15% opacity |
 | Threshold/benchmark line | Dashed, 40% opacity |
 
-**Never use the raw error color as a chart fill.** Reserve it for:
-- Status badge backgrounds
-- Critical alert icons
-- "This is broken" indicators
+**Never use brick as a chart fill or as text.** Reserve it for (DESIGN.md §3):
+- Status dots
+- Destructive borders
+- The 90d+ step of the A/R aging ramp
 
-For chart fills, use opacity modulation: `WT.error` at 70% opacity is softer but still communicates urgency.
+For chart fills, use the muted tokens: `WT.errorMuted` (rose at 70%) is softer but still communicates urgency. Any mark colour that reaches a text label goes through `textColorFor()`.
 
-**Neutral chart bars** (no semantic meaning): Use `WT.accent` at 40-60% opacity. This keeps the accent color present without creating meaning where none exists.
+**Neutral chart bars** (no semantic meaning): Use `WT.fillNeutral` (tracks: `WT.fillNeutralDim`); neutral marks and text `WT.neutral`, emphasised `WT.neutralStrong`; ranked categorical series `seriesColor(index)`. There is no `WT.accent` — accent never colors a data bar (DESIGN.md §3).
