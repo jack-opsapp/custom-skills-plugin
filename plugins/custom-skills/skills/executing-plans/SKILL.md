@@ -1,135 +1,46 @@
 ---
 name: executing-plans
-description: Use when you have a written implementation plan to execute in a separate session with review checkpoints. Searches and loads relevant skills before execution, enforces design system compliance, and uses elite-animations for all animation work.
+description: Execute an existing OPS plan continuously using Superpowers implementation and verification methods, while preserving OPS design, existing tracker ownership, focused proof, and exact release approvals.
 ---
 
-# Executing Plans (Enhanced)
+# Executing plans for OPS
 
-## Overview
+This is the OPS adaptation of `superpowers:executing-plans`. Read the installed upstream skill for continuous implementation, interface preflight, evidence-backed completion, and independent review. Resolve it through the current skill registry, not a fixed version path. The OPS choices below replace conflicting setup, ledger, testing, review, and handoff defaults; current user and repository instructions remain authoritative. Do not start the upstream workflow separately or import its helper scripts before deciding whether their side effects fit this workflow.
 
-Load plan, review critically, **search and load relevant skills**, execute tasks in batches, report for review between batches.
+Announce that you are using `custom-skills:executing-plans`. Execute the authorized work through completion; do not stop every three tasks or ask Jackson to settle routine engineering choices.
 
-**Core principle:** Batch execution with checkpoints for architect review, with full skill awareness.
+## Recover and preflight
 
-**Announce at start:** "I'm using the executing-plans skill to implement this plan."
+Read the plan and actual spec/accepted brief, root and target-repository instructions, relevant Bible contracts, and current task evidence. Resolve contradictions against the accepted scope and actual code; record meaningful decisions and their consequences in the existing work record. Honor explicit plan-only/review stops and ask only for unresolved product/taste choices, genuine scope changes, or missing required authority. Continue independent work when one action is blocked.
 
-## The Process
+Before resuming after a handoff or context loss, compare the recorded task state, current source, exact commits, checkout/base, and applicable test/review evidence. Do not redo a task solely because its work fell out of context. Do not treat a status label or commit alone as proof of the complete request.
 
-### Step 0: Load Skills (MANDATORY — before anything else)
+For report-driven work, load `ops-bug-pm`; the protected tracker remains authoritative for ownership and delivery, with the existing handoff carrying supporting detail. Do not create an SDD ledger or competing status file. For other work, record progress, decisions, evidence, and next action in the existing plan. An inherited scratch ledger may provide evidence to reconcile, not a reason to maintain duplicate authorities. Upstream workspace/ledger helpers are optional only when compatible with the chosen record; never run them automatically.
 
-**Before reading the plan, search for and load all potentially relevant skills:**
+Reuse a suitable free checkout and follow current OPS isolation/branch rules; do not switch a sibling's branch or stage their WIP. Preflight shared interfaces and dependencies before editing. Planning guidance comes from `custom-skills:writing-plans`; do not recursively replan a sound plan.
 
-1. **Read the design system** at `.interface-design/system.md` if it exists. All UI work must use these tokens — never hardcode colors, spacing, fonts, or radii.
+## Implement and verify
 
-2. **Check the plan header** for a `Required Skills:` field. Load every listed skill.
+Load the plan's relevant skills and any newly applicable domain guidance. For UI, use `custom-skills:ops-design`, `ops-design-system/project/DESIGN.md`, and actual surface tokens; mobile also uses `mobile/MOBILE.md` and its implementation token source. For motion, load `animation-studio:animation-architect` before the platform skill. For product copy, use `ops-copywriter:ops-copywriter`. Resolve missing tokens from canonical sources rather than asking Jackson to pick technical values. Inspect rendered behavior and run `custom-skills:audit-design-system` for UI changes.
 
-3. **Search available skills** and load any that match the task domain. At minimum:
-   - `interface-design` — For any UI/dashboard/app interface work
-   - `frontend-design` — For any web frontend implementation
-   - `elite-animations` — **MANDATORY** for any animation, transition, hover effect, scroll animation, or micro-interaction. Do not write animation code without loading this skill first.
-   - `audit-design-system` — For verifying design token compliance
-   - `mobile-ux-design` — For any mobile screen work
-   - `ops-copywriter` — For any user-facing copy
+For each meaningful deliverable:
+1. Confirm scope, owner, inputs/outputs, and observable acceptance. Make the smallest coherent root-cause change that fully satisfies the request.
+2. Use `superpowers:test-driven-development` for substantive behavior changes where applicable: prove the failure, repair the cause, and prove the behavior plus directly affected regressions. A deliberate red reproduction is not a failed repair. Low-impact reversible edits need proportionate verification, not contrived tests.
+3. Run required checks, read their actual results, and compare expected behavior. Reuse evidence only while scope, implementation, dependencies, and environment still support it. Broaden or repeat tests only for a named unresolved risk or invalidated evidence; do not run the entire suite after every small change by default.
+4. Update affected Bible documentation, commit coherent verified changes under OPS staging rules, and record exact evidence and the next action with the task. Use `superpowers:verification-before-completion` before claiming completion.
 
-4. **For each task**, check if it has a `Skills:` note and load any additional skills specified.
+On unexpected failure, distinguish product, harness, environment, and known baseline. Use `superpowers:systematic-debugging` and change the probe based on evidence. After two unsuccessful attempts on the same condition, stop that approach and record a specific diagnosis and distinguishing next probe before retrying. Do not weaken assertions, rerun unchanged broad batches, or hand routine debugging back to Jackson.
 
-### Step 1: Load and Review Plan
-1. Read plan file
-2. Review critically — identify any questions or concerns about the plan
-3. If concerns: Raise them with your human partner before starting
-4. If no concerns: Create TodoWrite and proceed
+Follow current OPS disk/seed/cleanup rules and one shared native build/test lane; preflight diagnostic syntax and fixture setup before costly builds. Preserve another session's output. Delegate only within current authorization and useful capacity, with one bounded assignment per worker; preserve explicit model choices and never enable paid fallback.
 
-### Step 2: Execute Batch
-**Default: First 3 tasks**
+## Review, integrate, and finish
 
-For each task:
-1. Mark as in_progress
-2. **Load any task-specific skills noted in the task**
-3. **If the task involves UI: verify all values against `.interface-design/system.md` tokens**
-4. **If the task involves animations: use `elite-animations` skill patterns**
-5. Follow each step exactly (plan has bite-sized steps)
-6. Run verifications as specified
-7. Mark as completed
+Use independent review for material risky changes and every required integration gate. Reuse applicable independent review and focus follow-up review on changed behavior/contracts. Do not mandate a new reviewer per task, the most expensive model for every review, or a second complete review without a specific risk. If required independent review is unavailable, retain that limitation; do not relabel author self-review as independent proof.
 
-### Step 3: Report
-When batch complete:
-- Show what was implemented
-- Show verification output
-- **Note any design system tokens used**
-- Say: "Ready for feedback."
+Resolve all in-scope findings, including minor correctness or design defects, before calling the work complete. Reject unsupported findings with evidence; keep genuinely separate feature requests out of the batch. No automatic minor-deferral policy, arbitrary one-fix-pass ceiling, or blanket ban on re-review applies. Re-review when a changed risk warrants it; otherwise use focused proof and the existing review.
 
-### Step 4: Continue
-Based on feedback:
-- Apply changes if needed
-- Execute next batch
-- Repeat until complete
+Follow the current repository contract for local integration; a finishing-skill menu creates no new approval requirement or release authority. Keep implementation, review, local integration, release, and affected-flow verification distinct. For reports, free worker capacity only through the guarded contract while retaining the named PM/release owner and next action. Never equate local tests with a released build or installed-phone proof.
 
-### Step 5: Complete Development
+Prepare the concrete release/action before requesting missing approval. Honor existing exact approval without asking again; pushes, deployment, production migration, provider/business-state changes, device installation, and App Store steps remain gated. Reconcile the authoritative result of a timed-out external action before retrying.
 
-After all tasks complete and verified:
-- Announce: "I'm using the finishing-a-development-branch skill to complete this work."
-- **REQUIRED SUB-SKILL:** Use superpowers:finishing-a-development-branch
-- Follow that skill to verify tests, present options, execute choice
-
-## Design System Enforcement
-
-**When `.interface-design/system.md` exists, every UI task must:**
-- Use token names, not raw values (e.g., `var(--background)` not `#0A0A0A`)
-- Follow the spacing scale defined in the system
-- Use only fonts and weights from the system
-- Match component patterns from the system
-- If a needed token doesn't exist, flag it — don't invent one
-
-## Animation Enforcement
-
-**Any task with animations, transitions, or motion MUST:**
-1. Load `elite-animations` skill before writing any animation code
-2. Follow its performance patterns (GPU acceleration, will-change, 60fps)
-3. Use the animation library already in the project (Framer Motion, GSAP, CSS)
-4. Include exact easing curves, durations, and delays from the skill's reference
-
-## When to Stop and Ask for Help
-
-**STOP executing immediately when:**
-- Hit a blocker mid-batch (missing dependency, test fails, instruction unclear)
-- Plan has critical gaps preventing starting
-- You don't understand an instruction
-- Verification fails repeatedly
-- **A UI task has no design system tokens specified** — ask which tokens to use
-
-**Ask for clarification rather than guessing.**
-
-## When to Revisit Earlier Steps
-
-**Return to Review (Step 1) when:**
-- Partner updates the plan based on your feedback
-- Fundamental approach needs rethinking
-
-**Don't force through blockers** — stop and ask.
-
-## Remember
-- **Load skills FIRST, before reading the plan**
-- **Always read `.interface-design/system.md` if it exists**
-- **Never write animation code without `elite-animations`**
-- Review plan critically first
-- Follow plan steps exactly
-- Don't skip verifications
-- Reference skills when plan says to
-- Between batches: just report and wait
-- Stop when blocked, don't guess
-- Never start implementation on main/master branch without explicit user consent
-
-## Integration
-
-**Required workflow skills:**
-- **superpowers:using-git-worktrees** — REQUIRED: Set up isolated workspace before starting
-- **superpowers:writing-plans** — Creates the plan this skill executes
-- **superpowers:finishing-a-development-branch** — Complete development after all tasks
-
-**Domain skills (load as relevant):**
-- **custom-skills:interface-design** — UI/app interface design principles and critique
-- **custom-skills:elite-animations** — Animation patterns, performance, libraries
-- **frontend-design:frontend-design** — Web frontend implementation quality
-- **custom-skills:audit-design-system** — Design token compliance checking
-- **custom-skills:mobile-ux-design** — Mobile screen design patterns
-- **custom-skills:ops-copywriter** — User-facing copy and messaging
+Preserve durable handoff and cited proof; clean only your own disposable output under OPS rules. Git history does not replace release evidence or pending verification. Report the changed behavior, actual proof, remaining limitations/blockers and named next actions in plain English. Keep routine engineering decisions in the work record rather than making Jackson review an exhaustive technical ledger.

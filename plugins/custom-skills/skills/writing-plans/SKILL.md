@@ -1,154 +1,47 @@
 ---
 name: writing-plans
-description: Use when you have a spec or requirements for a multi-step task, before touching code. Searches available skills, references the design system, and incorporates interface-design, frontend-design, and elite-animations skills into the plan.
+description: Plan multi-step OPS work using Superpowers task decomposition and self-review, with current OPS design, ownership, verification, and authorization rules. Use before implementation when the work needs a durable plan.
 ---
 
-# Writing Plans (Enhanced)
+# Writing plans for OPS
 
-## Overview
+This is the OPS adaptation of `superpowers:writing-plans`. Read the installed upstream skill for scope checks, file responsibilities, task sizing, explicit interfaces, review focus, and self-review. Use the current skill registry rather than a versioned cache path. The OPS choices below replace its plan template and handoff defaults; current user and repository instructions remain authoritative. Do not copy the upstream skill into this one or start its execution handoff separately.
 
-Write comprehensive implementation plans assuming the engineer has zero context for our codebase and questionable taste. Document everything they need to know: which files to touch for each task, code, testing, docs they might need to check, how to test it. Give them the whole plan as bite-sized tasks. DRY. YAGNI. TDD. Frequent commits.
+Announce that you are using `custom-skills:writing-plans`. Scale the plan to the work: a small fix does not need a feature-sized document or a new checkout just to plan it.
 
-Assume they are a skilled developer, but know almost nothing about our toolset or problem domain. Assume they don't know good test design very well.
+## Establish the actual work
 
-**Announce at start:** "I'm using the writing-plans skill to create the implementation plan."
+Read the root and affected repository instructions, accepted request/spec, relevant Bible sections, and the code that establishes existing behavior. Resolve routine engineering choices from those sources. Preserve accepted product decisions and existing authorization; do not ask Jackson to review architecture, code, or a plan as a routine gate. Honor an explicit plan-only request or user-requested review stop. Ask only for an unresolved product/taste choice, genuine scope fork, or required authorization, while progressing independent work.
 
-**Context:** This should be run in a dedicated worktree (created by brainstorming skill).
+For report-driven work, load `ops-bug-pm` and retain its canonical IDs, current owner, holds, cohort, scope, and delivery evidence. Keep unrelated codebases in separate work units; coordinate them together only for an evidenced shared contract or root cause. A plan does not claim work, transfer PM ownership, or create a second tracker.
 
-**Save plans to:** `docs/plans/YYYY-MM-DD-<feature-name>.md`
+Inspect existing checkouts and ownership before proposing isolation. Reuse a suitable checkout; follow OPS branch rules for small changes and large features, preserving dirty/shared work. Creating a new branch or worktree is not a prerequisite for every plan.
 
-## CRITICAL: Skill Discovery Before Planning
+## Load the applicable OPS guidance
 
-**Before writing a single line of the plan, search for and load relevant skills:**
+Record relevant skills in the plan; load their instructions when they affect a planning decision. Do not load every design or platform skill for backend-only work.
 
-1. **Always check for a design system file** at `.interface-design/system.md`. If it exists, read it and enforce all tokens, colors, typography, spacing, and component patterns in the plan. Every UI task in the plan must reference specific design system tokens — never hardcoded values.
+- **Visual/UI work:** `custom-skills:ops-design`; read `ops-design-system/project/DESIGN.md`. Web uses its `colors_and_type.css` and the project's mapped tokens. Mobile also reads `mobile/MOBILE.md`; OPS iOS implementation tokens are `ops-ios/OPS/Styles/OPSStyle.swift`. Resolve paths from the OPS root and verify the target surface's actual token source.
+- **Web/product/mobile layout:** `frontend-design:frontend-design`, `custom-skills:interface-design`, `custom-skills:mobile-ux-design`, and other design skills required by root instructions for that surface. Plan `custom-skills:audit-design-system` and rendered-flow inspection before completion.
+- **Motion:** `animation-studio:animation-architect` first, then its platform skill. Use current OPS motion tokens, reduced-motion behavior, and the library already shipped. `custom-skills:Elite Animations` can supply applicable web techniques after the architect; generic examples never override OPS motion rules.
+- **Product copy:** `ops-copywriter:ops-copywriter`. **Data/API work:** relevant Bible contracts and verified live schemas before queries or migrations, using the applicable Supabase skill.
 
-2. **Search available skills** for anything relevant to the task at hand. At minimum check:
-   - `interface-design` — Load for any UI/dashboard/app interface work. Follow its principles and critique process.
-   - `frontend-design` — Load for any web frontend implementation. Use its component patterns and quality standards.
-   - `elite-animations` — Load for ANY animation, transition, hover effect, scroll animation, or micro-interaction. This is mandatory — do not write animation code without this skill.
-   - `audit-design-system` — Load when the plan touches UI to verify token compliance.
-   - `mobile-ux-design` — Load for any mobile app screen design.
-   - `ops-copywriter` — Load for any user-facing copy, headlines, or messaging.
+Name token references and existing components, not invented values. Resolve missing references yourself against canonical sources; bring Jackson a taste decision only if a real design choice remains.
 
-3. **Reference loaded skills in the plan.** Each task that involves UI, animations, or design must include a note like:
-   ```
-   > **Skills:** Use `interface-design` for layout decisions, `elite-animations` for scroll effects, adhere to `.interface-design/system.md` tokens.
-   ```
+## Produce an executable plan
 
-## Bite-Sized Task Granularity
+Save to the existing plan location, otherwise `docs/plans/YYYY-MM-DD-<feature-name>.md`. Preserve a usable current plan rather than starting a parallel one. Include:
 
-**Each step is one action (2-5 minutes):**
-- "Write the failing test" - step
-- "Run it to make sure it fails" - step
-- "Implement the minimal code to make the test pass" - step
-- "Run the tests and make sure they pass" - step
-- "Commit" - step
+- Goal, accepted scope/exclusions, observable acceptance conditions, and the actual spec/brief source. A complete user brief can be the spec; do not manufacture a separate approval document.
+- Architecture, relevant technologies, exact global constraints, required skills/design sources, ownership and release limits.
+- Independently meaningful tasks with exact files, dependencies, consumed/produced interfaces, key implementation details, and concrete test cases/commands with expected behavior. Fold setup and documentation into the deliverable they support. Do not split tasks merely to generate more reviews or commits.
+- Review focus: the material failure modes implied by the request and where each is verified. Use the relevant set, not an arbitrary quota. Include UI, cross-surface compatibility, and release-order proof where applicable.
+- Recovery notes: current checkout/base, applicable existing evidence, decisions, blockers, and next action. For reports these point to the canonical tracker/handoff; otherwise keep progress in this plan.
 
-## Plan Document Header
+Use upstream self-review to check requirement coverage, placeholders, interface/type consistency, and failure-mode coverage. Inspect real code rather than inventing APIs. Plan meaningful behavior tests and required checks; do not prescribe repeated broad suites or tests that merely mirror trivial edits. Keep the relevant Bible update in scope.
 
-**Every plan MUST start with this header:**
+## Continue within the authorization
 
-```markdown
-# [Feature Name] Implementation Plan
+Set the plan's execution instruction to **`custom-skills:executing-plans`**, retaining this OPS adaptation even when upstream methods are used. Prefer execution in the current session; preserve an explicitly chosen method. Delegate only when authorized and useful, with bounded ownership and current model/capacity rules. Never require a fresh worker/reviewer for every task or create a new user-visible chat without its authorization.
 
-> **For Claude:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task.
-
-**Goal:** [One sentence describing what this builds]
-
-**Architecture:** [2-3 sentences about approach]
-
-**Tech Stack:** [Key technologies/libraries]
-
-**Design System:** [Path to .interface-design/system.md if exists, or "N/A"]
-
-**Required Skills:** [List all skills the executing agent must load]
-
----
-```
-
-## Task Structure
-
-````markdown
-### Task N: [Component Name]
-
-**Skills:** [List relevant skills for this specific task]
-
-**Files:**
-- Create: `exact/path/to/file.py`
-- Modify: `exact/path/to/existing.py:123-145`
-- Test: `tests/exact/path/to/test.py`
-
-**Design tokens:** [List specific tokens from system.md this task uses, e.g., `background: #0A0A0A`, `text-primary: #FFFFFF`]
-
-**Step 1: Write the failing test**
-
-```python
-def test_specific_behavior():
-    result = function(input)
-    assert result == expected
-```
-
-**Step 2: Run test to verify it fails**
-
-Run: `pytest tests/path/test.py::test_name -v`
-Expected: FAIL with "function not defined"
-
-**Step 3: Write minimal implementation**
-
-```python
-def function(input):
-    return expected
-```
-
-**Step 4: Run test to verify it passes**
-
-Run: `pytest tests/path/test.py::test_name -v`
-Expected: PASS
-
-**Step 5: Commit**
-
-```bash
-git add tests/path/test.py src/path/file.py
-git commit -m "feat: add specific feature"
-```
-````
-
-## Animation Tasks
-
-**Any task involving animations MUST:**
-1. Load the `elite-animations` skill
-2. Specify the animation type (scroll-reveal, micro-interaction, page transition, etc.)
-3. Include performance constraints (60fps, will-change, GPU-accelerated)
-4. Reference the animation library from the project (Framer Motion, GSAP, CSS, etc.)
-5. Include the exact easing, duration, and delay values
-
-## Remember
-- Exact file paths always
-- Complete code in plan (not "add validation")
-- Exact commands with expected output
-- Reference relevant skills in every task
-- All UI must use design system tokens from `.interface-design/system.md`
-- All animations must use `elite-animations` skill
-- DRY, YAGNI, TDD, frequent commits
-
-## Execution Handoff
-
-After saving the plan, offer execution choice:
-
-**"Plan complete and saved to `docs/plans/<filename>.md`. Two execution options:**
-
-**1. Subagent-Driven (this session)** - I dispatch fresh subagent per task, review between tasks, fast iteration
-
-**2. Parallel Session (separate)** - Open new session with executing-plans, batch execution with checkpoints
-
-**Which approach?"**
-
-**If Subagent-Driven chosen:**
-- **REQUIRED SUB-SKILL:** Use superpowers:subagent-driven-development
-- Stay in this session
-- Fresh subagent per task + code review
-
-**If Parallel Session chosen:**
-- Guide them to open new session in worktree
-- **REQUIRED SUB-SKILL:** New session uses superpowers:executing-plans
+For already-authorized implementation, briefly state the outcome and chosen approach, then continue without a routine plan sign-off or execution-method menu. A plan-only request ends with the plan. Push, deploy, migration, provider/business-state, device, and App Store actions retain their exact approval gates.
