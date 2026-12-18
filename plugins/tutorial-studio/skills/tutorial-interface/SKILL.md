@@ -9,18 +9,18 @@ Apply interface design craft to tutorial UI components across iOS (SwiftUI) and 
 
 ## OPS Project Context
 
-**iOS app** (`OPS/OPS/`):
-- SwiftUI with OPSStyle design system (`Styles/OPSStyle.swift`)
-- Fonts: Mohave (headings), Kosugi (body)
-- Colors: dark theme, `#597794` accent
-- Tutorial uses real app views with environment values injected
+**iOS app** (`ops-ios/OPS/`):
+- SwiftUI with OPSStyle design system (`Styles/OPSStyle.swift`, `Styles/Components/`)
+- Fonts: Mohave (body), JetBrains Mono (numbers, labels), Cake Mono Light (uppercase display)
+- Colors: pure black canvas, `#6F94B0` accent (primary CTA + focus ring only)
+- Tutorial (`OPS/Tutorial/`) is a standalone phase-driven flow over sample data
 
 **Web app** (`try-ops/`):
-- Next.js 14, Tailwind CSS 3.4, design tokens in `tailwind.config.ts` and `lib/styles/OPSStyle.ts`
-- Fonts: Mohave (headings), Kosugi (body), Bebas Neue (accent)
-- Colors: `#0A0A0A` background, `#597794` accent, `#F5F5F5` text
+- Next.js 14, Tailwind CSS 3.4, design tokens in `tailwind.config.ts`, `app/ops-tokens.css` and `lib/styles/OPSStyle.ts`
+- Fonts: Mohave, JetBrains Mono, Cake Mono Light (Kosugi and Bebas Neue removed 2026-04-17)
+- Colors: `#000000` background, `#6F94B0` accent, `#EDEDED` text
 
-Before designing any tutorial component, read the relevant design system files to extract token values. Do not invent tokens that conflict with the existing system.
+Before designing any tutorial component, read `ops-design-system/project/DESIGN.md` (plus `mobile/MOBILE.md` for iOS) and the relevant design system files to extract token values. Do not invent tokens that conflict with the existing system.
 
 ---
 
@@ -64,14 +64,14 @@ Map every visual property to a decision grounded in intent. Never use arbitrary 
 
 **Overlay:** 60% black opacity for dark mode, 40% for light mode. The overlay must darken enough to suppress the app UI visually but not so much that context is lost — the user should still recognize where they are. Alternative: 40% black + 8px blur for a premium feel (but test performance on low-end devices).
 
-**Progress bar:** Accent color fill on a border-color track. The track is nearly invisible; the fill communicates progress. At milestone boundaries (25%, 50%, 75%), the accent color briefly brightens — a subtle pulse that rewards progress without being distracting.
+**Progress bar:** Neutral fill (`--fill-neutral`) on a `--fill-neutral-dim` track. The track is nearly invisible; the fill communicates progress. Never accent, and no accent pulse at milestones: accent is primary CTA + focus ring only (DESIGN.md §3).
 
 **Action buttons:**
-- Continue/Next: Accent background, white text, full rounded corners. This is the primary action — it must be the most visually prominent element in the action bar.
+- Continue/Next: the OPS primary button: accent, 5px radius (no pills), Cake Mono 300 uppercase label, black text when filled (DESIGN.md §6, §9; MOBILE.md §8). This is the primary action — it must be the most visually prominent element in the action bar.
 - Skip: Text-only button, secondary color. Available but not encouraged. No border, no background.
 - Back: Ghost button with chevron icon. Even less prominent than Skip — the tutorial moves forward.
 
-**Celebration:** Accent color for primary celebration elements (confetti, glow). Slight glow effects using the accent color at low opacity. Keep celebrations within the existing color palette — do not introduce new colors for celebration that break the design system.
+**Celebration:** Olive (`--olive`, the "completed" tone) for completion marks. Never accent and no accent glows (DESIGN.md §3, §5). Keep celebrations within the existing color palette — do not introduce new colors for celebration that break the design system.
 
 ---
 

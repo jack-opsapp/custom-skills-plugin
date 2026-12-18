@@ -46,8 +46,8 @@ struct ExpandingSpotlight: View {
                         height: 0
                     )
 
-                    // Expand to full size with spring
-                    withAnimation(.spring(response: 0.4, dampingFraction: 0.8)) {
+                    // Expand to full size on the OPS curve (300ms)
+                    withAnimation(OPSStyle.Animation.curve(0.3)) {
                         cutoutFrame = targetFrame.insetBy(
                             dx: -padding,
                             dy: -padding
@@ -78,7 +78,7 @@ extension View {
 
 **Performance notes (iOS):**
 - The `reverseMask` modifier uses `compositingGroup()` which composites to an offscreen buffer. This is acceptable for a single overlay but avoid nesting multiple compositing groups.
-- The spring animation on `cutoutFrame` animates the frame dimensions. SwiftUI handles this efficiently as a single interpolated state change.
+- The OPS-curve animation on `cutoutFrame` animates the frame dimensions. SwiftUI handles this efficiently as a single interpolated state change.
 - Haptic pairing: fire `UIImpactFeedbackGenerator(style: .light).impactOccurred()` at the start of the expansion.
 
 ### Web (React / Next.js)
@@ -142,9 +142,8 @@ export function ExpandingSpotlight({
                 rx: borderRadius,
               }}
               transition={{
-                type: "spring",
-                stiffness: 200,
-                damping: 25,
+                duration: 0.3,
+                ease: [0.22, 1, 0.36, 1], // OPS curve
               }}
               fill="black"
             />
@@ -204,7 +203,7 @@ struct MorphingSpotlight: View {
             }
             .ignoresSafeArea()
             .onChange(of: targetFrame) { newFrame in
-                withAnimation(.spring(response: 0.35, dampingFraction: 0.75)) {
+                withAnimation(OPSStyle.Animation.curve(0.3)) {
                     currentFrame = newFrame
                 }
             }
@@ -225,7 +224,7 @@ RoundedRectangle(cornerRadius: cornerRadius)
 
 **Performance notes (iOS):**
 - `.matchedGeometryEffect` handles both position and size interpolation automatically. Preferred when using SwiftUI's view identity system.
-- Manual frame animation via `onChange` gives more control over timing and spring parameters.
+- Manual frame animation via `onChange` gives more control over timing.
 - Both approaches are efficient — SwiftUI animates the mask path on the compositing layer.
 
 ### Web (React / Next.js)
@@ -259,9 +258,8 @@ export function MorphingSpotlight({
             <motion.rect
               animate={{ x, y, width: w, height: h, rx: borderRadius }}
               transition={{
-                type: "spring",
-                stiffness: 200,
-                damping: 25,
+                duration: 0.3,
+                ease: [0.22, 1, 0.36, 1], // OPS curve
               }}
               fill="black"
             />
@@ -288,11 +286,11 @@ Using Framer Motion `layoutId` as an alternative:
   top: targetRect.top - padding,
   width: targetRect.width + padding * 2,
   height: targetRect.height + padding * 2,
-}} transition={{ type: "spring", stiffness: 200, damping: 25 }} />
+}} transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }} />
 ```
 
 **Performance notes (web):**
-- Framer Motion interpolates all four SVG rect attributes simultaneously. The spring type ensures natural deceleration.
+- Framer Motion interpolates all four SVG rect attributes simultaneously. The OPS curve starts fast and settles without overshoot.
 - When `targetRect` prop changes, the animation automatically transitions from current to new values — no explicit "from" state needed.
 - The `layoutId` approach is cleaner but requires the component to unmount/remount between phases. Use the SVG mask approach when the spotlight persists across re-renders.
 
@@ -328,7 +326,7 @@ struct FadingSpotlight: View {
             }
             .ignoresSafeArea()
             .onAppear {
-                withAnimation(.easeInOut(duration: 0.3)) {
+                withAnimation(OPSStyle.Animation.curve(0.3)) {
                     overlayOpacity = 1
                 }
             }
@@ -336,13 +334,13 @@ struct FadingSpotlight: View {
 
     func transitionToNewTarget() {
         // Fade out
-        withAnimation(.easeOut(duration: 0.15)) {
+        withAnimation(OPSStyle.Animation.hover) { // 150ms
             overlayOpacity = 0
         }
         // After fade out completes, update target and fade in
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) {
             // targetFrame updates here via binding
-            withAnimation(.easeIn(duration: 0.2)) {
+            withAnimation(OPSStyle.Animation.panel) { // 200ms
                 overlayOpacity = 1
             }
         }
@@ -383,7 +381,7 @@ export function FadingSpotlight({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.2 }}
+          transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
         >
           <defs>
             <mask id={`spotlight-fade-${phaseKey}`}>
@@ -449,9 +447,8 @@ struct SlideSpotlight: View {
             }
             .ignoresSafeArea()
             .onChange(of: targetFrame) { newFrame in
-                // Use a slightly stiffer spring for the slide component
-                // and a softer spring for the size morph
-                withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) {
+                // Shorter than the 300ms morph for a snappier directional move
+                withAnimation(OPSStyle.Animation.page) { // 250ms OPS curve
                     displayFrame = newFrame
                 }
             }
@@ -490,10 +487,9 @@ export function SlideSpotlight({
             <motion.rect
               animate={{ x, y, width: w, height: h, rx: borderRadius }}
               transition={{
-                type: "spring",
-                stiffness: 250,
-                damping: 28,
-                // Slightly stiffer than morph for snappier directional feel
+                duration: 0.25,
+                ease: [0.22, 1, 0.36, 1],
+                // Shorter than the 300ms morph for a snappier directional feel
               }}
               fill="black"
             />
@@ -512,8 +508,8 @@ export function SlideSpotlight({
 ```
 
 **Performance notes:**
-- Slide + morph is essentially the same implementation as Pattern 2 (morph) but with a stiffer spring. The directional feeling comes from the spring parameters, not a different technique.
-- Stiffness of 250 and damping of 28 gives a snappier feel than the standard morph (200, 25). The cutout moves quickly and settles fast.
+- Slide + morph is essentially the same implementation as Pattern 2 (morph) but with a shorter duration on the same OPS curve. The directional feeling comes from the faster move, not a different technique.
+- 250ms gives a snappier feel than the standard 300ms morph. The cutout moves quickly and settles without overshoot (no spring, no bounce).
 - For long-distance slides (more than half the viewport), consider using Pattern 3 (fade) instead — a morph across the entire screen can feel slow and distracting.
 
 ---
@@ -531,4 +527,4 @@ export function SlideSpotlight({
 
 ## Reduced Motion
 
-When reduced motion is enabled, all four patterns collapse to the same behavior: the cutout appears instantly at the target position with no animation. Apply a 100ms opacity fade as the only transition — this is acceptable under reduced motion guidelines.
+When reduced motion is enabled, all four patterns collapse to the same behavior: the cutout appears instantly at the target position with no animation. Apply a 150ms opacity fade as the only transition — the OPS reduced-motion fallback (DESIGN.md §8).

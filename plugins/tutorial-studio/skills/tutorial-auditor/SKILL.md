@@ -260,6 +260,6 @@ Consult these references during the audit:
 
 - **`references/scoring-rubric.md`** — Detailed criteria for scores 1, 5, and 10 on each dimension. This is the authoritative scoring reference. Do not score without consulting it.
 - **`references/audit-checklist.md`** — Yes/no checklist for catching specific issues. Run this after dimensional scoring as a safety net.
-- **`references/psychology.md`** — Psychological principles for justifying improvement recommendations.
-- **`references/benchmarks.md`** — Industry data for contextualizing scores and setting improvement targets.
-- **`references/anti-patterns.md`** — Common failures to check against.
+- **`onboarding-strategist/references/psychology.md`** — Psychological principles for justifying improvement recommendations.
+- **`onboarding-strategist/references/benchmarks.md`** — Industry data for contextualizing scores and setting improvement targets.
+- **`onboarding-strategist/references/anti-patterns.md`** — Common failures to check against.

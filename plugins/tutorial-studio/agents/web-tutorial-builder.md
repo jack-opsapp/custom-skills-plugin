@@ -28,13 +28,13 @@ You are a web code generation agent specializing in tutorial/onboarding systems 
 
 ## Architecture Reference
 
-Before generating code, read the existing OPS web tutorial as a pattern:
-- Shell: `try-ops/components/tutorial/interactive/TutorialShell.tsx` — 7-layer Z-index system
-- Context: `try-ops/lib/tutorial/TutorialContext.tsx` — React context provider
-- State: `try-ops/lib/tutorial/useTutorialState.ts` — state management hook
-- Phases: `try-ops/lib/tutorial/TutorialPhase.ts` — phase config and helpers
-- Mocks: `try-ops/components/tutorial/interactive/Mock*.tsx` — mock app components
-- Page: `try-ops/app/tutorial-interactive/page.tsx` — page with iPhone frame
+Before generating code, read the existing OPS web tutorial as a pattern: the try-ops `/demo` sample job (`crew-job-v1`). The old `/tutorial`, `/tutorial-intro` and `/tutorial-interactive` routes are now redirects to `/demo`. Never overwrite them.
+- Shell: `try-ops/components/demo/DemoExperience.tsx` — client shell, scene switching, framer-motion `LazyMotion`/`m`, reduced-motion handling
+- State: `try-ops/components/demo/lifecycle-state.ts` — reducer, `SCENES`, sessionStorage restore
+- Copy and data: `try-ops/components/demo/lifecycle-copy.ts`, `lifecycle-data.ts`
+- Scenes: `try-ops/components/demo/*Scenes.tsx`, `ActionGuidance.tsx`, `FeatureCallout.tsx` — sample-job screens and guidance
+- Analytics: `try-ops/lib/demo/use-demo-funnel.ts` + `contracts.ts` — fixed actions/steps posted to `/api/demo/events` (Supabase `tryops_demo_events`)
+- Page: `try-ops/app/demo/page.tsx` — server page that renders `DemoExperience`
 
 ## Code Generation Process
 
@@ -86,6 +86,6 @@ components/tutorial/interactive/
   CollapsibleTooltip.tsx
   SpotlightOverlay.tsx
   ActionBar.tsx
-app/tutorial-interactive/
-  page.tsx
+app/[tutorial-route]/
+  page.tsx        (in try-ops, never a retired /tutorial* redirect route)
 ```

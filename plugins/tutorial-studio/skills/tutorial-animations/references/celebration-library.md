@@ -70,7 +70,8 @@ struct ConfettiView: UIViewRepresentable {
 // Usage
 ConfettiView(
     origin: CGPoint(x: UIScreen.main.bounds.midX, y: UIScreen.main.bounds.midY),
-    colors: [.systemBlue, .systemGreen, .systemYellow, .systemOrange, .systemPink],
+    // OPS palette: text ladder + olive (completed). No accent, no decorative hues.
+    colors: [UIColor(OPSStyle.Colors.text), UIColor(OPSStyle.Colors.text2), UIColor(OPSStyle.Colors.olive)],
     particleCount: 80
 )
 .allowsHitTesting(false)
@@ -94,7 +95,7 @@ const fireConfetti = async (origin: { x: number; y: number }) => {
       x: origin.x / window.innerWidth,
       y: origin.y / window.innerHeight,
     },
-    colors: ["#597794", "#4CAF50", "#FFD700", "#FF6B6B", "#9C27B0"],
+    colors: ["#EDEDED", "#B5B5B5", "#9DB582"], // OPS --text, --text-2, --olive (completed); no accent
     ticks: 200,
     gravity: 1.2,
     scalar: 0.9,
@@ -133,7 +134,7 @@ struct PulseGlow: View {
             .scaleEffect(isPulsing ? 1.8 : 1.0)
             .opacity(isPulsing ? 0 : 0.6)
             .animation(
-                .easeOut(duration: 0.6),
+                OPSStyle.Animation.curve(0.6),
                 value: isPulsing
             )
             .onAppear {
@@ -145,7 +146,7 @@ struct PulseGlow: View {
 // Overlay on target element
 ZStack {
     targetView
-    PulseGlow(color: .accentColor)
+    PulseGlow(color: OPSStyle.Colors.olive) // completed, never accent
         .frame(width: 60, height: 60)
         .allowsHitTesting(false)
 }
@@ -155,7 +156,7 @@ For a repeating pulse (use sparingly):
 
 ```swift
 .animation(
-    .easeOut(duration: 0.8)
+    OPSStyle.Animation.curve(0.8)
     .repeatCount(3, autoreverses: false),
     value: isPulsing
 )
@@ -167,37 +168,36 @@ For a repeating pulse (use sparingly):
 "use client"
 import { motion } from "framer-motion"
 
-export function PulseGlow({ color = "#597794" }: { color?: string }) {
+export function PulseGlow({ color = "#9DB582" /* --olive */ }: { color?: string }) {
   return (
     <motion.div
       className="absolute inset-0 rounded-full pointer-events-none"
       style={{ backgroundColor: color }}
       initial={{ scale: 1, opacity: 0.6 }}
       animate={{ scale: 1.8, opacity: 0 }}
-      transition={{ duration: 0.6, ease: "easeOut" }}
+      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
     />
   )
 }
 ```
 
-CSS-only alternative (no Framer Motion needed):
+CSS-only alternative (no Framer Motion needed). No `box-shadow`: OPS bans box-shadows on dark and accent glows (DESIGN.md §5):
 
 ```css
 @keyframes pulse-glow {
   0% {
     transform: scale(1);
     opacity: 0.6;
-    box-shadow: 0 0 0 0 rgba(89, 119, 148, 0.4);
   }
   100% {
     transform: scale(1.8);
     opacity: 0;
-    box-shadow: 0 0 20px 10px rgba(89, 119, 148, 0);
   }
 }
 
 .pulse-glow {
-  animation: pulse-glow 0.6s ease-out forwards;
+  background-color: var(--olive);
+  animation: pulse-glow 0.6s var(--ease-smooth) forwards;
 }
 ```
 
@@ -238,11 +238,11 @@ struct AnimatedCheckmark: View {
         }
         .frame(width: size, height: size)
         .onAppear {
-            withAnimation(.spring(response: 0.3, dampingFraction: 0.7)) {
+            withAnimation(OPSStyle.Animation.curve(0.3)) {
                 circleScale = 1.0
             }
             withAnimation(
-                .easeOut(duration: 0.4)
+                OPSStyle.Animation.curve(0.4)
                 .delay(0.15)
             ) {
                 trimEnd = 1.0
@@ -282,7 +282,7 @@ import { motion } from "framer-motion"
 
 export function AnimatedCheckmark({
   size = 64,
-  color = "#597794",
+  color = "#9DB582", // --olive: completed, never accent
 }: {
   size?: number
   color?: string
@@ -297,7 +297,7 @@ export function AnimatedCheckmark({
         style={{ backgroundColor: `${color}22` }}
         initial={{ scale: 0.8, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
-        transition={{ type: "spring", stiffness: 300, damping: 20 }}
+        transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
       />
 
       {/* Checkmark SVG */}
@@ -316,7 +316,7 @@ export function AnimatedCheckmark({
           animate={{ pathLength: 1 }}
           transition={{
             duration: 0.4,
-            ease: "easeOut",
+            ease: [0.22, 1, 0.36, 1],
             delay: 0.15,
           }}
         />
@@ -394,7 +394,7 @@ export function CountingNumber({
   useEffect(() => {
     const controls = animate(motionValue, target, {
       duration,
-      ease: [0.33, 1, 0.68, 1], // ease-out cubic
+      ease: [0.22, 1, 0.36, 1], // OPS curve
       onUpdate: (v) => setDisplay(Math.round(v)),
     })
 

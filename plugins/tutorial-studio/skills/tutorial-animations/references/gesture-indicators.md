@@ -42,7 +42,7 @@ struct TapPulseIndicator: View {
 // Usage: overlay on target element
 ZStack {
     targetButton
-    TapPulseIndicator(color: .accentColor, size: 56)
+    TapPulseIndicator(color: OPSStyle.Colors.text2, size: 56) // neutral, never accent
 }
 ```
 
@@ -52,7 +52,7 @@ ZStack {
 "use client"
 
 export function TapPulse({
-  color = "#597794",
+  color = "#B5B5B5", // --text-2: neutral, never accent
   size = 56,
 }: {
   color?: string
@@ -173,6 +173,7 @@ struct SwipeArrowIndicator: View {
 ```tsx
 "use client"
 import { motion, useReducedMotion } from "framer-motion"
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp } from "lucide-react"
 
 type Direction = "left" | "right" | "up" | "down"
 
@@ -183,21 +184,24 @@ const directionMap: Record<Direction, { x: number; y: number }> = {
   down: { x: 0, y: 40 },
 }
 
+const directionIcon = { left: ArrowLeft, right: ArrowRight, up: ArrowUp, down: ArrowDown }
+
 export function SwipeArrow({ direction }: { direction: Direction }) {
   const prefersReducedMotion = useReducedMotion()
   const { x, y } = directionMap[direction]
+  const Icon = directionIcon[direction]
 
   if (prefersReducedMotion) {
     return (
-      <div className="text-secondary opacity-50 text-2xl pointer-events-none">
-        {direction === "left" ? "👈" : direction === "right" ? "👉" : direction === "up" ? "👆" : "👇"}
+      <div className="text-secondary opacity-50 pointer-events-none">
+        <Icon size={24} aria-hidden />
       </div>
     )
   }
 
   return (
     <motion.div
-      className="text-2xl pointer-events-none"
+      className="text-secondary pointer-events-none"
       animate={{
         x: [0, x, x],
         y: [0, y, y],
@@ -211,13 +215,13 @@ export function SwipeArrow({ direction }: { direction: Direction }) {
         times: [0, 0.6, 1],
       }}
     >
-      {direction === "right" ? "👉" : direction === "left" ? "👈" : direction === "up" ? "👆" : "👇"}
+      <Icon size={24} aria-hidden />
     </motion.div>
   )
 }
 ```
 
-**Notes:** On iOS, use SF Symbols hand icons for native consistency. On web, emoji or SVG icons both work. The 0.5s `repeatDelay` creates a visual pause that prevents the loop from feeling frantic.
+**Notes:** On iOS, use SF Symbols hand icons for native consistency. On web, use the surface's icon library (`lucide-react` in try-ops and ops-web), never emoji (DESIGN.md §11). The 0.5s `repeatDelay` creates a visual pause that prevents the loop from feeling frantic.
 
 ---
 
@@ -296,6 +300,7 @@ struct DragHandIndicator: View {
 ```tsx
 "use client"
 import { motion, useReducedMotion } from "framer-motion"
+import { Hand } from "lucide-react"
 
 interface DragHandProps {
   from: { x: number; y: number }
@@ -309,7 +314,7 @@ export function DragHand({ from, to }: DragHandProps) {
 
   return (
     <motion.div
-      className="absolute text-3xl pointer-events-none"
+      className="absolute text-secondary pointer-events-none"
       style={{ left: from.x, top: from.y }}
       animate={{
         x: [0, 0, to.x - from.x, to.x - from.x],
@@ -325,7 +330,7 @@ export function DragHand({ from, to }: DragHandProps) {
         ease: "easeInOut",
       }}
     >
-      ✋
+      <Hand size={32} aria-hidden />
     </motion.div>
   )
 }
@@ -477,7 +482,7 @@ import { motion } from "framer-motion"
 export function LongPressRing({
   duration = 1,
   size = 56,
-  color = "#597794",
+  color = "#B5B5B5", // --text-2: neutral, never accent
   isHolding = false,
 }: {
   duration?: number

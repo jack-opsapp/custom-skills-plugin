@@ -26,7 +26,7 @@ flow-architect  →  tutorial-copywriter  →  tutorial-ux-design  →  implemen
 - Writing gesture hint text (swipe, drag, pinch instructions)
 - Reviewing or editing existing tutorial copy
 
-**NOT for:** Designing flow structure or phase sequences (use `flow-architect`). Marketing copy, app store descriptions, or website text (use `ops-copywriter`). General UI labels outside of tutorials.
+**NOT for:** Designing flow structure or phase sequences (use `flow-architect`). Marketing copy, app store descriptions, or website text (use `ops-copywriter:ops-copywriter`, which CLAUDE.md also requires for every OPS user-facing string, so load it alongside this skill for OPS tutorial copy). General UI labels outside of tutorials.
 
 ---
 
@@ -66,11 +66,11 @@ Write at a 5th-8th grade reading level. Field crews, not software engineers, are
 
 Save celebration language for real milestones. Do not praise trivial actions.
 
-- CORRECT after completing a form: "Nice work — your first project is live."
+- CORRECT after completing a form: "PROJECT CREATED. It's on your job board."
 - WRONG after tapping a button: "Great job tapping that button!"
 - WRONG after reading a tooltip: "You're doing amazing!"
 
-Reserve "Nice work," "Well done," and equivalent phrases for: completing a multi-step form, finishing a section of the tutorial, completing the entire tutorial.
+Reserve acknowledgment for: completing a multi-step form, finishing a section of the tutorial, completing the entire tutorial. For OPS, acknowledge by stating the result. Never use praise words ("Nice work," "Well done"): DESIGN.md §14 bans coaching language.
 
 ### Rule 6: Platform Tone
 
@@ -137,7 +137,7 @@ Document the chosen terms at the start of the copywriting process and reference 
 | "Drag to the accepted column" | 6 | Gesture |
 | "Swipe to close the project" | 6 | Gesture |
 | "Check your weekly schedule" | 5 | Orientation |
-| "Welcome to your job board" | 6 | Orientation |
+| "See every project in one place" | 6 | Orientation |
 | "Set the project start date" | 6 | Form |
 | "Add a client name" | 4 | Form |
 
@@ -154,7 +154,7 @@ Descriptions add context the headline cannot fit. They answer "so what?" for the
 | "Drag to the accepted column" | "Accepted projects show up on your schedule." |
 | "Check your weekly schedule" | "See every assigned job for the week ahead." |
 | "Set the project start date" | "Your crew will see this on their calendar." |
-| "Welcome to your job board" | "This is where all your projects live — from new leads to completed work." |
+| "See every project in one place" | "The job board holds them from new lead to completed work." |
 
 Rules for descriptions:
 - First sentence: what the feature does (functional)
@@ -171,7 +171,7 @@ Default label is "Continue." Use phase-specific variants only when the context c
 | "Continue" | Default. Most phases. Neutral progression. |
 | "Next" | Sequential phases where the user is moving through a series. |
 | "Got it" | After an explanation or orientation phase. Signals understanding. |
-| "Let's go" | Final phase before the user enters the real app. Energy and momentum. |
+| "Get started" | Final phase before the user enters the real app. Energy and momentum. |
 | "Done" | Completion screen. The tutorial is over. |
 | "Try it" | Before an action phase. Invites the user to perform the action. |
 | "See how" | Before a demonstration phase. Curiosity driver. |
@@ -198,17 +198,17 @@ Celebration copy appears at milestone phases and at tutorial completion.
 
 | Speed | Duration | Example |
 |-------|----------|---------|
-| Fast | <45 seconds | "Speed demon. You've got the basics down." |
-| Standard | 45-90 seconds | "Nice work — you're ready to run your first project." |
-| Slow | >90 seconds | "You're all set. Time to put it into action." |
+| Fast | <45 seconds | "DONE · 0:38. Now create your first real project." |
+| Standard | 45-90 seconds | "DONE · 1:12. Now create your first real project." |
+| Slow | >90 seconds | "DONE. Now create your first real project." |
 
 #### By milestone:
 
 | Milestone | Example |
 |-----------|---------|
-| First action completed | "First project created. You're officially in business." |
-| Midpoint reached | "Halfway there. Just a few more things to cover." |
-| Tutorial complete | "That's everything. Your job board is ready." |
+| First action completed | "PROJECT CREATED. It's on your job board." |
+| Midpoint reached | "HALFWAY · 3 OF 6." |
+| Tutorial complete | "THAT'S THE BASICS. Your job board is ready." |
 
 Include a completion stat when available: "Completed in 38 seconds" or "3 of 3 features explored."
 
@@ -218,14 +218,14 @@ Never use: "Congratulations!" (too formal), "Yay!" (too juvenile), "You did it!"
 
 Tutorial errors include: feature failed to load, network issue during tutorial, state corruption, or the user got lost.
 
-**Pattern:** `[What happened] + [What to do]`
+**Pattern:** `// ERROR — [WHAT FAILED]` + `[What to do]` (DESIGN.md §2: name the thing, offer the next action)
 
 | Situation | Copy |
 |-----------|------|
-| Generic error | "Something went wrong. Tap here to try again." |
-| Network error | "Looks like you're offline. Reconnect to continue." |
-| Resuming after exit | "Let's pick up where you left off." |
-| State mismatch | "Let's start this step over." |
+| Generic error | "// ERROR — STEP FAILED TO LOAD. Tap RETRY." |
+| Network error | "SYS :: OFFLINE. Reconnect to continue." |
+| Resuming after exit | "RESUME · STEP 3 OF 6" |
+| State mismatch | "STEP RESET. Try it again." |
 
 Rules:
 - Never blame the user ("You did something wrong")
@@ -235,22 +235,22 @@ Rules:
 
 ### Empty State Guidance
 
-Empty states appear on screens with no data. Each empty state is a mini-tutorial that teaches what belongs here.
+Empty states appear on screens with no data. In OPS they are not mini-tutorials: show the zero, name what is empty, and offer the action as a button (DESIGN.md §2, MOBILE.md §10).
 
-**Pattern:** `[What belongs here] + [How to fill it]`
+**Pattern:** `[Zero value]` + `// NO [ITEMS]` label + optional action button
 
 | Screen | Copy |
 |--------|------|
-| Job Board (empty) | "No projects yet — tap + to create your first." |
-| Calendar (empty) | "Your schedule is empty — create a project to see it here." |
-| Crew list (empty) | "No crew members added — invite your first team member." |
-| Expense list (empty) | "No expenses logged — add one from a project." |
+| Job Board (empty) | `0` · `// NO PROJECTS` · `[ NEW PROJECT ]` |
+| Schedule (empty) | `—` · `// NO PROJECTS SCHEDULED` · `[ NEW PROJECT ]` |
+| Crew list (empty) | `0` · `// NO CREW MEMBERS` · `[ INVITE CREW ]` |
+| Expense list (empty) | `$0` · `// NO EXPENSES LOGGED` |
 
 Rules:
-- Start with the empty state ("No [items] yet")
-- Follow with the action to resolve it ("tap/click [element] to [action]")
-- Use an em dash to connect the two parts
-- One line maximum
+- Show the zero: `0`, `$0`, `0%` or `—`
+- The label names what is empty: uppercase, `//` prefix
+- Add an action button only if the user can resolve the empty state from this screen
+- No coaching sentence, no illustration, no emoji
 
 ### Gesture Hint Text
 
@@ -300,9 +300,9 @@ Run this checklist on every piece of tutorial copy before delivery:
 | Keep headlines to 6-8 words | Write headline sentences longer than 10 words |
 | End descriptions with periods | End descriptions with exclamation points |
 | Use "Tap" (iOS) or "Click" (web) | Use "Press" for tap actions (ambiguous) |
-| Save praise for milestones | Praise every single action |
+| Acknowledge milestones by stating the result | Praise any action ("Nice work," "Great job") |
 | Provide a clear next action in errors | Blame the user or show error codes |
-| Use em dash for empty states | Use colons or semicolons in empty states |
+| Show the zero + `// NO [ITEMS]` in empty states | Write coaching sentences in empty states |
 | Test copy by reading it aloud | Ship copy without reading it at natural speed |
 | Match the app's existing terminology | Invent new terms for existing features |
 
@@ -325,13 +325,17 @@ Banking app    Enterprise SaaS    Consumer iOS    Social app    Game
 
 ### OPS App Calibration
 
-OPS sits at **Consumer iOS** on the spectrum — professional but approachable. The audience is field service contractors, not corporate executives.
+OPS tutorial copy is product copy: terse and tactical, quiet authority, never cheerleading (DESIGN.md §2 · VOICE & COPY). Plain words a crew lead would use, delivered like a status readout. The audience is trades business owners and their crews, not corporate executives.
+
+- Headlines and buttons render UPPERCASE (Cake Mono). Descriptions stay sentence case.
+- No exclamation points, no emoji, no "we" or "let's", no praise or coaching ("Nice work", "Great job").
+- Errors: `// ERROR — [WHAT FAILED]` + the next action. Empty states: the zero + `// NO [ITEMS]`.
 
 | Formal (too stiff) | OPS target | Casual (too loose) |
 |--------------------|------------|-------------------|
-| "Review your project portfolio" | "Check your projects" | "Yo, here are your gigs" |
-| "Navigate to the scheduling interface" | "See your weekly schedule" | "Peep your calendar real quick" |
-| "The system will process your submission" | "Your project is live" | "Boom! Nailed it!" |
+| "Review your project portfolio" | "CHECK YOUR PROJECTS" | "Yo, here are your gigs" |
+| "Navigate to the scheduling interface" | "SEE YOUR WEEK" | "Peep your calendar real quick" |
+| "The system will process your submission" | "PROJECT LIVE" | "Boom! Nailed it!" |
 
 ### Adjusting for Different Apps
 

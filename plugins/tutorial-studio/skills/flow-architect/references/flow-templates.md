@@ -195,7 +195,7 @@ A central screen (dashboard, home, hub) is the anchor. The tutorial radiates out
 
 ### Example Apps
 
-- **OPS app:** Hub (Job Board) → Spoke 1 (Calendar) → Spoke 2 (Create Project) → Spoke 3 (Settings) → Complete
+- **OPS app:** Hub (Job Board) → Spoke 1 (Schedule) → Spoke 2 (Create Project) → Spoke 3 (Settings) → Complete
 - **Banking app:** Hub (Account Summary) → Spoke 1 (Transfers) → Spoke 2 (Bills) → Spoke 3 (Budgets)
 - **Fitness app:** Hub (Dashboard) → Spoke 1 (Workouts) → Spoke 2 (Nutrition) → Spoke 3 (Progress)
 

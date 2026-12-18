@@ -35,8 +35,8 @@ flow-architect  →  tutorial-copywriter  →  tutorial-ux-design  →  implemen
 
 **REQUIRED:** Before designing anything, search for the project's design system file. Check these locations in order:
 
-1. `.interface-design/system.md` — primary location
-2. `.interface-design/systems/<project-name>.md` — project-specific variant
+1. OPS projects: `ops-design-system/project/DESIGN.md` (plus `mobile/MOBILE.md` for iOS). CLAUDE.md makes it mandatory, so load it without asking. Ignore the stale `.interface-design/system.md` still in ops-web.
+2. Other projects: `.interface-design/system.md` or `.interface-design/systems/<project-name>.md` (interface-design skill convention)
 3. Any file named `design-system.md`, `brand.md`, or `DESIGN.md` in the project root
 
 ### If a file is found

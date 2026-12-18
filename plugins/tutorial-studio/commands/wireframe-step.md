@@ -11,7 +11,7 @@ Phase to wireframe: $ARGUMENTS
 
 ## Process
 
-1. Load the project design system (check `.interface-design/system.md`)
+1. Load the project design system (for OPS: `ops-design-system/project/DESIGN.md`, plus `mobile/MOBILE.md` for iOS; otherwise `.interface-design/system.md` or the project's `DESIGN.md`)
 2. Establish context for this specific phase (screen, overlay state, target element)
 3. Map the complete overlay state:
    - Spotlight position and size

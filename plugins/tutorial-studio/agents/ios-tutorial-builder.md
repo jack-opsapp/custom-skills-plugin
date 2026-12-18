@@ -28,12 +28,12 @@ You are an iOS code generation agent specializing in tutorial/onboarding systems
 
 ## Architecture Reference
 
-Before generating code, read the existing OPS tutorial architecture as a pattern:
-- Phase definitions: `OPS/OPS/Tutorial/State/TutorialPhase.swift` — enum-driven phases with computed properties
-- State manager: `OPS/OPS/Tutorial/State/TutorialStateManager.swift` — ObservableObject tracking phase, timing, actions
-- Coordinator: `OPS/OPS/Tutorial/Wrappers/TutorialCreatorFlowWrapper.swift` — 8-layer Z-index system, real views with environment injection
-- UI components: `OPS/OPS/Tutorial/Views/` — tooltip, spotlight, action bar, swipe indicator
-- Design tokens: `OPS/OPS/Styles/OPSStyle.swift` — colors, fonts, spacing
+Before generating code, read the existing OPS tutorial architecture in `ops-ios/OPS/Tutorial/` as a pattern:
+- Phase definitions: `V2/TutorialPhaseV2.swift` — `Int` enum, one case per phase, `next`, `totalSteps`, analytics-safe `name` (v1: `TutorialPhase.swift`)
+- State manager: `V2/TutorialStateManagerV2.swift` — `@MainActor` ObservableObject tracking phase, timing, analytics (v1: `TutorialStateManager.swift`)
+- Flow view: `V2/TutorialFlowViewV2.swift` — one phase-driven view over sample data; Settings → Restart Tutorial opens it (v1: `TutorialFlowView.swift` + `Steps/`)
+- Shared: `Utilities/TutorialAnimations.swift`, `Utilities/TutorialHaptics.swift`, `TutorialAnalytics.swift` (writes the Supabase `tutorial_analytics` table)
+- Design tokens: `ops-ios/OPS/Styles/OPSStyle.swift`, `Animation+OPS.swift`, `Styles/Components/` — colors, fonts, spacing, motion
 
 ## Code Generation Process
 
@@ -49,7 +49,7 @@ Before generating code, read the existing OPS tutorial architecture as a pattern
    - 8-layer ZStack matching the Z-index spec
    - Tab switching with slide animation
    - NotificationCenter-based phase transitions
-   - Environment value injection (\.tutorialMode, \.tutorialPhase, \.tutorialStateManager)
+   - State passed down from the flow view's `@StateObject` manager, as `TutorialFlowViewV2` does (`\.tutorialMode` / `\.tutorialPhase` are compat stubs in `TutorialEnvironmentCompat.swift` marked for deletion; there is no `\.tutorialStateManager`)
 5. Generate UI components as needed:
    - TutorialTooltipView (positioned tooltip with progress bar)
    - TutorialSpotlight (dark overlay with rounded rect cutout)
