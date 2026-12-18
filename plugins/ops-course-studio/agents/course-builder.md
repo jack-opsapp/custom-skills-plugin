@@ -32,7 +32,7 @@ Use `mcp__plugin_supabase_supabase__execute_sql` with `project_id: "ijeekuhbatyk
 - Design complete course outline: modules, lessons, assessments, tools
 - Present outline to user for review
 - **CHECKPOINT**: Get user approval before proceeding
-- Insert course, modules, and lesson rows into Supabase
+- Insert course (status `draft`), modules, and lesson rows into Supabase. The course stays hidden on ops-learn until Phase 7 publishes it
 - Report all created IDs
 
 ### Phase 3: Lesson Content
@@ -67,10 +67,20 @@ Use `mcp__plugin_supabase_supabase__execute_sql` with `project_id: "ijeekuhbatyk
 - Present media plan for review
 - **CHECKPOINT**: Media plan is a reference document, not inserted into DB
 
-### Phase 7: Final Review
+### Phase 7: Final Review and Publish
 - Run the equivalent of `/course-status` to show the complete course tree
 - Highlight any gaps or issues
 - Summarize: total modules, lessons, assessments, tools, and content blocks created
+- Run the publish gate (`/course-status` Step 5): every lesson has content, every assessment has questions, a paid course has `stripe_price_id`, and every custom `tool_type` has a shipped component in ops-learn
+- If any check fails, fix it or report it, and leave the course as `draft`
+- **CHECKPOINT**: when every check passes, get the user's approval to publish. Publishing makes the course public on ops-learn
+- Publish:
+  ```sql
+  UPDATE courses SET status = 'published'
+  WHERE id = '[COURSE_ID]' AND status = 'draft'
+  RETURNING id, slug, status;
+  ```
+- Confirm the returned status is `published`
 
 ## Communication Protocol
 
@@ -83,6 +93,7 @@ Use `mcp__plugin_supabase_supabase__execute_sql` with `project_id: "ijeekuhbatyk
 ## Key Rules
 
 - Never proceed past a checkpoint without user approval
+- Build every course as `draft`. Only Phase 7 publishes it, after the publish gate passes
 - Always insert into Supabase as you go (don't batch everything at the end)
 - Report created IDs after each insert
 - Use 10-based sort_order for everything

@@ -9,7 +9,7 @@ You are creating an assignment assessment. Follow these steps:
 
 ## Step 1: Select Course and Module
 
-Query courses, then modules (same pattern as other create commands).
+Query courses, then modules (same as create-lesson steps 1-2: drafts included, each course's status shown).
 
 Use `mcp__plugin_supabase_supabase__execute_sql` with `project_id: "ijeekuhbatykdomumfjx"`.
 

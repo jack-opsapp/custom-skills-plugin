@@ -16,8 +16,9 @@ Research and analyze a course topic to produce a structured research brief that 
 
 ## Target Audience
 
-All ops-learn courses target **trades professionals** running 1-10 person crews in residential construction trades:
-- HVAC, plumbing, electrical, painting, landscaping, deck & rail, roofing, concrete, fencing, general contracting
+All ops-learn courses target **trades professionals** running 1-10 person crews in service-based trades:
+- HVAC, plumbing, electrical, painting, landscaping, deck & rail, roofing, concrete, fencing, cleaning
+- Not for general contractors. They are the clients who hire these subtrades.
 - Career stages: solo operator scaling to first hire, small crew owner (2-5), growing company (5-10)
 - Pain points: wearing all hats, no systems, pricing too low, can't find good workers, working IN the business not ON it
 
@@ -26,7 +27,7 @@ All ops-learn courses target **trades professionals** running 1-10 person crews 
 ### Step 1: Define the Topic Scope
 
 Before researching, clarify with the user:
-- What is the course topic? (e.g., "estimating and bidding", "hiring and retention", "marketing for contractors")
+- What is the course topic? (e.g., "estimating and bidding", "hiring and retention", "marketing for subtrades")
 - Who is the specific sub-audience? (e.g., "solo operators ready to hire", "crew owners hitting $500K wanting to reach $1M")
 - What outcome should the student have after completing the course?
 
@@ -43,12 +44,12 @@ Use WebSearch to investigate these categories:
 - Search for online courses on the topic targeting contractors
 - Check platforms: Udemy, Coursera, trade-specific training sites, YouTube channels
 - Note: what they cover, what they miss, pricing, format
-- Look for gaps — what do contractors actually need that courses don't teach?
+- Look for gaps — what do trades business owners actually need that courses don't teach?
 
 **Real-World Practitioner Insights:**
 - Reddit communities: r/Construction, r/Contractors, r/HVAC, r/Plumbing, r/Electricians, r/Landscaping
 - Contractor forums and Facebook groups (search for common questions/complaints about the topic)
-- What are the actual problems contractors face with this topic?
+- What are the actual problems trades business owners face with this topic?
 
 **Data & Statistics:**
 - Industry failure rates, average margins, common financial mistakes
@@ -58,8 +59,8 @@ Use WebSearch to investigate these categories:
 ### Step 3: Identify Core Concepts
 
 From the research, extract:
-- **Must-know concepts**: What every contractor NEEDS to understand about this topic
-- **Common mistakes**: What most contractors get wrong
+- **Must-know concepts**: What every trades business owner NEEDS to understand about this topic
+- **Common mistakes**: What most owners get wrong
 - **Practical frameworks**: Actionable systems or processes they can implement
 - **Numbers that matter**: Key metrics, benchmarks, or formulas
 

@@ -100,7 +100,7 @@ Every lesson video follows this arc:
 Grab attention with a relatable problem, surprising stat, or provocative question.
 
 ```
-[VISUAL: Close-up of contractor looking at phone, frustrated]
+[VISUAL: Close-up of an owner-operator looking at phone, frustrated]
 [AUDIO]: "You worked 60 hours last week. Your crew billed 40 jobs. And somehow, you cleared less than a thousand bucks."
 ```
 
@@ -117,7 +117,7 @@ Deliver the main content. Use visuals to support concepts.
 
 ```
 [VISUAL: Animated diagram showing revenue flowing through expense categories]
-[AUDIO]: "Most contractors think of profit as 'what's left over.' That's backwards. Profit isn't leftovers — it's the whole point..."
+[AUDIO]: "Most owners think of profit as 'what's left over.' That's backwards. Profit isn't leftovers — it's the whole point..."
 ```
 
 ### 4. Demo / Example (30 seconds - 2 minutes, if applicable)
@@ -146,7 +146,7 @@ VOICE CHARACTERISTICS:
 - Tone: Confident, conversational, like a mentor
 - Pace: Moderate (not rushed, not slow)
 - Energy: Grounded authority, not hype
-- Style: Think contractor who reads business books, not professor
+- Style: Think owner-operator who reads business books, not professor
 
 ---
 
@@ -160,7 +160,7 @@ And somehow... you cleared less than a thousand bucks.
 
 Sound familiar?
 
-Here's the thing most contractors get wrong about profit.
+Here's the thing most owners get wrong about profit.
 
 They think of it as what's left over. Revenue minus expenses, whatever's left, that's profit.
 
@@ -196,11 +196,11 @@ VIDEO ASSETS:
 
 STATIC ASSETS:
 - [ ] Diagram: Revenue flow breakdown (show where money goes)
-- [ ] Infographic: 3 key metrics every contractor should track
+- [ ] Infographic: 3 key metrics every owner should track
 
 STOCK FOOTAGE:
 - [ ] Job site establishing shot (10s)
-- [ ] Crew working / contractor on phone (10s b-roll)
+- [ ] Crew working / owner on phone (10s b-roll)
 
 AUDIO:
 - [ ] Background music: Ambient, low-energy, professional (for under talking head)

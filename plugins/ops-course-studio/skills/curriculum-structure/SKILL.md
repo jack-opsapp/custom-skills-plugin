@@ -19,7 +19,7 @@ Transform a research brief (from curriculum-research) or topic description into 
 1. **Progressive complexity**: Each module builds on the previous. Early modules establish foundations, later modules apply and extend.
 2. **Single-topic lessons**: Each lesson teaches ONE concept well. 10-20 minutes. If it takes longer, split it.
 3. **Learn-then-apply rhythm**: Teach a concept (lesson) → check understanding (quiz) → apply it (assignment) → prove mastery (test).
-4. **Trades-first**: Every lesson should connect to real contractor scenarios. No abstract theory without practical grounding.
+4. **Trades-first**: Every lesson should connect to real trades scenarios. No abstract theory without practical grounding.
 5. **Engagement through interactivity**: Place interactive tools where students benefit from exploring their own numbers or scenarios.
 
 ## Course Structure Rules
@@ -54,7 +54,7 @@ Present the course structure as a detailed outline:
 
 ```
 # Course: [Title] ([slug])
-Price: $X | Estimated Duration: Y min | Status: published
+Price: $X | Estimated Duration: Y min | Status: draft (published after the publish gate)
 
 ## Module 1: [Title] (sort: 10)
 Outcome: [What the student can do after this module]
@@ -88,7 +88,7 @@ Outcome: [What the student can do after this module]
 
 Once the user approves the structure:
 1. Use `mcp__plugin_supabase_supabase__execute_sql` with project_id `ijeekuhbatykdomumfjx` to INSERT:
-   - The course row
+   - The course row, with status `draft` (ops-learn hides drafts; a half-built course must never be public)
    - All module rows
    - All lesson rows (content blocks come later via lesson-copywriter)
    - Assessment placeholders (questions come later via quiz/assignment/test-authoring skills)

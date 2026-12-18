@@ -28,12 +28,21 @@ CREATE TABLE courses (
   description text,
   thumbnail_url text,
   price_cents integer NOT NULL DEFAULT 0,
-  status text NOT NULL DEFAULT 'draft',  -- 'draft' | 'published'
+  status course_status NOT NULL DEFAULT 'draft',  -- enum below
   sort_order integer NOT NULL DEFAULT 0,
   estimated_duration_minutes integer,
-  created_at timestamptz DEFAULT now()
+  created_at timestamptz NOT NULL DEFAULT now(),
+  updated_at timestamptz NOT NULL DEFAULT now(),  -- maintained by trigger courses_updated_at
+  stripe_price_id text,  -- Stripe Price ID; required for a paid course (see below)
+  display_enrollments integer DEFAULT 0,       -- vanity metrics, edited in the ops-web
+  display_rating numeric(2,1) DEFAULT 0,       -- admin (/admin/learn/[courseId]);
+  display_review_count integer DEFAULT 0       -- course authoring leaves them at defaults
 );
 ```
+
+**course_status enum values:** `draft`, `published`, `archived`. ops-learn lists and serves only `published` courses.
+
+**Paid courses:** checkout runs through the `stripe-create-checkout-session` Edge Function, which rejects a course with `price_cents > 0` and no `stripe_price_id` ("Course has no Stripe price configured"). Set both together.
 
 ### modules
 ```sql
@@ -43,7 +52,7 @@ CREATE TABLE modules (
   title text NOT NULL,
   description text,
   sort_order integer NOT NULL DEFAULT 0,
-  created_at timestamptz DEFAULT now()
+  created_at timestamptz NOT NULL DEFAULT now()
 );
 ```
 
@@ -58,7 +67,7 @@ CREATE TABLE lessons (
   duration_minutes integer,
   sort_order integer NOT NULL DEFAULT 0,
   is_preview boolean NOT NULL DEFAULT false,
-  created_at timestamptz DEFAULT now(),
+  created_at timestamptz NOT NULL DEFAULT now(),
   UNIQUE(module_id, slug)
 );
 ```
@@ -71,11 +80,13 @@ CREATE TABLE content_blocks (
   type content_block_type NOT NULL,  -- enum below
   content jsonb NOT NULL DEFAULT '{}'::jsonb,
   sort_order integer NOT NULL DEFAULT 0,
-  created_at timestamptz DEFAULT now()
+  created_at timestamptz NOT NULL DEFAULT now()
 );
 ```
 
-**content_block_type enum values:** `video`, `text`, `download`, `action_item`, `quiz`, `interactive_tool`
+**content_block_type enum values:** `video`, `text`, `download`, `quiz`, `action_item`, `image`, `embed`, `assignment`, `interactive_tool`
+
+ops-learn's lesson renderer (`LessonPlayer.tsx`) handles only `video`, `text`, `download`, `action_item`, `quiz` and `interactive_tool`. The database accepts `image`, `embed` and `assignment`, but those blocks render nothing. Don't use them.
 
 ### assessments
 ```sql
@@ -108,7 +119,7 @@ CREATE TABLE assessment_submissions (
   answers jsonb NOT NULL,
   score integer,
   feedback jsonb,
-  status text NOT NULL DEFAULT 'submitted',  -- 'submitted' | 'graded'
+  status text NOT NULL DEFAULT 'submitted',  -- 'submitted' | 'graded' | 'error' (no CHECK; set by ops-learn's API)
   created_at timestamptz NOT NULL DEFAULT now(),
   graded_at timestamptz,
   UNIQUE(user_id, assessment_id, attempt_number)
@@ -135,8 +146,9 @@ CREATE TABLE enrollments (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   user_id text NOT NULL,
   course_id uuid NOT NULL REFERENCES courses(id) ON DELETE CASCADE,
-  status text NOT NULL DEFAULT 'active',
   enrolled_at timestamptz NOT NULL DEFAULT now(),
+  completed_at timestamptz,
+  status enrollment_status NOT NULL DEFAULT 'active',  -- 'active' | 'completed' | 'expired' | 'purchased'
   UNIQUE(user_id, course_id)
 );
 ```
@@ -147,8 +159,10 @@ CREATE TABLE lesson_progress (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   user_id text NOT NULL,
   lesson_id uuid NOT NULL REFERENCES lessons(id) ON DELETE CASCADE,
-  status text NOT NULL DEFAULT 'completed',
-  completed_at timestamptz DEFAULT now(),
+  status lesson_progress_status NOT NULL DEFAULT 'not_started',  -- 'not_started' | 'in_progress' | 'completed'
+  started_at timestamptz,
+  completed_at timestamptz,
+  last_position_seconds integer NOT NULL DEFAULT 0,
   UNIQUE(user_id, lesson_id)
 );
 ```
@@ -228,6 +242,8 @@ Allowed attributes: href, src, alt, class, target, rel.
 
 **Input types:** `currency`, `number`, `percentage`
 **Output formats:** `currency`, `number`, `percentage`
+
+**Rendering (ops-learn `InteractiveTool.tsx`):** `lien_deadline_calculator`, `cash_flow_forecaster` and `payment_terms_designer` render bespoke components. Every other `tool_type` renders through `FormulaTool`, and only when the config has both `inputs` and `outputs`. Any other config renders nothing.
 
 ---
 
@@ -326,8 +342,17 @@ Interactive tool output formulas use a safe expression parser (NO code execution
 ### Insert a course
 ```sql
 INSERT INTO courses (title, slug, description, price_cents, status, sort_order, estimated_duration_minutes)
-VALUES ('Course Title', 'course-slug', 'Description here.', 0, 'published', 10, 120)
-RETURNING id, title, slug;
+VALUES ('Course Title', 'course-slug', 'Description here.', 0, 'draft', 10, 120)
+RETURNING id, title, slug, status;
+```
+Always insert as `draft`: ops-learn hides drafts, and a half-built course must never be public. For a paid course, also insert `stripe_price_id` (the Stripe Price ID). Checkout rejects a paid course without it.
+
+### Publish a course
+Only after the course passes the publish gate in `/course-status` (Step 5) and the user approves:
+```sql
+UPDATE courses SET status = 'published'
+WHERE id = 'COURSE_UUID' AND status = 'draft'
+RETURNING id, slug, status;
 ```
 
 ### Insert a module
@@ -369,22 +394,5 @@ VALUES (
 RETURNING id, title, type;
 ```
 
-### Query course tree (for /course-status)
-```sql
-SELECT
-  c.id as course_id, c.title as course_title, c.slug as course_slug,
-  c.status, c.price_cents, c.estimated_duration_minutes,
-  m.id as module_id, m.title as module_title, m.sort_order as module_sort,
-  l.id as lesson_id, l.title as lesson_title, l.slug as lesson_slug,
-  l.duration_minutes, l.sort_order as lesson_sort,
-  a.id as assessment_id, a.title as assessment_title, a.slug as assessment_slug,
-  a.type as assessment_type, a.sort_order as assessment_sort,
-  cb.id as block_id, cb.type as block_type, cb.sort_order as block_sort
-FROM courses c
-LEFT JOIN modules m ON m.course_id = c.id
-LEFT JOIN lessons l ON l.module_id = m.id
-LEFT JOIN content_blocks cb ON cb.lesson_id = l.id
-LEFT JOIN assessments a ON a.module_id = m.id
-WHERE c.slug = 'COURSE_SLUG'
-ORDER BY m.sort_order, COALESCE(l.sort_order, a.sort_order + 1000), cb.sort_order;
-```
+### Query a course tree
+Use the queries in `commands/course-status.md`: Step 2 (lessons and assessments per module), Step 3 (content blocks per lesson) and Step 5 (counts and publish gate). Never join `content_blocks` and `assessments` in one query: each lesson's blocks multiply against the module's assessments and inflate every count.

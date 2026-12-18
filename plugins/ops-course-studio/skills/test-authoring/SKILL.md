@@ -76,7 +76,7 @@ For a "Foundation" module with lessons on Owner's Trap, Business Mindset, and Bu
   {
     "id": "ft2",
     "type": "multiple_choice",
-    "question": "When calculating your true profit margin, which cost do most contractors forget to include?",
+    "question": "When calculating your true profit margin, which cost do most owner-operators forget to include?",
     "options": [
       "Material costs",
       "Subcontractor payments",
@@ -109,7 +109,7 @@ For a "Foundation" module with lessons on Owner's Trap, Business Mindset, and Bu
   {
     "id": "ft5",
     "type": "short_answer",
-    "question": "Why is 'being busy' a dangerous metric for measuring business success? What should a contractor track instead?",
+    "question": "Why is 'being busy' a dangerous metric for measuring business success? What should a business owner track instead?",
     "rubric": "Full credit for explaining that busyness doesn't equal profitability (can be busy and losing money), with at least 2 alternative metrics (e.g., profit margin, effective hourly rate, revenue per employee, close rate). Partial credit for understanding the concept but weak on alternatives. No credit for generic answers.",
     "points": 15
   },

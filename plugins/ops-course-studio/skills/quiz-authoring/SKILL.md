@@ -53,7 +53,7 @@ Create quiz assessments with well-crafted questions that test comprehension of l
 {
   "id": "q1",
   "type": "multiple_choice",
-  "question": "A contractor charges $2,500 for a job with $400 in materials, $200 in labor, and $100 in overhead. What is the profit margin?",
+  "question": "An owner-operator charges $2,500 for a job with $400 in materials, $200 in labor, and $100 in overhead. What is the profit margin?",
   "options": ["28%", "52%", "72%", "80%"],
   "correct_answer": 2,
   "points": 10
@@ -96,7 +96,7 @@ Create quiz assessments with well-crafted questions that test comprehension of l
 {
   "id": "q3",
   "type": "short_answer",
-  "question": "Explain why a contractor might be busy but not profitable. Give a specific example from the trades.",
+  "question": "Explain why a trades business might be busy but not profitable. Give a specific example from the trades.",
   "rubric": "Full credit for identifying that revenue does not equal profit, with a specific trades example (e.g., underpricing jobs, not accounting for overhead, slow-paying clients). Partial credit for correct concept without specific example. No credit for vague or irrelevant answers.",
   "points": 15
 }
@@ -107,7 +107,7 @@ Create quiz assessments with well-crafted questions that test comprehension of l
 1. **Read the lesson(s)** this quiz covers — understand what was taught
 2. **Identify 3-5 key concepts** from the lesson content
 3. **Write one question per concept** — mix MC and short answer (typically 2-3 MC + 1 short answer)
-4. **Review for clarity** — would a contractor understand exactly what's being asked?
+4. **Review for clarity** — would a trades business owner understand exactly what's being asked?
 5. **Assign IDs** — use a prefix related to the quiz (e.g., `fqc1`, `fqc2` for "Foundation Quick Check")
 6. **Calculate total points** — verify they sum correctly
 

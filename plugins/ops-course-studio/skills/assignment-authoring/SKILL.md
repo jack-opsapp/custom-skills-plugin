@@ -104,7 +104,7 @@ Rubrics are critical — they guide the AI grader (gpt-4o-mini). Write rubrics t
 - **No theoretical questions**: "Define profit margin" belongs in a quiz, not an assignment
 - **No yes/no questions**: "Do you track your expenses?" — not useful
 - **No questions with a "right" answer**: Assignments test APPLICATION, not recall
-- **No hypothetical scenarios**: "Imagine you're a plumber..." — the student IS a contractor, use their reality
+- **No hypothetical scenarios**: "Imagine you're a plumber..." — the student IS a trades business owner, use their reality
 - **No overwhelming scope**: 1-3 questions max. Better to go deep on one exercise than shallow on five.
 
 ## Process

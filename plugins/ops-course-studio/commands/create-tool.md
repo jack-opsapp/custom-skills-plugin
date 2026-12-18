@@ -9,10 +9,10 @@ You are creating an interactive tool as a content block within a lesson. Follow 
 
 ## Step 1: Select Course, Module, and Lesson
 
-Query courses → modules → lessons:
+Query courses (drafts included, with each course's status) → modules → lessons:
 
 ```sql
-SELECT id, title, slug FROM courses WHERE status = 'published' ORDER BY sort_order;
+SELECT id, title, slug, status FROM courses WHERE status IN ('draft', 'published') ORDER BY sort_order;
 ```
 ```sql
 SELECT id, title, sort_order FROM modules WHERE course_id = '[COURSE_ID]' ORDER BY sort_order;
@@ -74,6 +74,8 @@ VALUES (
 )
 RETURNING id;
 ```
+
+Custom tools use the same insert, but only after the component has shipped to ops-learn. Until then the block renders nothing.
 
 ## Step 6: Confirm
 

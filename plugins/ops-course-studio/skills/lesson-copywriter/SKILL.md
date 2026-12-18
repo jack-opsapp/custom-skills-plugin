@@ -16,14 +16,18 @@ Write lesson content in the OPS educational voice and structure it as insertable
 
 ## The OPS Educational Voice
 
-Different from the OPS marketing voice. This is teaching, not selling.
+Lessons are long-form, so they use OPS's long-form register: the core OPS voice (serious, confident, understated; no emoji, no exclamation points) plus Sam Parr's copywriting guide (`ops-web/docs/journal/voice/blog-voice-sam-parr.md`). This is teaching, not selling.
 
-**Tone**: Like a successful contractor mentoring a peer over coffee. Direct, practical, no-BS. The authority comes from experience, not credentials.
+**Tone**: Like a successful trades business owner mentoring a peer over coffee. Direct, practical, no-BS. The authority comes from experience, not credentials.
 
 **Characteristics:**
 - Conversational but authoritative
 - Uses "you" and "your" — speaks directly to the reader
-- Short paragraphs (2-3 sentences max)
+- Grade 7-8 reading level: plain, everyday words
+- Sentences of about 25 words or fewer, most of them shorter
+- Paragraphs of 2-4 sentences
+- Few adverbs: a strong verb beats a weak verb propped up by an -ly word
+- Headings in plain English, 3-10 words. Clear beats clever: no riddles, puns or slogans
 - Uses trades terminology naturally (not explained like a glossary)
 - Concrete examples from real trades businesses
 - Avoids academic language, corporate jargon, filler words
@@ -31,9 +35,9 @@ Different from the OPS marketing voice. This is teaching, not selling.
 - Uses analogies from the job site to explain business concepts
 
 **Example voice:**
-> You know that feeling when you're on the third callback for the same job, your phone's blowing up with two other clients, and you still haven't sent last week's invoices? That's not a busy day. That's a broken system.
+> You know the feeling. You're on the third callback for the same job, your phone's blowing up with two other clients, and last week's invoices still haven't gone out. That's not a busy day. That's a broken system.
 >
-> Here's the truth most contractors don't want to hear: if your business can't run without you touching every job, you don't own a business. You own a job that controls your life.
+> Here's the truth most owners don't want to hear: if your business can't run without you touching every job, you don't own a business. You own a job that controls your life.
 
 **Anti-patterns:**
 - "In this lesson, we will explore the fundamental principles of..." (academic)
@@ -64,7 +68,7 @@ Content is HTML stored in JSONB: `{"html": "..."}`
 **Structure rules:**
 - Use `<h2>` for main sections within the lesson
 - Use `<h3>` for subsections
-- Use `<p>` for body text — keep paragraphs to 2-3 sentences
+- Use `<p>` for body text — keep paragraphs to 2-4 sentences
 - Use `<strong>` for emphasis (sparingly — if everything is bold, nothing is)
 - Use `<ul>` / `<ol>` for lists — trades people skim, make content scannable
 - Use `<blockquote>` for key takeaways, memorable quotes, or "the bottom line"
@@ -74,7 +78,7 @@ Content is HTML stored in JSONB: `{"html": "..."}`
 **Good text block:**
 ```json
 {
-  "html": "<h2>The Real Cost of \"Being Busy\"</h2><p>Every contractor I've ever met says they're busy. Trucks rolling, phones ringing, crews out on jobs. But here's the question nobody wants to answer: <strong>how much of that busy actually turns into money in your pocket?</strong></p><p>Most contractors have no idea. They look at the top line — total revenue — and assume they're doing well. But revenue is vanity. Profit is sanity.</p><blockquote>If you can't tell me your profit margin on your last five jobs within 30 seconds, you're guessing. And guessing is how contractors go broke while staying busy.</blockquote>"
+  "html": "<h2>The Real Cost of \"Being Busy\"</h2><p>Every owner I've ever met says they're busy. Trucks rolling, phones ringing, crews out on jobs. But here's the question nobody wants to answer: <strong>how much of that busy actually turns into money in your pocket?</strong></p><p>Most owners have no idea. They look at the top line — total revenue — and assume they're doing well. But revenue is vanity. Profit is sanity.</p><blockquote>If you can't tell me your profit margin on your last five jobs within 30 seconds, you're guessing. And guessing is how owners go broke while staying busy.</blockquote>"
 }
 ```
 
@@ -138,7 +142,7 @@ Quick self-check questions — not graded, just reflective:
 3. **Write the text blocks**: Core teaching content in OPS voice
 4. **Write the action item**: One concrete next step
 5. **Add optional blocks**: Video placeholder, download, inline quiz, interactive tool reference
-6. **Review**: Read it out loud. Does it sound like a contractor talking, or a textbook?
+6. **Review**: Read it out loud. Does it sound like an owner-operator talking, or a textbook?
 
 ## Insert Template
 

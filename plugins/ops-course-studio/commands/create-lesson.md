@@ -9,10 +9,10 @@ You are adding a new lesson to an ops-learn course. Follow these steps:
 
 ## Step 1: Select Course
 
-Query and display available courses:
+Query and display available courses, drafts included, with each course's status:
 
 ```sql
-SELECT id, title, slug FROM courses WHERE status = 'published' ORDER BY sort_order;
+SELECT id, title, slug, status FROM courses WHERE status IN ('draft', 'published') ORDER BY sort_order;
 ```
 
 Use `mcp__plugin_supabase_supabase__execute_sql` with `project_id: "ijeekuhbatykdomumfjx"`.
@@ -37,7 +37,7 @@ Show what's already in this module:
 SELECT 'lesson' as kind, title, slug, sort_order, duration_minutes::text as detail
 FROM lessons WHERE module_id = '[MODULE_ID]'
 UNION ALL
-SELECT 'assessment', title, slug, sort_order, type as detail
+SELECT 'assessment', title, slug, sort_order, type::text as detail
 FROM assessments WHERE module_id = '[MODULE_ID]'
 ORDER BY sort_order;
 ```

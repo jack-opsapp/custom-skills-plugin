@@ -140,7 +140,7 @@ profit_per_job > 0 ? monthly_fixed / profit_per_job : 0
 
 When the tool needs more than formula-driven inputs/outputs:
 
-1. **Write a React component** in `src/components/tools/ToolName.tsx`
+1. **Write a React component** in `src/components/tools/ToolName.tsx` in the ops-learn repo (`jack-opsapp/ops-learn`), not ops-site, which has its own `src/components/tools/`
 2. **Use OPS design tokens**: `ops-surface`, `ops-border`, `ops-accent`, `ops-text-primary`, `ops-text-secondary`
 3. **Use Framer Motion** for animations and transitions
 4. **Mobile-first**: Must work on phones (field crews use mobile)
@@ -148,6 +148,8 @@ When the tool needs more than formula-driven inputs/outputs:
 6. **Import into InteractiveTool.tsx**: Add a new `tool_type` case to the switch
 
 For custom tools, the `content_blocks.content` JSONB stores a `tool_type` that maps to the custom component, plus any config the component needs.
+
+Insert a custom tool's content block only after its component has shipped to ops-learn. Until the `tool_type` has a case in `InteractiveTool.tsx`, a config without `inputs` and `outputs` renders nothing.
 
 ## Insert Template (Formula-Driven)
 
