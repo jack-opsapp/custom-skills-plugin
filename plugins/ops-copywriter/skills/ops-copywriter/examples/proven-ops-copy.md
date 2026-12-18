@@ -1,6 +1,6 @@
 # Proven OPS Copy
 
-Real copy that's live, tested, and converting. Use these as voice calibration. Match the energy, not the exact words.
+Real copy that's live, tested, and converting (checked against the live site and App Store listing on 2026-09-28). Use these as voice calibration. Match the energy, not the exact words.
 
 ---
 
@@ -17,7 +17,7 @@ Built by trades, for trades. Your software should handle the chaos so you don't 
 -- Jack, Founder
 
 **Trust Line:**
-Get started for free. No credit card. Rated 5.0.
+Get started for free · No credit card · No training required
 
 ---
 
@@ -90,7 +90,7 @@ CREWS THAT SWITCHED AREN'T GOING BACK
 
 **Testimonial 2:**
 "OPS is saving me likely 2 hours daily of coordination and back & forth, which has impressed me, but more surprising is how much more efficient my crew is. Can't explain it, but they are getting jobs done faster, and we are getting less callbacks. No complaints here."
--- Jorge R., Painting Contractor, Kelowna
+-- Jorge R., Painting, Kelowna
 
 **Testimonial 3:**
 "It's an absolute game changer."
@@ -111,7 +111,7 @@ START FREE. UPGRADE WHEN YOU'RE READY.
 No credit card. No commitment. Cancel anytime.
 
 **Callout:**
-After your free trial, pick the plan that fits your crew size. All plans include the same features -- you only pay based on how many people you're managing.
+Start free. Plans scale with crew size, and every feature is included at every tier. No credit card. No contract. (Live prices sit on the plans page. Never copy them from memory.)
 
 ---
 
@@ -146,18 +146,15 @@ Get started for free. No credit card. No training required.
 
 ## App Store Description (Excerpt)
 
-Track jobs, schedule crews, and manage your field business -- all from one app built specifically for trades.
+OPS — THE END-TO-END CRM FOR TRADES
 
-OPS is the project management app designed by contractors, for contractors. No complicated features you'll never use. No steep learning curve. Just the tools you need to run your business from the job site.
+OPS runs your whole business from lead to paid. Sales pipeline, quoting, invoicing, scheduling, crew dispatch, field execution — one platform, with an iOS field app that actually works offline. Built for specialized trades running 1 to 10 person crews.
 
-BUILT FOR THE FIELD
-- Dark theme reduces screen glare in bright sunlight
-- Large touch targets work with gloves
-- Offline mode keeps you working without signal
-- Fast, simple interface your whole crew can use
+REAL OFFLINE. The iOS app is offline-first from the ground up. Jobs load in basements, rural routes, dead zones — because they were already cached. Updates queue and sync when signal returns.
 
-TRUSTED BY CONTRACTORS
-Built by people who've swung hammers, not just keyboards.
+DIRECT LINE TO THE FOUNDER. You tell us what's missing. We ship weekly.
+
+(Source: `ops-software-bible/app-store-listing.txt`. Two lines in the live listing break current rules and are left out here on purpose: "AI EMAIL LEAD IMPORT" leads with AI, and "A THIRD THE PRICE OF JOBBER" is flagged as misleading in `14_FEATURE_POSITIONING.md`. Don't imitate either.)
 
 ---
 

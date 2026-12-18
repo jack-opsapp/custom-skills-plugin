@@ -50,7 +50,7 @@ For when attention is scarce. Lead with something that stops the scroll, back it
 
 **Prove:** "Bobby's crew went from chaos to organized in one week. His foreman went from liability to lead. Real quote: 'He's happy as a dog with two tails.'"
 
-**Push:** "See what OPS does. Free to try."
+**Push:** "See what OPS does. Start free."
 
 ---
 
@@ -180,7 +180,7 @@ Proven headline structures for OPS. Fill in the brackets.
 ### The Result Quote
 "[Specific result] - [Name], [Trade], [Location]"
 
-Example: "Saving me 2 hours daily of coordination." - Jorge R., Painting Contractor, Kelowna
+Example: "Saving me 2 hours daily of coordination." - Jorge R., Painting, Kelowna
 
 ### The Transformation
 "We went from [before state] to [after state]."

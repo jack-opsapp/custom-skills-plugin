@@ -1,12 +1,14 @@
 # OPS Brand Voice Bible
 
+> **Scope:** this bible is the foundation for every OPS surface. Product/app copy uses it at its tersest. Long-form (OPS Journal posts, landing-page long copy, email sequences, social captions) keeps this foundation and is written by Sam Parr's copywriting guide in `blog-voice-sam-parr.md`. Banned words, hard rules and brand facts apply to both registers.
+
 ## Brand Essence
 
 **Dependable Field Partner.** OPS exists to make trade workers' lives easier through technology that just works in any environment.
 
 ## Core Values (In Order of Priority)
 
-1. **Built By Trades, For Trades** - Not a tech company that "discovered" construction. A contractor who built what he needed.
+1. **Built By Trades, For Trades** - Not a tech company that "discovered" construction. An owner-operator who built what his crew needed.
 2. **No Unnecessary Complexity** - If it needs a manual, it's wrong.
 3. **Reliability Above All** - Works offline. Works in rain. Works with gloves. Works.
 4. **Field-First Design** - Dark theme for sun glare. Big buttons for rough hands. Fast for bad signal.
@@ -54,7 +56,7 @@ This is the heart. The pride-in-your-work poetry. The emotional resonance that m
 - Dignity of labor - never condescend to the trade
 - Rhythm and cadence in sentences (read it out loud)
 - Specific sensory details over abstract concepts
-- The contractor is the hero of the story, not OPS
+- The owner-operator and the crew are the hero of the story, not OPS
 
 ### Musk Energy (20% of the voice)
 
@@ -110,6 +112,7 @@ Match intensity to context:
 - **FAQ**: Honest, conversational, disarmingly real
 - **Push notification**: Ultra-concise, actionable
 - **Social media**: Relatable, sometimes raw, always real
+- **Long-form (journal, email sequences, landing long copy)**: A smart friend explaining it over coffee. Plain words, short sentences, a story and one clear insight (see `blog-voice-sam-parr.md`)
 
 ## DO/DON'T Examples
 
@@ -205,7 +208,7 @@ These words never appear in OPS copy:
 "I scaled a deck and railing business from 0 to $1.6M in 4 years. Tried Jobber, ServiceTitan, Housecall Pro. None of them worked the way my crew actually works. So I built OPS."
 
 **Short version:**
-"Built by a contractor who couldn't find software his crew would use."
+"Built by an owner-operator who couldn't find software his crew would use."
 
 **One-liner:**
 "Born on job sites, not in boardrooms."

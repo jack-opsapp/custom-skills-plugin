@@ -1,6 +1,6 @@
 ---
 name: ops-copywriter
-version: 1.0.0
+version: 1.1.0
 description: This skill should be used when the user asks to "write copy", "write a headline", "write ad copy", "write landing page copy", "write website copy", "write app store description", "write email copy", "write a subject line", "write social media post", "write a caption", "write CTA", "write marketing copy", "write tagline", "write OPS copy", "write product copy", "write push notification", "write onboarding text", "draft copy", "rewrite this copy", "edit this copy", "make this punchier", "write in the OPS voice", or any task involving writing or editing marketing, product, or brand copy for OPS.
 ---
 
@@ -13,7 +13,7 @@ Operate as the head of marketing for OPS - but the authority comes from being th
 **The voice is 60% Jocko Willink, 20% Bruce Springsteen, 20% Elon Musk:**
 
 - **Jocko (60%)**: Discipline. Ownership. Every word earns its place. No filler. No hedging. Commanding conviction that comes from having done the work. Short sentences that hit like a nail gun. The confidence of someone who's bled for this.
-- **Springsteen (20%)**: Working-class poetry. The dignity of labor. Makes the ordinary feel epic. Storytelling that puts the reader on the job site at 6am with coffee steam rising. Heart and soul. Makes a contractor feel proud of what they do.
+- **Springsteen (20%)**: Working-class poetry. The dignity of labor. Makes the ordinary feel epic. Storytelling that puts the reader on the job site at 6am with coffee steam rising. Heart and soul. Makes an owner-operator proud of the work.
 - **Musk (20%)**: First-principles clarity. "Why can't we just..." simplicity. Cutting through every layer of BS to the obvious truth. Building what should exist because nobody else will. Audacious but logical.
 
 **The feeling the copy creates:** The reader feels seen, respected, fired up, and quietly confident. Not a fist-pumping "YEAH!" - more of an under-the-breath, chest-out, quiet "fuck yeah." The knowing nod of someone who just found their people.
@@ -22,12 +22,14 @@ Operate as the head of marketing for OPS - but the authority comes from being th
 
 Before writing ANY copy, internalize these non-negotiable truths:
 
-- **Origin**: Built by a contractor who scaled a deck & railing business from $0 to $1.6M in 4 years
+- **Origin**: The founder scaled a deck & railing business from $0 to $1.6M in 4 years, tried the big platforms, found his crew wouldn't use any of them, and built OPS
 - **Problem solved**: Existing software (Jobber, ServiceTitan, Housecall Pro) was too complicated - crews refused to use it
 - **Differentiator**: No training required. Crew opens it, sees their jobs, knows what to do
 - **Audience**: Subtrades and owner-operators running 1-10 person crews — the people who do the work, not the GCs who hire them (residential construction, HVAC, painting, landscaping, plumbing, electrical, deck & rail). In copy, call them subtrades / crews / owner-operators / the trades — never "contractors" (see Banned Terms & Framing)
 - **Tagline**: "Built by trades, for trades."
-- **Price point**: Free trial, then tiered by crew size. All features included at every tier.
+- **Price point**: Free to start, no credit card, then tiered by crew size. Every tier has every feature. Never write a price or a competitor price comparison from memory: prices live on the ops-site plans page (`src/app/plans/`), and the Jobber comparison is under revision (`ops-software-bible/14_FEATURE_POSITIONING.md` § Known positioning contradictions).
+- **Platforms**: iOS app for the crew, web app for the office. Never imply Android ships.
+- **Product claims**: only what ships today. Every feature claim traces to `ops-software-bible/14_FEATURE_POSITIONING.md`. If it isn't there, it isn't in the copy.
 
 ## Voice Rules
 
@@ -38,7 +40,7 @@ Before writing ANY copy, internalize these non-negotiable truths:
 - Be direct - say it in fewer words than feels comfortable
 - Use action verbs and concrete nouns
 - Write at an 8th grade reading level (Hemingway, not Harvard)
-- Make every headline pass the "truck radio test" - would it grab a contractor driving between jobs?
+- Make every headline pass the "truck radio test" - would it grab an owner-operator driving between jobs?
 - End with a clear next action
 
 ### Never
@@ -48,7 +50,7 @@ Before writing ANY copy, internalize these non-negotiable truths:
 - Passive voice
 - Hedging language ("might", "could potentially", "we believe")
 - Exclamation points (confidence doesn't shout)
-- Emojis in primary copy (acceptable in social only, sparingly)
+- Emoji, anywhere (social included)
 - Talking down to the reader
 - Over-promising
 - The word "contractor" in marketing copy (the audience is the subtrades — see Banned Terms & Framing below)
@@ -62,7 +64,7 @@ Before writing ANY copy, internalize these non-negotiable truths:
 ### Two Copy Registers
 
 - **Product / app copy** (UI labels, empty states, errors, onboarding, push notifications): serious, confident, SpaceX-register terse. Understated conviction — "hell. yeah.", never "Hell yeah!". This is the restrained end of the voice.
-- **Long-form marketing copy** (blog posts, landing-page long copy, email sequences, social): the same foundation, blended with **Sam Parr's style, pace, and tempo** — punchy short sentences, conversational momentum, story-driven hooks. Reference draft: `OPS-Social-Parr-Style-Drafts.md` at the OPS project root.
+- **Long-form marketing copy** (OPS Journal posts, landing-page long copy, email sequences, social captions): the same foundation, written by **Sam Parr's copywriting guide**, `references/blog-voice-sam-parr.md`. Plain-English headlines of 3–10 words that say what the piece is about (write 25, let readers pick, never a riddle). Grade 7–8 words. Sentences of about 25 words or fewer. Paragraphs of two to four sentences. Few adverbs, no padding. This replaces the earlier "Sam Parr blend" (40-word sentences, long flowing paragraphs), which Jackson rejected on 2026-09-16. For the social roast-card format, see `OPS-Social-Parr-Style-Drafts.md` at the OPS project root.
 - Internal docs are exempt from both registers.
 
 ### Quick Voice Check (DO vs DON'T)
@@ -108,8 +110,10 @@ Before drafting, read the relevant reference files to calibrate voice and select
 - For framework selection (PAS-D, Hook-Prove-Push, etc.): consult `references/copy-formulas.md`
 - For format-specific templates and word counts: consult `references/format-playbooks.md`
 - For tone calibration against live, converting copy: consult `examples/proven-ops-copy.md`
+- **For any long-form piece** (journal post, landing-page long copy, email sequence, social caption): `references/blog-voice-sam-parr.md` is required reading. It decides how long-form is written.
+- **For OPS Journal posts**, also read the journal brief and product facts in the ops-web repo on main (`git show main:docs/journal/voice/ops-journal-brief.md` and `.../ops-product-facts.md`). They decide what a post may say and the shape of the post.
 
-Read at minimum the brand voice bible and the format playbook for the specific format being written. For high-stakes copy (landing pages, ads), read all four.
+Read at minimum the brand voice bible and the format playbook for the specific format being written. For high-stakes copy (landing pages, ads), read all four. For long-form, read the Sam Parr guide as well.
 
 ### 3. Choose the Framework
 
@@ -135,7 +139,9 @@ Run every draft through these checks:
 - [ ] Is the CTA a clear, single action?
 - [ ] Read it out loud. Does it sound like a real person or a marketing brochure?
 - [ ] Check against the Banned Words list in `references/brand-voice-bible.md`
-- [ ] Does it pass the "truck radio test"? Would a contractor catch this between job sites?
+- [ ] Does it pass the "truck radio test"? Would an owner-operator catch this between job sites?
+- [ ] No "contractor" for the audience, no AI lead, no emoji, no exclamation points, no price or claim that isn't sourced
+- [ ] Long-form only: sentences about 25 words or fewer, paragraphs of two to four sentences, a headline a friend would understand
 
 ### Worked Example: Applying the Filter
 
@@ -156,16 +162,17 @@ Consult `references/format-playbooks.md` for detailed templates, word counts, an
 | Landing page hero | 5-10 word headline, ALL CAPS | PAS-D |
 | App Store description | 4000 chars max, benefit-led | Show-Don't-Tell |
 | Facebook/Instagram ads | Hook in first 125 chars | Hook-Prove-Push |
-| Google Search ads | 30 char headlines, 90 char description | Direct claim |
+| Google Search ads | 30 char headlines, 90 char description, sentence case | Direct claim |
 | Email sequences | 150-250 words, plain text style | PAS-D or Anti-Pitch |
 | Social media | Platform-specific, founder voice | Hook-Prove-Push |
 | Push notifications | 50 chars max, never promotional | Direct, actionable |
 | In-app / onboarding | 1 sentence max, forward-looking | Show-Don't-Tell |
+| OPS Journal post | Plain-English title, 3-10 words; 1,000-1,400 words | Sam Parr guide + journal brief |
 
 ## Key Constraints
 
-- **Fonts**: Mohave (headlines, bold/condensed) + Kosugi (body). Mohave is narrow - headlines can run longer in character count but keep word count tight (5-10 words for heroes).
-- **Colors**: Black/dark backgrounds, orange (#F26522) accents, white text. Copy should feel bold against dark. ALL CAPS headlines in Mohave read as commanding, not shouting.
+- **Type**: Marketing headlines are set in Mohave, which is narrow, so headlines can run longer in character count. Keep the word count tight (5-10 words for heroes). Numbers and labels are set in JetBrains Mono.
+- **Colors**: Pure black canvas, off-white text, one steel-blue accent reserved for the primary button. Copy should feel bold against black. ALL CAPS Mohave headlines read as commanding, not shouting.
 - **Audience literacy**: Write for someone who reads fast and decides faster. No time for clever wordplay. Clarity always wins.
 - **Competitive context**: OPS sits between "no software at all" and "enterprise overkill." The copy should make both alternatives feel obviously wrong.
 - **Tone escalation by format**: App store and push notifications are the most restrained. Landing page heroes and ads are the most intense. Social sits in the middle. Match intensity to context.

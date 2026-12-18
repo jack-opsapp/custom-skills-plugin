@@ -2,6 +2,8 @@
 
 Detailed templates and guidance for every copy format. Each playbook includes structure, word counts, tone notes, and OPS-specific rules.
 
+> **Register note:** short formats below use the terse OPS voice from `brand-voice-bible.md`. Long-form formats (the Long-Form section at the bottom, email sequences, and longer social captions) keep that foundation and are written by Sam Parr's copywriting guide in `blog-voice-sam-parr.md`.
+
 ---
 
 ## Landing Page Copy
@@ -9,7 +11,7 @@ Detailed templates and guidance for every copy format. Each playbook includes st
 ### Hero Section
 - **Headline:** 5-10 words. ALL CAPS. Bold claim or direct benefit. Must pass the truck radio test.
 - **Subheadline:** 1-2 sentences. Expands on the headline with specificity. Mixed case.
-- **Social proof line:** Trust signals. "Free. No credit card. Rated 5.0."
+- **Trust line:** Friction removers. Live example: "Get started for free · No credit card · No training required". Only use a rating or number the live site or App Store currently shows.
 - **Primary CTA:** 3-5 words. Action-oriented.
 - **Founder quote (optional):** 2-3 sentences with credential + origin story.
 
@@ -19,7 +21,7 @@ Detailed templates and guidance for every copy format. Each playbook includes st
 
 [Subheadline that expands with specifics - who it's for, what it does, why it's different.]
 
-[Trust line: Free · No credit card · [Social proof]]
+[Trust line: Get started for free · No credit card · No training required]
 
 [CTA Button]
 ```
@@ -46,9 +48,9 @@ Detailed templates and guidance for every copy format. Each playbook includes st
 ### Pricing Section
 - **Section headline:** Removes friction. ALL CAPS.
 - **Subheadline:** Addresses the biggest pricing objection (commitment, hidden fees).
-- **Tier cards:** Each with name, price, crew size, and "Best for:" description.
+- **Tier cards:** Each with name, price, crew size, and "Best for:" description. Take every price from the live plans page (ops-site `src/app/plans/`), never from memory.
 
-**Key rule:** All plans include the same features. Pricing is based on crew size only. This is a differentiator - highlight it.
+**Key rule:** All plans include the same features. Pricing is based on crew size only. This is a differentiator - highlight it. Never write a competitor price comparison unless it's supplied for the job (the Jobber comparison is under revision; see `ops-software-bible/14_FEATURE_POSITIONING.md`).
 
 ### FAQ Section
 - **Section headline:** Conversational. ALL CAPS.
@@ -84,10 +86,12 @@ Structure:
 - No emojis in headers (Apple editorial preference)
 - Use bullet points (easy to scan)
 - Lead each section with the benefit, not the feature name
-- Include keywords naturally (job management, crew scheduling, field service, contractor)
+- Include keywords naturally (job management, crew scheduling, field service, trades)
+- Never call the audience "contractors" in the visible listing. They're subtrades, crews, owner-operators, the trades.
 
 ### Keywords (100 chars)
 - Focus on: job management, crew scheduling, contractor app, field service, project management, trades
+- This hidden field is search matching, not copy. It may carry "contractor app" because owners type it into search. It must never appear in the visible title, subtitle, description or screenshots.
 - Don't waste on: brand name, category name, or common words
 
 ### Screenshots
@@ -132,14 +136,16 @@ Structure:
 - No stock photos. Real job sites, real crews, real screens.
 - Headline on image: 5-7 words max.
 - Text on image: minimal. Let the visual do the work.
-- Always include "Free to try" or "No credit card" somewhere.
+- Always include "Free to start" or "No credit card" somewhere.
 
 ### Google Search Ads
 
-**Headline 1 (30 chars):** Core benefit - "Job Management for Trades"
-**Headline 2 (30 chars):** Differentiator - "No Training Required"
-**Headline 3 (30 chars):** Social proof - "Rated 5.0 by Contractors"
-**Description (90 chars):** "Built by a contractor. Simple enough your crew uses it day one. Try free."
+Sentence case (only OPS in capitals), no exclamation points, no emoji. Every number and every promise must be a sourced brand fact. Ads that run through the live Google Ads engine follow its writing rules (ops-web repo, `docs/ads/engine-routine.md` on main, which defers to its own voice brief and brand facts).
+
+**Headline 1 (30 chars):** Core benefit - "Job management for the trades"
+**Headline 2 (30 chars):** Differentiator - "No training required"
+**Headline 3 (30 chars):** Origin - "Built by trades, for trades"
+**Description (90 chars):** "Built by an owner-operator. Simple enough your crew uses it day one. Start free."
 
 ### YouTube Pre-Roll (Script Framework)
 
@@ -181,8 +187,8 @@ Structure:
   4. Option to tell you what went wrong
 
 **Email rules:**
-- From: "Jack from OPS" (founder, personal)
-- No HTML templates that look like marketing. Plain text style.
+- Sender: set by the email system, not by the copy. Product and lifecycle mail goes out as OPS Dispatch, the newsletter as OPS Field Notes, auth mail as OPS Gate (`ops-software-bible/13_EMAIL_SYSTEM.md` § Sender Identities). Write in the founder's voice anyway: first person, personal, direct.
+- No templates that look like marketing. Plain-text feel, even when the template renders HTML.
 - No images in body (they don't load on many clients)
 - 150-250 words max
 - One CTA per email
@@ -214,7 +220,7 @@ Structure:
 - Post as the founder, not "the brand"
 - Respond to every comment
 - Never automate the voice
-- Emojis: sparingly on social (max 1-2 per post), none in the copy itself
+- No emoji, in captions or anywhere else
 - Hashtags: 3-5 max on Instagram, 0 on LinkedIn, 0 on Facebook
 
 ---
@@ -240,31 +246,45 @@ Structure:
 
 ## In-App / Onboarding Copy
 
-### Empty States
-When a screen has no data yet, the empty state copy should:
-1. Tell the user what will appear here
-2. Tell them how to populate it
-3. Use encouraging, forward-looking tone
+Product copy follows the design system's voice rules (`ops-design-system/project/DESIGN.md` §2; iOS also `mobile/MOBILE.md` §10). Say "you", never "we". Sentence case for content, UPPERCASE for titles, headers, buttons and badges. No emoji, no exclamation points, no coaching language.
 
-**Example:** "No jobs yet. Tap + to create your first project."
+### Empty States
+Show the zero, name what is empty, and offer the action only when the user can resolve it:
+1. The value: `$0`, `0`, `0%` or `—`
+2. A `//` label that says what is empty
+3. An optional button with the action verb
+
+**Example:** `0` / `// NO JOBS SCHEDULED` / [NEW JOB]
+**Not:** "No jobs yet. Tap + to create your first project." or "You don't have any jobs yet!"
 
 ### Tooltips / Onboarding Hints
-- 1 sentence max
-- Focus on the "what" not the "how" (the UI should make the "how" obvious)
-- Example: "This is your job board. Every active project shows up here."
+- 1 sentence max. Say what the thing is for; the UI shows how
+- Instructional micro-text goes in brackets: `[DRAG TO REORDER]`
+- Example: "Every active project lands on the job board."
 
 ### Error Messages
-- Say what happened in plain language
-- Say what to do about it
-- Never blame the user
+- Name what failed, then give the next action, in one line. Never blame the user
+- Format: `// ERROR — [WHAT FAILED]`, then the fix or [RETRY]. System state uses `SYS ::`
 
-**Example:** "Couldn't save. Check your connection and try again."
-**Not:** "Error 4012: Request failed due to network timeout. Please ensure connectivity."
+**Example:** `// ERROR — UPLOAD FAILED` [RETRY] · `SYS :: SYNC FAILED · 08:42`
+**Not:** "Oops! Something went wrong." or "Error 4012: Request failed due to network timeout."
 
 ### Confirmation Dialogs
-- State the action clearly
-- State what happens if they proceed
-- Primary button uses the action verb, not "OK"
+- State the consequence plainly. The primary button is the action verb, never "OK"
 
-**Example:** "Delete this project? This can't be undone." [Delete] [Cancel]
+**Example:** `DELETE PROJECT` / `DESTRUCTIVE. NO UNDO.` [DELETE] [CANCEL]
 **Not:** "Are you sure you want to proceed with this action?" [OK] [Cancel]
+
+### Status Confirmations
+**Example:** `SENT · INV-00284 · 08:42`
+**Not:** "Your invoice was sent!"
+
+---
+
+## Long-Form: Journal Posts, Email Sequences, Landing-Page Long Copy
+
+**How to write it:** `blog-voice-sam-parr.md`, required reading before the first word. Headline first: plain English, 3-10 words, says what the piece is about. Write 25 and let readers pick. Description second. Then the draft, the cold edit and the cut. Grade 7-8 words, sentences of about 25 words or fewer, paragraphs of two to four sentences, few adverbs, no padding.
+
+**OPS Journal posts** (`opsapp.co/journal`): the journal has its own brief. Before any journal work, read `docs/journal/voice/ops-journal-brief.md` and `docs/journal/voice/ops-product-facts.md` in the ops-web repo on main (`git show main:<path>`). The brief governs the shape: title, subtitle, teaser, summary, meta title, 1,000-1,400-word body, FAQs. The product facts are the only OPS claims a post may make.
+
+**Carry-over rules:** no exclamation points, no corporate jargon, never "contractor" for the audience, never "AI" as a lead claim about OPS (talking about the AI industry in the third person is fine), no invented features, no prices.
