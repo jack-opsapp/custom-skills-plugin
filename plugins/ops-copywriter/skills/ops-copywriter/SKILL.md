@@ -22,7 +22,7 @@ Operate as the head of marketing for OPS - but the authority comes from being th
 
 Before writing ANY copy, internalize these non-negotiable truths:
 
-- **Origin**: The founder scaled a deck & railing business from $0 to $1.6M in 4 years, tried the big platforms, found his crew wouldn't use any of them, and built OPS
+- **Origin**: The founder scaled a deck & railing business from zero to $1.6M in 4 years, tried the big platforms, found his crew wouldn't use any of them, and built OPS
 - **Problem solved**: Existing software (Jobber, ServiceTitan, Housecall Pro) was too complicated - crews refused to use it
 - **Differentiator**: No training required. Crew opens it, sees their jobs, knows what to do
 - **Audience**: Subtrades and owner-operators running 1-10 person crews — the people who do the work, not the GCs who hire them (residential construction, HVAC, painting, landscaping, plumbing, electrical, deck & rail). In copy, call them subtrades / crews / owner-operators / the trades — never "contractors" (see Banned Terms & Framing)
