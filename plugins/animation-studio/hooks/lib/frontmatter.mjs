@@ -212,25 +212,68 @@ export function matchesPathPatterns(filePath, patterns) {
 }
 
 /**
- * Test if content contains any of the skill's importPatterns.
+ * Test if content references any of the skill's importPatterns.
+ *
+ * Two kinds of pattern:
+ * - Package patterns (lowercase or "@"-scoped npm names: "three", "d3",
+ *   "@react-three/fiber") match only as a JS/TS module specifier —
+ *   `from '<p>'`, `import '<p>'`, `import('<p>')`, `require('<p>')` — with an
+ *   optional subpath ("three/examples/...") and, for bare names, the npm
+ *   scope form ("visx" matches '@visx/group'). Prose and hex strings such as
+ *   "three workers" or "#3d3d3d" never match.
+ * - Identifier patterns (everything else: withAnimation, MeshPhysicalMaterial)
+ *   match only as whole, case-sensitive identifiers.
  */
 export function matchesImportPatterns(content, patterns) {
   if (!patterns || !Array.isArray(patterns) || !content) return false;
   for (const pattern of patterns) {
-    if (content.includes(pattern)) return true;
+    if (typeof pattern !== "string" || pattern === "") continue;
+    if (importPatternRegex(pattern).test(content)) return true;
   }
   return false;
 }
 
+const MODULE_PATTERN = /^[a-z@][a-z0-9@/._-]*$/;
+const IDENTIFIER_CHAR = "[A-Za-z0-9_$]";
+
+function importPatternRegex(pattern) {
+  const escaped = escapeRegExp(pattern);
+  if (!MODULE_PATTERN.test(pattern)) {
+    return new RegExp(`(?<!${IDENTIFIER_CHAR})${escaped}(?!${IDENTIFIER_CHAR})`);
+  }
+
+  const subpath = `(?:/[^'"\\r\\n]*)?`;
+  const specifier = pattern.startsWith("@")
+    ? `${escaped}${subpath}`
+    : `(?:${escaped}${subpath}|@${escaped}/[^'"\\r\\n]+)`;
+  const keyword = (word) => `(?<!${IDENTIFIER_CHAR})${word}`;
+
+  return new RegExp(
+    `${keyword("from")}\\s*(['"])${specifier}\\1` +
+      `|${keyword("import")}\\s*(?:\\(\\s*)?(['"])${specifier}\\2` +
+      `|${keyword("require")}\\s*\\(\\s*(['"])${specifier}\\3`
+  );
+}
+
+function escapeRegExp(str) {
+  return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
 /**
  * Test if a prompt contains any of the skill's promptSignals phrases.
- * Case-insensitive matching.
+ * Case-insensitive, with alphanumeric boundaries at both ends, so "motion"
+ * does not fire on "promotion" nor "ior" on "exterior". A plural "s" is
+ * allowed ("animations", "haptics"). Multi-word phrases match as written.
  */
 export function matchesPromptSignals(prompt, signals) {
   if (!signals?.phrases || !Array.isArray(signals.phrases)) return false;
-  const lower = prompt.toLowerCase();
   for (const phrase of signals.phrases) {
-    if (lower.includes(phrase.toLowerCase())) return true;
+    if (typeof phrase !== "string" || phrase === "") continue;
+    const regex = new RegExp(
+      `(?<![A-Za-z0-9])${escapeRegExp(phrase)}s?(?![A-Za-z0-9])`,
+      "i"
+    );
+    if (regex.test(prompt)) return true;
   }
   return false;
 }

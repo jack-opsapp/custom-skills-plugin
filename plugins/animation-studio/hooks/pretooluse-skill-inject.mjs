@@ -1,7 +1,12 @@
 // hooks/pretooluse-skill-inject.mjs
-// PreToolUse hook: auto-injects animation skills when editing animation code.
-// Matches file paths and content against skill metadata.
-// Enforces MAX_SKILLS and byte budget. Deduplicates per session.
+// PreToolUse hook: when an Edit/Write touches animation code (skill path or
+// import patterns), tells Claude which animation-studio skills to load, in one
+// short notice. It never injects skill bodies: large hook output reaches
+// Claude only as a 2 KB preview. Each skill is named once per session scope.
+// The first time per scope, the notice also carries the project's brand
+// motion rules (session state, else the nearest ancestor
+// .claude/animation-studio.local.md), or a one-line setup pointer when there
+// is no brand config. The notice never exceeds 2,000 bytes.
 
 import {
   readFileSync,
@@ -11,7 +16,7 @@ import {
   openSync,
   closeSync,
 } from "node:fs";
-import { join, resolve } from "node:path";
+import { basename, dirname, join, resolve } from "node:path";
 import { createHash } from "node:crypto";
 import {
   loadSkillMap,
@@ -19,10 +24,16 @@ import {
   matchesPathPatterns,
   matchesImportPatterns,
 } from "./lib/frontmatter.mjs";
+import {
+  findBrandConfig,
+  brandSetupPointer,
+  brandMotionRules,
+  firstBytes,
+} from "./lib/brand-config.mjs";
 
 const PLUGIN_ROOT = resolve(import.meta.dirname, "..");
 const MAX_SKILLS = 3;
-const INJECTION_BUDGET_BYTES = 18000;
+const NOTICE_MAX_BYTES = 2000;
 
 function main() {
   let input;
@@ -77,12 +88,7 @@ function main() {
     );
 
     if (pathMatch || importMatch) {
-      matched.push({
-        name,
-        skill,
-        priority: Number(metadata.priority) || 0,
-        matchType: pathMatch && importMatch ? "both" : pathMatch ? "path" : "import",
-      });
+      matched.push({ name, priority: Number(metadata.priority) || 0 });
     }
   }
 
@@ -91,91 +97,38 @@ function main() {
     return;
   }
 
-  // Dedup: check which skills have already been injected this session
+  // Name up to MAX_SKILLS, highest priority first, not yet named in this scope
+  matched.sort((a, b) => b.priority - a.priority);
   const scopeId = agentId || "main";
-  const injectedSet = getInjectedSkills(sessionId, scopeId);
+  const alreadyNamed = getNamedSkills(sessionId, scopeId);
+  const toName = matched
+    .filter((m) => !alreadyNamed.has(m.name))
+    .slice(0, MAX_SKILLS)
+    .filter((m) => claim(sessionId, join(`seen-skills-${scopeId}.d`, encodeURIComponent(m.name))));
 
-  const newMatches = matched.filter((m) => !injectedSet.has(m.name));
-  if (newMatches.length === 0) {
-    process.stdout.write("{}");
-    return;
+  const lines = [];
+  if (toName.length > 0) {
+    const list = toName.map((m) => `\`animation-studio:${m.name}\``).join(", ");
+    lines.push(
+      `[animation-studio] Animation code detected in ${basename(filePath)}. ` +
+        `Before writing it, load with the Skill tool: ${list}.`
+    );
   }
 
-  // Sort by priority descending
-  newMatches.sort((a, b) => b.priority - a.priority);
-
-  // Enforce MAX_SKILLS and byte budget
-  const toInject = [];
-  let totalBytes = 0;
-
-  for (const match of newMatches) {
-    if (toInject.length >= MAX_SKILLS) break;
-
-    const skillContent = match.skill.content || "";
-    const skillBytes = Buffer.byteLength(skillContent, "utf-8");
-
-    if (totalBytes + skillBytes > INJECTION_BUDGET_BYTES) {
-      // Skip this one if it would exceed budget
-      continue;
-    }
-
-    toInject.push(match);
-    totalBytes += skillBytes;
-  }
-
-  if (toInject.length === 0) {
-    process.stdout.write("{}");
-    return;
-  }
-
-  // Load brand config if available
-  let brandConfig = "";
+  // Brand rules, or the setup pointer without a config: once per scope each
   const brandPath = getBrandConfigPath(sessionId, cwd);
-  if (brandPath) {
-    try {
-      const brandContent = readFileSync(brandPath, "utf-8");
-      const brandBytes = Buffer.byteLength(brandContent, "utf-8");
-      if (totalBytes + brandBytes <= INJECTION_BUDGET_BYTES) {
-        brandConfig =
-          "\n\n---\n## Brand Motion Identity\n\n" + brandContent;
-        totalBytes += brandBytes;
-      }
-    } catch {
-      // Brand config unreadable — skip silently
-    }
+  const flag = `${brandPath ? "brand-shown" : "pointer-shown"}-${scopeId}`;
+  if (!hasFlag(sessionId, flag)) {
+    const block = brandPath ? readBrandBlock(brandPath) : brandSetupPointer(PLUGIN_ROOT);
+    if (block && claim(sessionId, flag)) lines.push(block);
   }
 
-  // Build injection text
-  const parts = [];
-  const injectedNames = [];
-
-  for (const match of toInject) {
-    parts.push(match.skill.content);
-    injectedNames.push(match.name);
+  if (lines.length === 0) {
+    process.stdout.write("{}");
+    return;
   }
 
-  // Suggest specialized skills that matched but didn't make the injection cut
-  const suggestions = [];
-  for (const match of newMatches) {
-    if (!injectedNames.includes(match.name) && match.priority <= 6) {
-      suggestions.push(`animation-studio:${match.name}`);
-    }
-  }
-
-  let additionalContext =
-    `[animation-studio] Auto-injected skills: ${injectedNames.map((n) => `\`${n}\``).join(", ")}\n\n` +
-    parts.join("\n\n---\n\n") +
-    brandConfig;
-
-  if (suggestions.length > 0) {
-    additionalContext +=
-      `\n\n---\n[animation-studio] Also relevant: ${suggestions.map((s) => `\`${s}\``).join(", ")}. Use the Skill tool to load if needed.`;
-  }
-
-  // Update dedup state
-  for (const name of injectedNames) {
-    markInjected(sessionId, scopeId, name);
-  }
+  const additionalContext = capBytes(lines.join("\n"), NOTICE_MAX_BYTES);
 
   // Output
   const output = isCursor
@@ -201,7 +154,7 @@ function getSessionDir(sessionId) {
   return join("/tmp", `animation-studio-${hash}`);
 }
 
-function getInjectedSkills(sessionId, scopeId) {
+function getNamedSkills(sessionId, scopeId) {
   const set = new Set();
   const dir = getSessionDir(sessionId);
   if (!dir) return set;
@@ -219,36 +172,64 @@ function getInjectedSkills(sessionId, scopeId) {
   return set;
 }
 
-function markInjected(sessionId, scopeId, skillName) {
+// Atomically records relPath in the session dir (exclusive create). False only
+// when it was already recorded; if state cannot be written at all, true, so
+// the notice still goes out (just without dedup).
+function claim(sessionId, relPath) {
   const dir = getSessionDir(sessionId);
-  if (!dir) return;
+  if (!dir) return true;
 
-  const claimDir = join(dir, `seen-skills-${scopeId}.d`);
-  mkdirSync(claimDir, { recursive: true });
-
-  const file = join(claimDir, encodeURIComponent(skillName));
+  const file = join(dir, relPath);
   try {
-    const fd = openSync(file, "wx"); // exclusive create — fails if exists (atomic dedup)
-    closeSync(fd);
+    mkdirSync(dirname(file), { recursive: true });
   } catch {
-    // Already claimed — fine
+    // The state dir cannot be made (e.g. a file sits at its path, which mkdir
+    // reports as EEXIST): state is unwritable, not already recorded.
+    return true;
+  }
+  try {
+    closeSync(openSync(file, "wx"));
+    return true;
+  } catch (error) {
+    return error?.code !== "EEXIST";
   }
 }
 
+function hasFlag(sessionId, name) {
+  const dir = getSessionDir(sessionId);
+  return dir ? existsSync(join(dir, name)) : false;
+}
+
+// The brand rules block for the config at brandPath; null if unreadable.
+function readBrandBlock(brandPath) {
+  try {
+    return brandMotionRules(readFileSync(brandPath, "utf-8"), brandPath);
+  } catch {
+    return null;
+  }
+}
+
+// Hard cap: cut to maxBytes of UTF-8 (the "…" marker costs 3 bytes).
+function capBytes(text, maxBytes) {
+  if (Buffer.byteLength(text, "utf-8") <= maxBytes) return text;
+  return `${firstBytes(text, maxBytes - 3)}…`;
+}
+
 function getBrandConfigPath(sessionId, cwd) {
-  // First check session state file (set by SessionStart hook)
+  // First check session state file (set by SessionStart hook), as long as the
+  // config it records still exists
   const dir = getSessionDir(sessionId);
   if (dir) {
     try {
-      return readFileSync(join(dir, "brand-config-path.txt"), "utf-8").trim();
+      const recorded = readFileSync(join(dir, "brand-config-path.txt"), "utf-8").trim();
+      if (recorded && existsSync(recorded)) return recorded;
     } catch {
       // No session state — fall through
     }
   }
 
-  // Fallback: check the project directly
-  const directPath = join(cwd, ".claude", "animation-studio.local.md");
-  return existsSync(directPath) ? directPath : null;
+  // Fallback: walk up from cwd to the nearest brand config
+  return findBrandConfig(cwd);
 }
 
 main();

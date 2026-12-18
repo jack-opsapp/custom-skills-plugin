@@ -1,13 +1,14 @@
 // hooks/session-start-brand-detect.mjs
-// SessionStart hook: detects whether a brand motion config exists.
-// If missing: injects brand-setup-flow.md prompt.
-// If present: writes session state file for PreToolUse to read later.
+// SessionStart hook: looks for a brand motion config in the session cwd or
+// any ancestor directory. If one exists, writes the session state file so
+// PreToolUse can inject it later. Never injects context itself: when no
+// config exists, PreToolUse / UserPromptSubmit add a one-line setup pointer,
+// and only once animation work actually shows up.
 
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { join } from "node:path";
 import { createHash } from "node:crypto";
-
-const PLUGIN_ROOT = resolve(import.meta.dirname, "..");
+import { findBrandConfig } from "./lib/brand-config.mjs";
 
 function main() {
   let input;
@@ -20,54 +21,16 @@ function main() {
 
   const sessionId = input.session_id || "";
   const cwd = input.cwd || process.cwd();
-  const isCursor =
-    "conversation_id" in input || "cursor_version" in input;
 
-  // Check for brand config in the project
-  const brandConfigPath = join(cwd, ".claude", "animation-studio.local.md");
-  const brandExists = existsSync(brandConfigPath);
-
-  if (brandExists) {
-    // Write session state file so PreToolUse knows brand config exists
-    if (sessionId) {
-      const stateDir = join(
-        "/tmp",
-        `animation-studio-${hashString(sessionId)}`
-      );
-      mkdirSync(stateDir, { recursive: true });
-      writeFileSync(
-        join(stateDir, "brand-config-path.txt"),
-        brandConfigPath,
-        "utf-8"
-      );
-    }
-    // No output — brand config will be injected by PreToolUse when needed
-    process.stdout.write("{}");
-    return;
+  const brandConfigPath = findBrandConfig(cwd);
+  if (brandConfigPath && sessionId) {
+    // Write session state file so PreToolUse knows where the brand config is
+    const stateDir = join("/tmp", `animation-studio-${hashString(sessionId)}`);
+    mkdirSync(stateDir, { recursive: true });
+    writeFileSync(join(stateDir, "brand-config-path.txt"), brandConfigPath, "utf-8");
   }
 
-  // Brand config missing — inject the setup flow prompt
-  let setupPrompt;
-  try {
-    setupPrompt = readFileSync(
-      join(PLUGIN_ROOT, "hooks", "brand-setup-flow.md"),
-      "utf-8"
-    );
-  } catch {
-    setupPrompt =
-      "Animation Studio: No brand motion config found. Run the brand setup flow before animation work.";
-  }
-
-  const output = isCursor
-    ? { additional_context: setupPrompt, continue: true }
-    : {
-        hookSpecificOutput: {
-          hookEventName: "SessionStart",
-          additionalContext: setupPrompt,
-        },
-      };
-
-  process.stdout.write(JSON.stringify(output));
+  process.stdout.write("{}");
 }
 
 function hashString(str) {

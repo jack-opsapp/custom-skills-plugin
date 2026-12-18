@@ -72,7 +72,8 @@ status colors)
 ### Output
 
 Write the brand motion config to `.claude/animation-studio.local.md`
-using the template at `${CLAUDE_PLUGIN_ROOT}/brand-config-template.md`.
+using the template `brand-config-template.md` in the plugin root (the
+folder above the `hooks/` folder this file lives in).
 Populate the YAML frontmatter with the structured answers (colors,
 fonts, speeds, haptic preference, platforms). Write the emotional
 arc (Q1+Q2 answers) and brand direction (Q3+Q4 synthesis) into the

@@ -1,10 +1,12 @@
 // hooks/userprompt-animation-detect.mjs
 // UserPromptSubmit hook: detects animation intent in the user's prompt.
-// Outputs a lightweight suggestion (not full skill injection).
+// Outputs a lightweight suggestion (not full skill injection), plus a
+// one-line brand setup pointer when no brand motion config exists.
 
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { loadSkillMap, getMetadata, matchesPromptSignals } from "./lib/frontmatter.mjs";
+import { findBrandConfig, brandSetupPointer } from "./lib/brand-config.mjs";
 
 const PLUGIN_ROOT = resolve(import.meta.dirname, "..");
 
@@ -47,7 +49,11 @@ function main() {
     .map((s) => `\`animation-studio:${s}\``)
     .join(", ");
 
-  const suggestion = `[animation-studio] Animation-related work detected. Relevant skills: ${skillList}. Use the Skill tool to invoke \`animation-studio:animation-architect\` (gateway) plus the appropriate platform/specialized skill.`;
+  let suggestion = `[animation-studio] Animation-related work detected. Relevant skills: ${skillList}. Use the Skill tool to invoke \`animation-studio:animation-architect\` (gateway) plus the appropriate platform/specialized skill.`;
+
+  if (!findBrandConfig(input.cwd || process.cwd())) {
+    suggestion += `\n${brandSetupPointer(PLUGIN_ROOT)}`;
+  }
 
   const output = isCursor
     ? { additional_context: suggestion, continue: true }
