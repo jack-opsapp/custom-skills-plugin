@@ -46,7 +46,7 @@ Outcome values: `works` / `auto-skip` / `skip available` / `STUCK` / `N/A`
 | Which sub-tab/section must be active? | |
 | Does `navigateToCurrentStep()` handle the sub-tab? | |
 | What happens if user is on wrong sub-tab? | |
-| Does crew (no section picker) get auto-navigated? | |
+| Do users without `job_board.manage_sections` (MY TASKS / MY PROJECTS only) get auto-navigated? | |
 
 ### Data Requirements
 

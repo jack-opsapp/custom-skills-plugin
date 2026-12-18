@@ -1,43 +1,54 @@
 # OPS Role-Permission Map for Wizard Audits
 
-Complete reference for which roles can perform which actions. Use this during Phase 3 of the audit.
+Reference for which roles can perform which actions. Use this during Phase 5 of the audit.
 
-## Role Hierarchy
+## How Access Resolves (read first)
+
+OPS gates by permission, never by role name. `PermissionStore.can()` (`ops-ios/OPS/Utilities/PermissionStore.swift`) resolves in this order:
+
+1. **Feature flags** — a permission blocked by a disabled flag is denied for everyone, admins included.
+2. **Company admins** — the account holder, members of `companies.admin_ids`, and users with `users.is_company_admin` hold every permission at scope `all` (`AdminAuthority`). This is an account fact, not a role.
+3. **Role grants** — everyone else gets their role's `role_permissions` rows (a preset role or a company custom role), adjusted by per-member `user_permission_overrides`.
+
+`can("x")` checks scope `all` unless the call site passes `requiredScope:` — an `assigned` or `own` grant does not satisfy it. The preset tables below are defaults read from the live database on 2026-09-28. Custom roles and overrides can differ, so re-query `role_permissions` before relying on a cell.
+
+## Role Hierarchy (preset roles)
 
 | Role | Hierarchy | Wizard Tier | Description |
 |---|---|---|---|
 | Admin | 1 | Admin | Full system access including billing and role assignment |
-| Owner | 2 | Admin | Full access except billing and role assignment |
+| Owner | 2 | Admin | Full access, company settings and integrations (the preset also grants billing and role assignment) |
 | Office | 3 | Office | Full project and financial access. No company settings |
 | Operator | 4 | Office | Lead tech. Scoped to assigned work. Creates estimates |
 | Crew | 5 | Field | Field-only. Views and edits assigned work |
-| Unassigned | 6 | Field | New team member. Role not yet set by admin |
+| Unassigned | 99 | Field | New team member. Role not yet set by admin. `WizardTriggerService` skips every wizard |
 
-## Tab Visibility
+## Tab Gates (iOS `MainTabView`)
 
-| Tab | Admin | Owner | Office | Operator | Crew | Unassigned |
-|---|---|---|---|---|---|---|
-| Home | Yes | Yes | Yes | Yes | Yes | Yes |
-| Pipeline | Yes | Yes | Yes | No | No | No |
-| Job Board | Yes | Yes | Yes | Yes | Yes | Yes |
-| Inventory | Yes | Yes | Yes | No | No | No |
-| Schedule | Yes | Yes | Yes | Yes | Yes | Yes |
-| Settings | Yes | Yes | Yes | Yes | Yes | Yes |
+| Tab | Gate |
+|---|---|
+| Home | Everyone |
+| Leads | Lead access (`leadAccessPolicy.canViewAny`) AND the `pipeline` feature flag |
+| Books | Any of `finances.view`, `estimates.view`, `accounting.view`, `expenses.view` |
+| Job board | Everyone |
+| Catalog | `catalog.view` at scope `all` |
+| Schedule | Everyone |
+| Settings | Everyone |
 
 ## Job Board Sections
 
-| Section | Admin | Owner | Office | Operator | Crew | Unassigned |
-|---|---|---|---|---|---|---|
-| PROJECTS | Default | Default | Default | Yes | No | No |
-| TASKS | Yes | Yes | Yes | Yes | No | No |
-| BOARD (Kanban) | Yes | Yes | Yes | Yes | No | No |
-| MY TASKS | No | No | No | No | Default | Default |
-| MY PROJECTS | No | No | No | No | Yes | Yes |
-| Section picker visible | Yes | Yes | Yes | Yes | **No** | **No** |
+Gated by `job_board.manage_sections` (`JobBoardView.visibleSections`), not by role:
 
-**Key**: Crew and Unassigned have NO section picker. They see MY TASKS + MY PROJECTS with MY TASKS as default.
+| Section | With `job_board.manage_sections` (preset Admin, Owner, Office) | Without it (preset Operator, Crew, Unassigned) |
+|---|---|---|
+| PROJECTS | Yes | No |
+| TASKS | Yes | No |
+| BOARD (Kanban) | Default | No |
+| MY TASKS | No | Default |
+| MY PROJECTS | No | Yes |
+| Section selector visible | Yes | Yes (two sections) |
 
-**Permission controlling sections**: `job_board.manage_sections`
+**Key**: Wizard Job Board steps auto-navigate to PROJECTS or MY PROJECTS (`WizardStateManager.sectionTarget`).
 
 ## Project & Task Permissions
 
@@ -56,7 +67,7 @@ Complete reference for which roles can perform which actions. Use this during Ph
 
 | Permission | Admin | Owner | Office | Operator | Crew | Unassigned |
 |---|---|---|---|---|---|---|
-| `pipeline.view` | Yes | Yes | Yes | No | No | No |
+| `pipeline.view` | Yes | Yes | Yes | **assigned** | No | No |
 | `estimates.create` | Yes | Yes | Yes | Yes | No | No |
 | `expenses.create` | Yes | Yes | Yes | Yes | Yes | No |
 | `expenses.approve` | Yes | Yes | Yes | No | No | No |
@@ -66,35 +77,31 @@ Complete reference for which roles can perform which actions. Use this during Ph
 
 | Permission | Admin | Owner | Office | Operator | Crew | Unassigned |
 |---|---|---|---|---|---|---|
-| `job_board.manage_sections` | Yes | Yes | Yes | Yes | **No** | **No** |
+| `job_board.manage_sections` | Yes | Yes | Yes | **No** | **No** | **No** |
 | `settings.company` | Yes | Yes | No | No | No | No |
-| `settings.billing` | Yes | No | No | No | No | No |
-| `team.assign_roles` | Yes | No | No | No | No | No |
-| `team.invite` | Yes | Yes | Yes | No | No | No |
-| `inventory.view` | Yes | Yes | Yes | No | No | No |
+| `settings.billing` | Yes | Yes | No | No | No | No |
+| `team.assign_roles` | Yes | Yes | No | No | No | No |
+| `team.manage` | Yes | Yes | No | No | No | No |
+| `catalog.view` | Yes | Yes | Yes | Yes | Yes | No |
 | `inventory.manage` | Yes | Yes | Yes | No | No | No |
-| `crew_location.view` | Yes | Yes | No | No | No | No |
+| `map.view_crew_locations` | Yes | Yes | Yes | No | No | No |
 
 ## FAB (Floating Action Button) Visibility
 
-| Context | Admin | Owner | Office | Operator | Crew |
-|---|---|---|---|---|---|
-| Home tab | Yes | Yes | Yes | Yes | No |
-| Job Board tab | Yes | Yes | Yes | Yes | No |
-| Schedule tab | Yes | Yes | Yes | Yes | **Yes** (personal events only) |
-| Inventory tab | Yes | Yes | Yes | N/A | N/A |
-| Project Details | Yes | Yes | Yes | Yes | No |
-| Settings tab | No | No | No | No | No |
-| Pipeline tab | Yes | Yes | Yes | N/A | N/A |
+Permission-driven, not role-driven (`MainTabView.fabVisible`, `FloatingActionMenu.canShowFAB`):
+
+- **Hidden** on Settings, during initial sync or project loading, in schedule selection mode, behind the map overlay, in project mode, when the tab bar is hidden, when the keyboard is up, or when a detail screen owns the bottom edge.
+- **Shown** on Schedule for every signed-in user and on Catalog with catalog access. Elsewhere only when the user can create, edit or convert leads, can start a walk-up site visit, or holds one of `projects.create`, `tasks.create`, `clients.create`, `estimates.create`, `invoices.create`, `invoices.record_payment`, `expenses.create`, `pipeline.manage` (`FABPermissionGate`).
+- **Menu items** each carry their own gate: New Project `projects.create`, New Task `tasks.create`, New Client `clients.create`, New Task Type `tasks.create`, New Estimate `estimates.create`, New Expense `expenses.create`.
 
 ## Swipe Capabilities
 
-| Entity | Admin | Owner | Office | Operator | Crew | Gate |
-|---|---|---|---|---|---|---|
-| Swipe project status | Yes | Yes | Yes | Assigned only | **No** | `projects.edit` |
-| Swipe task status | Yes | Yes | Yes | Assigned only | Assigned only | `tasks.change_status` |
-| Swipe estimate | Yes | Yes | Yes | Own only | No | `estimates.create` |
-| Swipe invoice | Yes | Yes | Yes | No | No | `finances.view` |
+| Entity | Gate | How it is checked |
+|---|---|---|
+| Swipe project status | `projects.edit` | `UniversalJobBoardCard.canSwipe` checks scope `all`, so an `assigned` grant (preset Operator) cannot swipe there |
+| Swipe task status | `tasks.change_status` | Same card, scope `all`, so `assigned` grants (preset Operator, Crew) cannot swipe there; the task sheet's status buttons use the scope-aware `ProjectTask.canChangeStatus` |
+| Swipe estimate | Card status (draft or approved) | No permission check on `EstimateCard` itself; check the screen that lists it |
+| Swipe invoice | Card status (needs payment) | No permission check on `InvoiceCard` itself; check the screen that lists it |
 
 ## Scope Filtering Impact
 

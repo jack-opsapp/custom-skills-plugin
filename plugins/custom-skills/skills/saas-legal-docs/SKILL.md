@@ -128,7 +128,7 @@ Key differences from GDPR:
 
 ### Quebec Law 25 — The Canadian GDPR
 
-If you have any Quebec-based customers or employees, Law 25 (fully in force since Sept 2023) applies. It is the most rigorous Canadian privacy law and closely mirrors GDPR:
+If you have any Quebec-based customers or employees, Law 25 (fully in force since Sept 22, 2024, when its last phase, data portability, took effect; checked 2026-09-28) applies. It is the most rigorous Canadian privacy law and closely mirrors GDPR:
 
 | Requirement | What it means |
 |-------------|---------------|
@@ -138,7 +138,7 @@ If you have any Quebec-based customers or employees, Law 25 (fully in force sinc
 | **Right to data portability** | Users can request their data in a structured format |
 | **Right to de-indexing** | Right to removal from search results / indexes |
 | **Data minimization** | Only collect what's strictly necessary |
-| **Incident response** | Notify the Commission d'accès à l'information (CAI) within 72 hours of a breach |
+| **Incident response** | Notify the Commission d'accès à l'information (CAI) and affected people promptly when an incident risks serious injury (the law sets no hour count; 72 hours is GDPR), and keep an incident register |
 | **Cross-border transfers** | Privacy Impact Assessment required before sending Quebec resident data outside Quebec |
 | **Automated decisions** | Disclose if your app makes automated decisions affecting individuals |
 
@@ -175,12 +175,15 @@ Required in every marketing CEM:
 | Regulation | Effective | Who it affects |
 |------------|-----------|----------------|
 | **PIPEDA** | Ongoing | Any Canadian commercial activity crossing provincial/international borders |
-| **Quebec Law 25** | Sept 2023 (fully) | Any org with Quebec residents' data |
+| **Quebec Law 25** | Sept 2024 (fully) | Any org with Quebec residents' data |
 | **CASL** | Ongoing | Any CEM sent to/from Canada |
 | Indiana, Kentucky, Rhode Island privacy laws | Jan 2026 | US SaaS with residents of those states |
-| Connecticut, Oregon, Utah, Virginia amendments | Jan 2026 | US SaaS broadly |
+| Oregon, Virginia amendments | Jan 2026 | Oregon: no selling precise geolocation or under-16 data. Virginia: social media platforms only (enjoined Feb 2026) |
+| Connecticut (SB 1295), Utah (HB 418) amendments | July 2026 (CT profiling impact assessments Aug 2026) | US SaaS broadly |
 | CA data broker automated deletion (CCPA) | Aug 2026 | CA-registered data brokers |
 | GDPR (ongoing) | Always | Any EU personal data |
+
+Statuses and dates checked 2026-09-28. Re-verify before relying on a row.
 
 ---
 

@@ -75,10 +75,10 @@ Which variant? I can implement it using the existing design system.
 
 ## OPS Project Notes
 
-When working in the OPS project (Android Kotlin/Jetpack Compose):
-- Respect the dark theme (#000000 background, #E5E5E5 text)
-- Use steel blue (#417394) for primary actions, amber (#C4A868) for accents
-- 56dp touch targets, 8pt grid
-- Include FloatingActionButton positioning if screen needs primary action
-- Reference existing components: OpsCard, OpsTextField, OpsStatusBadge, OpsEmptyState
-- Account for bottom navigation bar in layout space
+When working in OPS (iOS app: SwiftUI, `ops-ios/`; web app: Next.js, `ops-web/`), load the `ops-design` skill first:
+- Respect the dark theme (`#000000` canvas, `#EDEDED` text)
+- Steel blue (`#6F94B0`) for the primary CTA and focus ring only; earth tones (olive `#9DB582`, tan `#C4A868`, rose `#B58289`) only for semantic state, never decoration
+- iOS: 44pt minimum touch targets (48pt preferred; `mobile/MOBILE.md`). Web has no touch targets. 8px grid
+- iOS primary action: one floating CTA per screen (MOBILE.md §8)
+- Reference existing components: iOS `ops-ios/OPS/Styles/Components/` (`OPSCard`, `SectionCard`, `FormTextField`, `StatusBadge`, `EmptyStateView`, `SegmentedControl`); web `ops-web/src/components/ui/` and `ops-design-system/project/ui_kits/ops-web/`
+- Account for the iOS tab bar (49pt + 34pt safe area) or the web sidebar and top bar in layout space

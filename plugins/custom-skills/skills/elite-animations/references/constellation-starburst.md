@@ -97,7 +97,7 @@ function StarNode({ node, onHover, isHovered }: NodeProps) {
       >
         <boxGeometry args={[1, 1, 1]} />
         <meshBasicMaterial
-          color={isHovered ? '#597794' : '#8AACC0'}
+          color={isHovered ? '#6F94B0' : '#8AACC0'}
           transparent
           opacity={isHovered ? 1 : 0.7}
         />
@@ -113,7 +113,7 @@ function StarNode({ node, onHover, isHovered }: NodeProps) {
             whiteSpace: 'nowrap',
           }}
         >
-          <div className="px-4 py-2 bg-ops-card/90 backdrop-blur-sm border border-ops-border rounded-ops text-ops-text-primary font-kosugi text-sm tracking-wider uppercase">
+          <div className="px-4 py-2 bg-ops-card/90 backdrop-blur-sm border border-ops-border rounded-ops text-ops-text-primary font-mono text-sm tracking-wider uppercase">
             {node.label}
           </div>
         </Html>
@@ -262,7 +262,7 @@ const Constellation = dynamic(() => import('./Constellation'), {
   ssr: false,
   loading: () => (
     <div className="w-full h-screen bg-ops-background flex items-center justify-center">
-      <div className="text-ops-text-secondary font-kosugi">Loading...</div>
+      <div className="text-ops-text-secondary font-mono">Loading...</div>
     </div>
   ),
 })

@@ -79,7 +79,7 @@ function StarNode({
       >
         <boxGeometry args={[1, 1, 1]} />
         <meshBasicMaterial
-          color={isHovered ? '#597794' : '#8AACC0'}
+          color={isHovered ? '#6F94B0' : '#8AACC0'}
           transparent
           opacity={isHovered ? 1 : 0.65}
         />
@@ -91,7 +91,7 @@ function StarNode({
           distanceFactor={15}
           style={{ pointerEvents: 'none', whiteSpace: 'nowrap' }}
         >
-          <div className="px-4 py-2 bg-[#0D0D0D]/90 backdrop-blur-sm border border-[#2A2A2A] rounded text-[#F5F5F5] font-sans text-xs tracking-[0.15em] uppercase">
+          <div className="px-4 py-2 bg-[#0D0D0D]/90 backdrop-blur-sm border border-[#2A2A2A] rounded text-[#EDEDED] font-sans text-xs tracking-[0.15em] uppercase">
             {node.label}
           </div>
         </Html>
@@ -181,7 +181,7 @@ export default function Constellation({
   const handleHover = useCallback((id: string | null) => setHoveredId(id), [])
 
   return (
-    <div className={`relative w-full h-screen bg-[#0A0A0A] ${className}`}>
+    <div className={`relative w-full h-screen bg-[#000000] ${className}`}>
       <Canvas
         camera={{ position: [0, 0, 14], fov: 60 }}
         style={{ background: 'transparent' }}

@@ -8,7 +8,7 @@ Your first build shipped the structure. Now look at it the way a design lead rev
 
 There's a distance between correct and crafted. Correct means the layout holds, the grid aligns, the colors don't clash. Crafted means someone cared about every decision down to the last pixel. You can feel the difference immediately — the way you tell a hand-thrown mug from an injection-molded one. Both hold coffee. One has presence.
 
-Your first output lives in correct. This command pulls it toward crafted.
+Your first output lives in correct. This pass pulls it toward crafted.
 
 ---
 

@@ -13,7 +13,7 @@ Full-process skill for designing mobile UI/UX. Covers user flow mapping, design 
 
 **Workflow position:**
 ```
-superpowers:brainstorming  →  mobile-ux-design  →  wireframe  →  superpowers:writing-plans
+superpowers:brainstorming  →  custom-skills:mobile-ux-design  →  custom-skills:wireframe  →  custom-skills:writing-plans
 ```
 
 ## When to Use
@@ -23,13 +23,15 @@ superpowers:brainstorming  →  mobile-ux-design  →  wireframe  →  superpowe
 - Planning a multi-screen user flow
 - Choosing between layout approaches before building
 
-**NOT for:** Pure layout sketching with no design decisions — call `wireframe` directly.
+**NOT for:** Pure layout sketching with no design decisions — call `custom-skills:wireframe` directly.
 
 ---
 
 ## Step 1: Load the Brand Identity
 
-**REQUIRED:** Before designing anything, search for the project's design system file. Check these locations in order:
+**OPS:** the brand identity is fixed: `ops-design-system/project/DESIGN.md` plus `mobile/MOBILE.md` (mobile overrides — 44pt touch targets, type scale, tab bar, outdoor contrast). Load them with the `ops-design` skill and go straight to Step 2; never generate a new identity for OPS.
+
+**REQUIRED (other projects):** Before designing anything, search for the project's design system file. Check these locations in order:
 
 1. `.interface-design/system.md` — primary location
 2. `.interface-design/systems/<project-name>.md` — project-specific variant
@@ -50,9 +52,9 @@ Ask the user:
 > "I couldn't find a design system or brand identity file in this project. Do you have one I can reference? You can share: a file path, a company name, competitor apps, or reference URLs."
 
 - **If they provide a reference** → use it directly (read the file, or note the reference URLs/names)
-- **If they have nothing** → invoke `design-from-references` to create a brand identity first, before continuing with UX design
+- **If they have nothing** → invoke `custom-skills:design-from-references` to create a brand identity first, before continuing with UX design
 
-> **REQUIRED SUB-SKILL (when no brand identity exists):** Use `design-from-references` to generate a design system from company names or reference URLs. Return to this skill once the design system is created.
+> **REQUIRED SUB-SKILL (when no brand identity exists):** Use `custom-skills:design-from-references` to generate a design system from company names or reference URLs. Return to this skill once the design system is created.
 
 Do not proceed to Step 2 until a brand identity is established and confirmed.
 
@@ -88,7 +90,7 @@ All states must be defined before designing the happy path.
 
 ## Step 4: Generate Wireframes
 
-**REQUIRED SUB-SKILL:** Invoke `wireframe` for layout exploration — do not generate layouts manually.
+**REQUIRED SUB-SKILL:** Invoke `custom-skills:wireframe` for layout exploration — do not generate layouts manually.
 
 The wireframe skill produces 4 variants. Evaluate each against:
 - Does the primary task have dominant visual weight?
@@ -159,7 +161,7 @@ Output a structured spec before any code is written:
 
 ## Step 7: Pre-Implementation Checklist
 
-Run before handing off to `superpowers:writing-plans`:
+Run before handing off to `custom-skills:writing-plans`:
 
 **Design System Compliance**
 - [ ] All colors use semantic tokens from the brand file — no hardcoded hex values
@@ -192,7 +194,7 @@ Run before handing off to `superpowers:writing-plans`:
 
 After the spec is approved:
 
-**REQUIRED SUB-SKILL:** Use `superpowers:writing-plans` to convert the design spec into a bite-sized implementation plan.
+**REQUIRED SUB-SKILL:** Use `custom-skills:writing-plans` to convert the design spec into a bite-sized implementation plan.
 
 Include in the handoff:
 - Winning wireframe variant

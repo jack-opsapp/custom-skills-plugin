@@ -154,7 +154,7 @@ function DataStreamOverlay({ active }: { active: boolean }) {
       [{ x: 1, y: 0.3 }, { x: 0.8, y: 0.35 }, { x: 0.6, y: 0.45 }, { x: 0.5, y: 0.5 }],
     ]
 
-    const colors = ['#597794', '#8AACC0', '#A5B368', '#FFFFFF']
+    const colors = ['#6F94B0', '#8AACC0', '#9DB582', '#FFFFFF']
 
     function spawnParticle(): Particle {
       const pathIndex = Math.floor(Math.random() * paths.length)
@@ -266,9 +266,9 @@ function SVGDataStream() {
     <svg className="absolute inset-0 w-full h-full pointer-events-none">
       <defs>
         <linearGradient id="stream-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stopColor="#597794" stopOpacity="0" />
-          <stop offset="50%" stopColor="#597794" stopOpacity="0.8" />
-          <stop offset="100%" stopColor="#597794" stopOpacity="0" />
+          <stop offset="0%" stopColor="#6F94B0" stopOpacity="0" />
+          <stop offset="50%" stopColor="#6F94B0" stopOpacity="0.8" />
+          <stop offset="100%" stopColor="#6F94B0" stopOpacity="0" />
         </linearGradient>
       </defs>
       <path

@@ -19,18 +19,20 @@ diskutil info disk3s5 | grep -E "Used|Free|Capacity"
 du -sh ~/Library ~/Library/Developer /Library/Developer /Applications /private/tmp /private/var 2>/dev/null | sort -rh
 ```
 
-### Step 2: /private/tmp (Highest Yield — Often Missed)
+### Step 2: Dead Worktree Build Artifacts, Then /private/tmp (Highest Yield)
 
-`/tmp` is **not cleared until reboot** on macOS with APFS. Build tools, CI scripts, and Xcode can leave large artifacts here that accumulate silently.
+OPS iOS builds now keep DerivedData and SwiftPM clones inside each git worktree (`.dd-local` / `.dd-*` and `.spm-local`, several GB each; see `ops-ios/CLAUDE.md`), so worktrees whose session has ended are the biggest reclaim. Check `ops-ios/.worktrees/`, `ops-ios/.claude/worktrees/` and `ops-decks-ios/.build`. Protect any worktree with a live Claude session (its cwd shows in `lsof`) or a running build (`pgrep -fl xcodebuild`).
+
+`/tmp` is **not cleared until reboot** on macOS with APFS, so build leftovers still accumulate there:
 
 ```bash
 du -d1 /private/tmp 2>/dev/null | sort -rn | head -20
 ```
 
 **Known offenders:**
-- `OPS-DerivedData`, `OPS-build` — Xcode build outputs placed in /tmp by build scripts
+- `/private/tmp/ops-*` build dirs — regenerable (about 2 GB in September 2026; the March 2026 `OPS-DerivedData` / `OPS-build` dirs are gone)
 - Any directory over 500 MB in /tmp is a candidate for deletion
-- Safe to delete anything in /tmp that's not actively in use
+- Delete build dirs only: never a live session's `/private/tmp/claude-501/…` scratchpad, and keep loose `.patch` files (possible sibling WIP)
 
 ### Step 3: Xcode Caches (~30–40 GB on active dev machines)
 
@@ -41,7 +43,7 @@ du -sh ~/Library/Developer/Xcode/UserData/Previews
 du -sh ~/Library/Caches/org.swift.swiftpm
 ```
 
-**All safe to delete — Xcode regenerates everything:**
+**All regenerable. First confirm no build is running (`pgrep -fl xcodebuild` prints nothing) and Xcode is closed, since parallel sessions may be using DerivedData:**
 ```bash
 rm -rf ~/Library/Developer/Xcode/DerivedData
 rm -rf ~/Library/Developer/Xcode/UserData/IB\ Support
@@ -139,9 +141,9 @@ Apple's **System Data** bucket in Settings > General > Storage is intentionally 
 
 | Symptom | First Place to Check |
 |---|---|
-| Storage jumped suddenly | `/private/tmp/` — build tools leave artifacts |
+| Storage jumped suddenly | Dead worktrees' `.dd-local` / `.spm-local`, then `/private/tmp/ops-*` |
 | Storage grew after macOS update | `Cryptexes/Incoming/`, `/Library/Updates/` |
-| Storage grew after Xcode session | `DerivedData`, `/tmp/OPS-*` build dirs |
+| Storage grew after Xcode session | Worktree-local `.dd-local` / `.spm-local`, `~/Library/Developer/Xcode/DerivedData` |
 | System category unexpectedly high | Simulator runtimes, CoreSimulator dyld caches |
 | Can't identify source | Run full `du -d1 /System/Volumes/Data/` scan |
 
@@ -152,7 +154,7 @@ Apple's **System Data** bucket in Settings > General > Storage is intentionally 
 For a fast sweep of the safest, highest-yield items:
 
 ```bash
-# Safe to run anytime — all regenerable
+# All regenerable. Run only when `pgrep -fl xcodebuild` prints nothing and Xcode is closed
 rm -rf ~/Library/Developer/Xcode/DerivedData
 rm -rf ~/Library/Developer/Xcode/UserData/IB\ Support
 rm -rf ~/Library/Developer/Xcode/UserData/Previews

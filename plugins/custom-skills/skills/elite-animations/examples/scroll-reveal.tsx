@@ -99,16 +99,16 @@ export default function ScrollRevealSection() {
   return (
     <div
       ref={containerRef}
-      className="scroll-bg relative min-h-screen bg-[#0A0A0A] flex flex-col items-center justify-center px-8"
+      className="scroll-bg relative min-h-screen bg-[#000000] flex flex-col items-center justify-center px-8"
     >
       <div className="max-w-4xl mx-auto text-center">
         {/* Headline */}
-        <h2 className="scroll-headline text-5xl font-bold font-mohave text-[#F5F5F5] mb-4">
+        <h2 className="scroll-headline text-5xl font-bold font-mohave text-[#EDEDED] mb-4">
           Built for the Field
         </h2>
 
         {/* Subtext */}
-        <p className="scroll-subtext text-lg text-[#A0A0A0] font-kosugi mb-16 max-w-2xl mx-auto">
+        <p className="scroll-subtext text-lg text-[#A0A0A0] font-mohave mb-16 max-w-2xl mx-auto">
           Everything your crew needs, designed for the job site.
         </p>
 
@@ -119,13 +119,13 @@ export default function ScrollRevealSection() {
               key={feature.icon}
               className="feature-card bg-[#0D0D0D] border border-[#2A2A2A] rounded-[5px] p-6 text-left"
             >
-              <span className="text-3xl font-bebas text-[#597794] block mb-3">
+              <span className="text-3xl font-mono text-[#6F94B0] block mb-3">
                 {feature.icon}
               </span>
-              <h3 className="text-lg font-mohave font-semibold text-[#F5F5F5] mb-2">
+              <h3 className="text-lg font-mohave font-semibold text-[#EDEDED] mb-2">
                 {feature.title}
               </h3>
-              <p className="text-sm text-[#A0A0A0] font-kosugi">
+              <p className="text-sm text-[#A0A0A0] font-mohave">
                 {feature.description}
               </p>
             </div>

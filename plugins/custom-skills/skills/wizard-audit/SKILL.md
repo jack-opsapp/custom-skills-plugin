@@ -20,7 +20,7 @@ Execute these phases in order. Do not skip phases.
 
 ### Phase 1: Read the Wizard Definition
 
-Read the wizard's definition file from `OPS/OPS/Wizard/Definitions/`. Extract:
+Read the wizard's definition file from `ops-ios/OPS/Wizard/Definitions/`. Extract:
 
 - `wizardId`, `minimumTier`, `requiredPermission`
 - Every step: `id`, `instruction`, `completionNotification`, `canSkip`, `targetScreen`
@@ -77,8 +77,8 @@ Build a matrix of every role against every step. Consult these sources of truth:
 
 - **`ops-software-bible/02_USER_EXPERIENCE_AND_WORKFLOWS.md`** section "Role-Based UI Differences"
 - **`ops-software-bible/07_SPECIALIZED_FEATURES.md`** section 20 "Mobile Wizard System"
-- **`OPS/OPS/Utilities/PermissionStore.swift`** for permission checking logic
-- **`OPS/OPS/Views/`** for the actual UI the wizard targets — check which permission gates exist
+- **`ops-ios/OPS/Utilities/PermissionStore.swift`** for permission checking logic: feature flags gate first, company admins (account holder, `companies.admin_ids`, `users.is_company_admin`) hold every permission, everyone else gets their role's grants (preset or company custom role) plus per-member overrides. Record the exact permission + scope each step needs; preset columns are defaults, not guarantees
+- **`ops-ios/OPS/Views/`** for the actual UI the wizard targets — check which permission gates exist
 
 For each step, determine:
 
@@ -100,7 +100,7 @@ Determine what must be true BEFORE the wizard can start. Check against local Swi
 | **Permission gates (compound)** | The wizard's `requiredPermission` is a SINGLE permission, but individual steps may need ADDITIONAL permissions not checked at the wizard level (e.g., wizard gates on `projects.create` but step 2 needs `clients.create` for the FAB menu item). Walk EVERY non-skippable step and list the permission it actually requires. If ANY step needs a permission beyond the wizard's gate, either add it as a prerequisite check in `WizardTriggerService` or make the step `canSkip: true` with auto-skip logic. Flag missing compound checks as CRITICAL. |
 | **Feature flags** | Is the target feature behind a feature flag? Could it be disabled? |
 | **Subscription state** | Could the user be in grace period or expired state? |
-| **Onboarding state** | Has the user completed the 25-phase interactive tutorial? Could demo data still exist? |
+| **Onboarding state** | Has the user completed the app tutorial (`hasCompletedAppTutorial` — `WizardTriggerService` holds every wizard until it is)? Could demo data still exist? |
 | **Role validity** | Should `unassigned` role users see this wizard? (Usually no.) |
 | **Concurrent wizards** | Could another wizard be active? (Only one at a time.) |
 
@@ -158,7 +158,7 @@ For EACH step, systematically evaluate every scenario below. Use the reference c
 
 **Navigation & Tab State:**
 - Is the user on the correct main tab?
-- Is the user on the correct sub-tab/section? (Crew have no section picker — silent auto-nav required)
+- Is the user on the correct sub-tab/section? (Without `job_board.manage_sections` the user only has MY TASKS / MY PROJECTS — Job Board steps must auto-navigate via `WizardNavigateToSection`)
 - Does `navigateToCurrentStep()` handle both main tab AND sub-tab?
 - What if the user navigated away and returned via "CONTINUE GUIDE"?
 
@@ -186,9 +186,9 @@ For EACH step, systematically evaluate every scenario below. Use the reference c
 All wizard UI must use `OPSStyle.Wizard` tokens and follow OPS design system rules:
 
 **Color compliance:**
-- All wizard accent colors must use `OPSStyle.Colors.wizardAccent` (tactical orange #EB8C26)
-- NEVER use `OPSStyle.Colors.primaryAccent` (blue-gray #597794) in wizard views
-- Grep all files in `OPS/OPS/Wizard/Views/` for `primaryAccent` — any occurrence is a bug
+- All wizard accent colors must use `OPSStyle.Colors.wizardAccent` (muted warm amber #D9AD59)
+- NEVER use `OPSStyle.Colors.primaryAccent` (steel blue #6F94B0) in wizard views
+- Grep all files in `ops-ios/OPS/Wizard/Views/` for `primaryAccent` — any occurrence is a bug
 
 **Text alignment:**
 - All wizard text must be LEFT-ALIGNED. No `.multilineTextAlignment(.center)` in wizard views
@@ -204,7 +204,7 @@ All wizard UI must use `OPSStyle.Wizard` tokens and follow OPS design system rul
 - Left-aligned text, no centered icon
 - Uses `BlurView` background with dark overlay, matching instruction bar
 - Uses `OPSStyle.Layout.cardCornerRadius` and `OPSStyle.Layout.Border.standard`
-- Buttons must be interactive (see Phase 6 for the layered touch handling pattern)
+- Buttons must be interactive (see Phase 8 for the layered touch handling pattern)
 
 **Glow tokens:** All glow parameters are centralized in `OPSStyle.Wizard` (Button, Circle, Input, Row). Verify the modifier reads from these tokens, not hardcoded values.
 
@@ -221,7 +221,7 @@ Evaluate these system-level scenarios that apply to ALL wizards:
 | **Analytics** | Are all events tracked? (banner_shown, started, step_completed, step_skipped, abandoned, completed) |
 | **Instruction bar layout** | Does the bar conflict with the tab bar, FAB, or keyboard? Is it full-bleed (background ignores bottom safe area)? |
 | **Haptic feedback** | Do step completions fire appropriate haptics? |
-| **Tutorial system conflict** | Could the 25-phase tutorial be active simultaneously? |
+| **Tutorial system conflict** | Could the app tutorial be active simultaneously? |
 | **WizardTargetModifier observability** | Does the modifier use `@ObservedObject` to observe state changes? (Environment-only `WizardStateManager` won't trigger SwiftUI updates — the modifier must use the two-layer bridge pattern.) |
 | **Scroll-to-target** | Do forms with wizard targets inside ScrollViews have `ScrollViewReader` + `WizardScrollToTarget` listener wired up? |
 | **Collapsed sections** | Are any wizard targets inside `ExpandableSection`s that default to collapsed? If so, is there a `WizardStepChanged` listener that auto-expands the section when the step activates? |
@@ -272,19 +272,19 @@ Per-Step Requirements:
 
 These facts apply to ALL wizard audits:
 
-- **Crew has no section picker** — sub-tab navigation must be silent and automatic
-- **Crew default tab is MY TASKS** on the job board, not projects
+- **Job Board sections are gated by `job_board.manage_sections`, not by role** — holders (preset Admin, Owner, Office) get PROJECTS / TASKS / BOARD and land on BOARD; everyone else (preset Operator, Crew, Unassigned) gets MY TASKS / MY PROJECTS and lands on MY TASKS. Both groups see the section selector
+- **Wizard Job Board steps auto-navigate** — `WizardNavigateToSection` sends them to PROJECTS or MY PROJECTS; sub-tab navigation must stay silent and automatic
 - **Scoped visibility**: crew sees only assigned projects/tasks. "Has projects" means "has assigned projects"
 - **Operator** can see all projects but edit only assigned ones (scope=assigned)
 - **FAB icon is a lightning bolt** (`"bolt"`), NOT a plus sign. Instructions must say "ACTION BUTTON" not "+ button"
 - **FAB menu items are labeled "New X"** (e.g., "New Project", "New Client"), NOT "Create X"
-- **FAB visibility varies by role** — crew only sees FAB on Schedule tab
+- **FAB visibility is permission-driven, not role-driven** — never on Settings, always on Schedule; elsewhere only with a create permission, lead access, or walk-up site-visit access (`FloatingActionMenu.canShowFAB`). Each menu item has its own gate (New Project → `projects.create`, New Task → `tasks.create`, New Client → `clients.create`)
 - **Swipe-to-change-status** requires `projects.edit` (projects) or `tasks.change_status` (tasks)
 - **Feature flags** can disable entire features at runtime
 - **Wizards are offline-first** — all checks use local SwiftData
 - **Real data, not demo data** — wizards operate on actual user data
 - **Only one wizard active at a time** — `WizardStateManager` enforces this
-- **Wizard accent color is orange** (`OPSStyle.Colors.wizardAccent` / #EB8C26) — never use `primaryAccent` in wizard views
+- **Wizard accent color is amber** (`OPSStyle.Colors.wizardAccent` / #D9AD59) — never use `primaryAccent` in wizard views
 - **WizardStateManager is ObservableObject via @Environment** — modifiers MUST use `@ObservedObject` bridge pattern or the glow silently fails
 - **All wizard glow tokens are centralized** in `OPSStyle.Wizard` (Button, Circle, Input, Row sub-enums)
 - **Toolbar buttons cannot receive `.wizardTarget()`** — UIKit-managed navigation bar items don't support SwiftUI view modifiers. Document as known limitation; instruction text must guide the user
@@ -299,13 +299,13 @@ These facts apply to ALL wizard audits:
 ### Reference Files
 
 - **`references/step-checklist.md`** — Per-step checklist template (copy and fill for each step)
-- **`references/role-permissions-map.md`** — Complete role-to-permission mapping for OPS
+- **`references/role-permissions-map.md`** — How OPS access resolves, preset-role permission defaults (live grants, verified 2026-09-28), and the permission gates on tabs, sections, FAB and swipes
 
 ### Source of Truth Files
 
 - `ops-software-bible/02_USER_EXPERIENCE_AND_WORKFLOWS.md` — Navigation, gestures, role-based UI
 - `ops-software-bible/07_SPECIALIZED_FEATURES.md` § 20 — Wizard system spec and inventory
-- `OPS/OPS/Wizard/Definitions/` — All wizard definition files
-- `OPS/OPS/Wizard/State/WizardStateManager.swift` — State machine
-- `OPS/OPS/Wizard/State/WizardTriggerService.swift` — Trigger conditions
-- `OPS/OPS/Utilities/PermissionStore.swift` — Permission checking
+- `ops-ios/OPS/Wizard/Definitions/` — All wizard definition files
+- `ops-ios/OPS/Wizard/State/WizardStateManager.swift` — State machine
+- `ops-ios/OPS/Wizard/State/WizardTriggerService.swift` — Trigger conditions
+- `ops-ios/OPS/Utilities/PermissionStore.swift` — Permission checking

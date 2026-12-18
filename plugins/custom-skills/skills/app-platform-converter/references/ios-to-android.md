@@ -218,12 +218,14 @@ class TaskListViewModel @Inject constructor(
 ```kotlin
 class TaskRepository @Inject constructor(
     private val dao: ProjectTaskDao,
-    private val apiService: BubbleApiService
+    private val supabase: SupabaseClient
 ) {
     fun fetchAll(): Flow<List<ProjectTaskEntity>> = dao.getAllTasks()
-    suspend fun sync() {
-        val remote = apiService.getTasks()
-        dao.upsertAll(remote.body()!!.results.map { it.toEntity() })
+    suspend fun sync(companyId: String) {
+        val remote = supabase.from("project_tasks").select {
+            filter { eq("company_id", companyId) }
+        }.decodeList<ProjectTaskDto>()
+        dao.upsertAll(remote.map { it.toEntity() })
     }
 }
 ```
@@ -285,23 +287,19 @@ data class ProjectWithTasks(
 
 ---
 
-## 7. Networking: URLSession → Retrofit
+## 7. Networking: supabase-swift → supabase-kt
 
-### Service interface
+OPS talks to Supabase on both platforms: iOS through supabase-swift, Android through supabase-kt (`postgrest-kt`, `auth-kt`, `realtime-kt`, `storage-kt`, `functions-kt` over Ktor). Map URLSession → Retrofit + OkHttp only for plain REST endpoints.
+
+### Table access
 ```kotlin
-interface BubbleApiService {
-    @GET("project_task")
-    suspend fun getTasks(): Response<BubbleListResponse<ProjectTaskDto>>
-
-    @POST("project_task")
-    suspend fun createTask(@Body request: CreateTaskRequest): Response<BubbleCreateResponse>
-
-    @PATCH("project_task/{id}")
-    suspend fun updateTask(@Path("id") id: String, @Body request: UpdateTaskRequest): Response<Unit>
-}
+suspend fun fetchTasks(companyId: String): List<ProjectTaskDto> =
+    supabase.from("project_tasks").select {
+        filter { eq("company_id", companyId) }
+    }.decodeList<ProjectTaskDto>()
 ```
 
-### Auth interceptor
+### Auth interceptor (plain REST only; `auth-kt` attaches the Supabase session token itself)
 ```kotlin
 class AuthInterceptor @Inject constructor(
     private val authManager: AuthManager
@@ -315,16 +313,16 @@ class AuthInterceptor @Inject constructor(
 }
 ```
 
-### Codable → Moshi
+### Codable → kotlinx.serialization
 ```swift
-struct UserDto: Codable {
-    let id: String
-    enum CodingKeys: String, CodingKey { case id = "_id" }
+struct SupabaseProjectTaskDTO: Codable {
+    let projectId: String
+    enum CodingKeys: String, CodingKey { case projectId = "project_id" }
 }
 ```
 ```kotlin
-@JsonClass(generateAdapter = true)
-data class UserDto(@Json(name = "_id") val id: String)
+@Serializable
+data class ProjectTaskDto(@SerialName("project_id") val projectId: String)
 ```
 
 ---
@@ -405,37 +403,40 @@ class MyViewModel @Inject constructor(private val repo: MyRepository) : ViewMode
 **Apply these rules for EVERY OPS iOS → Android conversion.**
 
 ### Paths
-- Source iOS: `C:\OPS\opsapp-ios\OPS\`
-- Target Android: `C:\OPS\opsapp-android\`
+- Source iOS: `ops-ios/OPS/` in the OPS root
+- Target Android: GitHub `jack-opsapp/ops-mobile-android` (not checked out on the Mac as of 2026-09-28; last push 2026-03-30). Its `.conversion/` holds `android-design-system.md` and six agent briefs
 - Package: `co.opsapp.ops`
-- Plan docs: `C:\OPS\android-plan-v2\` — read these before converting any file
+- Plan docs: `android-plan-v2` (named in bible `00_EXECUTIVE_SUMMARY.md`) was not found on the Mac or in the GitHub org as of 2026-09-28 — locate it before converting any file
 
 ### Design Tokens — NEVER hardcode values
+Values come from `ops-design-system/project/DESIGN.md` and `mobile/MOBILE.md` (the iOS source mirrors them in `OPSStyle.swift`). The Android `OpsTheme.kt` predates the 2026-04-17 visual refresh (it still carries `background` #0A0A0A, `primary` #597794, `statusError` #93321A): update the token's value, never the call site. Brick #93321A is for destructive borders and dots only, never text.
+
 | Value | OpsTheme token |
 |-------|---------------|
-| `#000000` | `OpsTheme.colors.background` |
-| `#417394` (steel blue) | `OpsTheme.colors.primary` |
-| `#C4A868` (amber/gold) | `OpsTheme.colors.secondary` |
-| `#E5E5E5` (text) | `OpsTheme.colors.onBackground` |
-| `#93321A` (error) | `OpsTheme.colors.error` |
-| 56dp touch targets | `OpsTheme.dimensions.touchTarget` |
-| 8-point grid | `OpsTheme.dimensions.spacing` |
+| `#000000` canvas | `OpsTheme.colors.background` |
+| `#6F94B0` steel blue (primary CTA + focus ring only) | `OpsTheme.colors.primary` |
+| `#C4A868` tan (attention, semantic only) | `OpsTheme.colors.statusWarning` |
+| `#EDEDED` primary text | `OpsTheme.colors.textPrimary` |
+| `#B58289` rose (error, overdue) | `OpsTheme.colors.statusError` |
+| 44dp minimum touch target (48 preferred) | `OpsTheme.layout.touchTargetMin` |
+| 8-point grid (4/8 multiples) | `OpsTheme.layout.spacing1`–`spacing5` |
 
 ### Critical Rules
 - **PIN: 4-digit only** — iOS uses 4-digit. Android `PinManager` must also be 4-digit (was incorrectly 6-digit — fix this wherever encountered)
-- **BubbleFields: byte-identical** — copy exact string constant values from iOS, do not paraphrase or abbreviate
-- **Task status: use `"Booked"` not `"Scheduled"`** — Nov 2025 migration; map legacy `"Scheduled"` → `"Booked"` on read
-- **CalendarEvents: taskId required** — non-null, always set
-- **Role detection order:** check `company.adminIds` FIRST, then `employeeType`, then default to Field Crew
+- **Column keys: byte-identical** — copy the exact `CodingKeys` strings from the iOS DTOs (`ops-ios/OPS/Network/Supabase/DTOs/`) into `@SerialName`; do not paraphrase or abbreviate
+- **Task status values are `active` / `completed` / `cancelled`** — map legacy `Scheduled` / `Booked` / `In Progress` (any case) to `active` on read, as iOS `TaskStatus.init(from:)` does
+- **Task schedules live on `project_tasks`** (start/end dates); personal events are `calendar_user_events`. iOS never writes `calendar_events`, which has no task column
+- **Access checks:** a company admin (account holder, `companies.admin_ids` or `users.is_company_admin`) holds every permission; everyone else gets role grants plus per-member overrides. Gate UI by permission, never by role name (iOS `PermissionStore` / `AdminAuthority`)
 - **Sync debouncing:** 2-second delay to prevent duplicate syncs
-- **CompanyDTO dates:** accept both UNIX timestamp (Long) and ISO8601 (String)
-- **SubClientDTO phone:** can be String or Number — handle both types
-- **Project teamMembers:** computed from task assignments, NOT from Bubble legacy field
+- **DTO types follow the Supabase columns:** timestamps arrive as ISO8601 strings and phone numbers as strings (the UNIX-or-ISO and String-or-Number handling was for Bubble payloads)
+- **Project teamMembers:** computed from non-deleted task `team_member_ids`; never write `projects.team_member_ids` directly (bible `03_DATA_ARCHITECTURE.md` § Project Team Computation)
 
-### OpsLoadingOverlay — NO parameters
+### OpsLoadingOverlay — no `isLoading` parameter
+Signature: `OpsLoadingOverlay(modifier: Modifier = Modifier, message: String? = null, visible: Boolean = true)`.
 ```kotlin
 // CORRECT
 if (isLoading) { OpsLoadingOverlay() }
+OpsLoadingOverlay(visible = isLoading)
 
 // WRONG — will not compile
 OpsLoadingOverlay(isLoading = isLoading)
@@ -444,17 +445,17 @@ OpsLoadingOverlay(isLoading = isLoading)
 ### OPS Component Mapping
 | iOS | Android |
 |-----|---------|
-| `OpsPrimaryButton` | `OpsPrimaryButton` |
-| `OpsSecondaryButton` | `OpsSecondaryButton` |
-| `OpsAccentButton` | `OpsAccentButton` |
-| `OpsDestructiveButton` | `OpsDestructiveButton` |
-| `OpsCard` | `OpsCard` |
-| `OpsElevatedCard` | `OpsElevatedCard` |
-| `OpsTextField` | `OpsTextField` |
-| `OpsSearchField` | `OpsSearchField` |
-| `OpsStatusBadge` | `OpsStatusBadge` |
-| `OpsEmptyState` | `OpsEmptyState` |
-| `OpsConfirmDialog` | `OpsConfirmDialog` |
+| `OPSPrimaryButton` | `OpsPrimaryButton` |
+| `OPSSecondaryButton` | `OpsSecondaryButton` |
+| `OPSAccentCard` | `OpsAccentCard` |
+| `OPSDestructiveButton` | `OpsDestructiveButton` |
+| `OPSCard` | `OpsCard` |
+| `OPSElevatedCard` | `OpsElevatedCard` |
+| `FormTextField` | `OpsTextField` |
+| `SearchBar` | `OpsSearchBar` |
+| `StatusBadge` | `OpsStatusBadge` |
+| `EmptyStateView` | `OpsEmptyState` |
+| `.opsConfirm(_:)` (`OPSConfirmConfig`) | `OpsConfirmDialog` |
 
 ---
 
@@ -467,12 +468,12 @@ OpsLoadingOverlay(isLoading = isLoading)
 | Network call on main thread | `withContext(Dispatchers.IO)` |
 | `collectAsState()` instead of lifecycle-aware | Use `collectAsStateWithLifecycle()` |
 | Hardcoded color hex values | Use `OpsTheme.colors.X` |
-| `OpsLoadingOverlay(isLoading=...)` | `OpsLoadingOverlay()` — no params |
+| `OpsLoadingOverlay(isLoading=...)` | `OpsLoadingOverlay()` or `visible = …` — there is no `isLoading` param |
 | `Date` stored as Date object in Room | Store as `Long` with TypeConverter |
 | iOS `enum` raw value access | Add `companion object { fromValue() }` |
 | `guard let` with no Kotlin equivalent | Use `?: return` or `?.let { }` |
 | Direct ViewModel instantiation | Use `viewModel()` composable or Hilt |
 | SwiftData `.cascade` delete rules | Implement manually in repository on delete |
 | iOS tuple return values | Use `data class` or `Pair<A, B>` |
-| Missing `BubbleFields` constant | Copy exact string from iOS — byte-identical |
+| Missing or renamed column key | Copy the exact `CodingKeys` string from the iOS DTO — byte-identical |
 | PIN digit count wrong | Always 4-digit — fix any 6-digit references |

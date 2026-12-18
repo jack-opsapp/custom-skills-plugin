@@ -11,7 +11,7 @@ Build interface design with craft and consistency.
 
 **Use for:** Dashboards, admin panels, SaaS apps, tools, settings pages, data interfaces.
 
-**Not for:** Landing pages, marketing sites, campaigns. Redirect those to `/frontend-design`.
+**Not for:** Landing pages, marketing sites, campaigns. Redirect those to `frontend-design:frontend-design`.
 
 ---
 
@@ -340,6 +340,8 @@ Direction: [approach that connects to the above]"
 ## If Project Has system.md
 Read `.interface-design/system.md` and apply. Decisions are made.
 
+**OPS:** the system is `ops-design-system/project/DESIGN.md` (web tokens: `colors_and_type.css`; mobile: `mobile/MOBILE.md`). Load it with the `ops-design` skill and apply. Decisions are made. ops-web also carries a legacy `.interface-design/system.md`; where it disagrees, DESIGN.md wins.
+
 ## If No system.md
 1. Explore domain — Produce all four required outputs
 2. Propose — Direction must reference all four
@@ -358,7 +360,7 @@ When you finish building something, **always offer to save**:
 "Want me to save these patterns for future sessions?"
 ```
 
-If yes, write to `.interface-design/system.md`:
+If yes, write to `.interface-design/system.md` (OPS: propose the pattern for `ops-design-system/project/DESIGN.md` instead — don't start a parallel system file):
 - Direction and feel
 - Depth strategy (borders/shadows/layered)
 - Spacing base unit
@@ -383,9 +385,7 @@ For more detail on specific topics:
 - `references/validation.md` — Memory management, when to update system.md
 - `references/critique.md` — Post-build craft critique protocol
 
-# Commands
+# Related
 
-- `/interface-design:status` — Current system state
-- `/interface-design:audit` — Check code against system
-- `/interface-design:extract` — Extract patterns from code
-- `/interface-design:critique` — Critique your build for craft, then rebuild what defaulted
+- `custom-skills:audit-design-system` — Check code against the system
+- `references/critique.md` — Critique your build for craft, then rebuild what defaulted

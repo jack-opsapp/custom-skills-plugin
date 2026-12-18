@@ -13,7 +13,13 @@ Read the active design system, scan the codebase for deviations, and produce a p
 
 ### Step 1 — Load the Design System
 
-Read `.interface-design/system.md`. If not found:
+**OPS:** the system is `ops-design-system/project/DESIGN.md` (rules + component specs), with web token values in `colors_and_type.css` and mobile overrides in `mobile/MOBILE.md`. Audit code against the tokens each surface ships:
+- **ops-web:** `tailwind.config.ts` (theme colors, spacing, radius, type) + `src/styles/globals.css` (CSS variables)
+- **ops-site:** `src/app/globals.css` (Tailwind v4 `@theme` tokens)
+- **try-ops:** `tailwind.config.ts` + `lib/styles/OPSStyle.ts`
+- **ops-ios:** `ops-ios/OPS/Styles/OPSStyle.swift` (`OPSStyle.Colors` / `.Typography` / `.Layout`), plus `Animation+OPS.swift` and `Components/` in the same folder
+
+**Other projects:** read `.interface-design/system.md`. If not found:
 - Check `.interface-design/systems/` for named systems
 - Ask the user which to use, or ask them to activate one first
 
@@ -36,7 +42,8 @@ Determine codebase type from structure:
 **Web:**
 - Grep for bare hex values (`#[0-9a-fA-F]{3,8}`) outside `:root {}` blocks
 - Grep for hardcoded `px` values in spacing/radius positions within component styles
-- Flag `var(--token)` references that don't exist in the active `system.md`
+- Flag `var(--token)` references that don't exist in the active token source
+- **ops-web (Tailwind):** flag classes that don't resolve in `tailwind.config.ts` (e.g. `rounded-btn`, `font-kosugi` render nothing); numeric `h-`/`w-`/`p-` sizing on icons or controls (the config remaps the scale to 8px units — `h-4` = 32px — so expect `icon-16|20|24|32`, `control-28|32|36|40`, or explicit px); and `rounded-[Npx]` where a named radius exists (`rounded` 5px, `rounded-chip` 4, `rounded-panel` 10, `rounded-modal` 12)
 
 **Android:**
 - Check `ui/theme/Color.kt` and `ui/theme/Theme.kt` — verify values match system tokens
@@ -45,7 +52,7 @@ Determine codebase type from structure:
 - `MaterialTheme.colorScheme.*` is acceptable if the theme is wired to system tokens
 
 **iOS:**
-- Check `Color+Extensions.swift` or equivalent — verify values match system tokens
+- Check `Color+Extensions.swift` or equivalent (OPS: `OPSStyle.swift`) — verify values match system tokens (OPS: DESIGN.md + MOBILE.md)
 - Grep `.swift` for `Color(red:green:blue:)` or hex string literals
 - Grep `padding()`, `cornerRadius()`, `font(.system(size:))` for hardcoded values
 
@@ -58,7 +65,7 @@ For each pattern in the system (Button Primary, Card, Input, etc.):
 
 ### Step 5 — Identify Missing Components
 
-List every pattern defined in `system.md` that has no corresponding implementation. These are **gaps**, not violations — flag separately.
+List every pattern defined in the design system (OPS: DESIGN.md) that has no corresponding implementation. These are **gaps**, not violations — flag separately.
 
 ### Step 6 — Output Report
 
@@ -91,5 +98,5 @@ Brief list of what was checked and matched correctly.
 
 - **Start with token violations** — one token fix can resolve dozens of instances
 - **Skip vendor/third-party directories** — only audit first-party code
-- **Unspecified values are acceptable** — if the design system has no token for something (e.g. icon size, animation duration), hardcoding is fine; note it as unspecified rather than flagging it
+- **Unspecified values are acceptable** — if the design system has no token for something, hardcoding is fine; note it as unspecified rather than flagging it. (OPS does specify icon sizes — 16/20/24/32 — and animation durations — DESIGN.md §8 — so flag those.)
 - **Ask the user for scope** if the codebase is large — offer to audit one layer at a time (theme, components, screens)

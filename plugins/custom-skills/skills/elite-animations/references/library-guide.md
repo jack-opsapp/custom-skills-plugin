@@ -9,7 +9,7 @@ When to use which library, installation, and Next.js integration details.
 | Simple hover/fade/slide | Tailwind CSS | 0kb (already included) | N/A |
 | Scroll reveals, springs, drag | Framer Motion | ~85kb | Already installed |
 | Complex timelines, scrub, pin | GSAP + ScrollTrigger | ~78kb | `npm install gsap @gsap/react` |
-| 3D scenes, particles, WebGL | React Three Fiber | ~150kb + three.js | `npm install three @react-three/fiber @react-three/drei @types/three` |
+| 3D scenes, particles, WebGL | React Three Fiber | ~150kb + three.js | Already installed in OPS web repos (elsewhere: `npm install three @react-three/fiber @react-three/drei @types/three`) |
 | SVG morphing | GSAP MorphSVG | Plugin (requires GSAP) | GSAP Club membership |
 | Lottie animations (After Effects) | lottie-react | ~30kb | `npm install lottie-react` |
 | Lightweight CSS animations | tailwindcss-motion | ~5kb | `npm install tailwindcss-motion` |
@@ -147,7 +147,7 @@ useGSAP(() => {
 })
 ```
 
-## React Three Fiber (Install When Needed)
+## React Three Fiber (Already Installed in ops-site, try-ops, ops-web)
 
 ### Installation
 ```bash
@@ -237,7 +237,7 @@ className="animate-bounce"    // Bouncing
 ### Custom in tailwind.config.ts
 ```tsx
 animation: {
-  'fade-up': 'fadeUp 0.5s ease-out forwards',
+  'fade-up': 'fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards',
   'slide-in': 'slideIn 0.4s cubic-bezier(0.22, 1, 0.36, 1)',
 },
 keyframes: {

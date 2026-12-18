@@ -427,6 +427,8 @@ After displaying, ask:
 Named systems live in `.interface-design/systems/[name].md`.
 The active system is always `.interface-design/system.md` — this is what the interface-design skill loads automatically.
 
+**OPS:** OPS's system is fixed in `ops-design-system/project/` (`DESIGN.md` is canonical). Never save or activate a generated system inside an OPS repo — ops-web tracks a live legacy `.interface-design/system.md`, and activating would overwrite it.
+
 ```
 .interface-design/
   system.md              ← active system (loaded automatically)

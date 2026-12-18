@@ -61,7 +61,7 @@ const FLOW_PATHS = [
   ],
 ]
 
-const COLORS = ['#597794', '#8AACC0', '#A5B368', '#FFFFFF']
+const COLORS = ['#6F94B0', '#8AACC0', '#9DB582', '#FFFFFF']
 
 // ── Path Interpolation ─────────────────────────────────
 function interpolatePath(

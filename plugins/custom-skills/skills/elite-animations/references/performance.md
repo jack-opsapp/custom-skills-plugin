@@ -198,7 +198,7 @@ function InstancedNodes({ count, positions }: { count: number; positions: Float3
   return (
     <instancedMesh ref={meshRef} args={[undefined, undefined, count]}>
       <boxGeometry args={[0.1, 0.1, 0.1]} />
-      <meshBasicMaterial color="#597794" />
+      <meshBasicMaterial color="#6F94B0" />
     </instancedMesh>
   )
 }

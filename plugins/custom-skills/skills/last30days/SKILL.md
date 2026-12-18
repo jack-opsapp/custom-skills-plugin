@@ -1,14 +1,14 @@
 ---
 name: last30days
 version: "2.1"
-description: "Research a topic from the last 30 days. Also triggered by 'last30'. Sources: Reddit, X, YouTube, web. Become an expert and write copy-paste-ready prompts."
+description: "Research a topic from the last 30 days. Also triggered by 'last30'. Sources: X, YouTube, web (via WebSearch; Reddit is unreachable). Become an expert and write copy-paste-ready prompts."
 argument-hint: 'last30 AI video tools, last30 best project management tools'
-allowed-tools: Bash, Read, Write, AskUserQuestion, WebSearch
+allowed-tools: Bash, Read, Write, AskUserQuestion, WebSearch, WebFetch
 ---
 
 # last30days v2.1: Research Any Topic from the Last 30 Days
 
-Research ANY topic across Reddit, X, YouTube, and the web. Surface what people are actually discussing, recommending, and debating right now.
+Research ANY topic across X, YouTube, and the web. Surface what people are actually discussing, recommending, and debating right now.
 
 ## CRITICAL: Parse User Intent
 
@@ -41,14 +41,14 @@ Common patterns:
 **DISPLAY your parsing to the user.** Before running any tools, output:
 
 ```
-I'll research {TOPIC} across Reddit, X, and the web to find what's been discussed in the last 30 days.
+I'll research {TOPIC} across X, YouTube, and the web to find what's been discussed in the last 30 days.
 
 Parsed intent:
 - TOPIC = {TOPIC}
 - TARGET_TOOL = {TARGET_TOOL or "unknown"}
 - QUERY_TYPE = {QUERY_TYPE}
 
-Research typically takes 2-8 minutes (niche topics take longer). Starting now.
+Research typically takes a few minutes (niche topics take longer). Starting now.
 ```
 
 If TARGET_TOOL is known, mention it in the intro: "...to find {QUERY_TYPE}-style content for use in {TARGET_TOOL}."
@@ -59,47 +59,24 @@ This text MUST appear before you call any tools. It confirms to the user that yo
 
 ## Research Execution
 
-**Step 1: Run the research script (FOREGROUND — do NOT background this)**
+**Step 1: Collect the conversation with WebSearch (one parallel batch)**
 
-**CRITICAL: Run this command in the FOREGROUND with a 5-minute timeout. Do NOT use run_in_background. The full output contains Reddit, X, AND YouTube data that you need to read completely.**
+The Python engine this skill was built around (`scripts/last30days.py` with Reddit/X API keys and `yt-dlp`) is not installed, so research runs on WebSearch. Reddit is unreachable here: WebSearch rejects `allowed_domains: ["reddit.com"]` and WebFetch cannot open reddit.com. Cite a Reddit thread only when another source quotes it.
 
-```bash
-# Find skill root — works in repo checkout, Claude Code, or Codex install
-for dir in \
-  "." \
-  "${CLAUDE_PLUGIN_ROOT:-}" \
-  "$HOME/.claude/skills/last30days" \
-  "$HOME/.agents/skills/last30days" \
-  "$HOME/.codex/skills/last30days"; do
-  [ -n "$dir" ] && [ -f "$dir/scripts/last30days.py" ] && SKILL_ROOT="$dir" && break
-done
+Put the lookback window in each query (e.g. the current month and year; default 30 days, `--days=N` changes it) and run these together:
+- **X:** `allowed_domains: ["x.com"]`, query `{TOPIC}` (add `{TOPIC} {TARGET_TOOL}` when known). Titles carry the author ("Name on X") and the URL carries the @handle. x.com pages refuse WebFetch, so work from the search snippets.
+- **YouTube:** `allowed_domains: ["youtube.com"]`, query `{TOPIC}` (add `{TOPIC} tutorial` for PROMPTING). Results give titles and usually upload dates; there are no transcripts.
+- **Web:** the QUERY_TYPE searches in Step 2.
 
-if [ -z "${SKILL_ROOT:-}" ]; then
-  echo "ERROR: Could not find scripts/last30days.py" >&2
-  exit 1
-fi
-
-python3 "${SKILL_ROOT}/scripts/last30days.py" "$ARGUMENTS" --emit=compact
-```
-
-Use a **timeout of 300000** (5 minutes) on the Bash call. The script typically takes 1-3 minutes.
-
-The script will automatically:
-- Detect available API keys
-- Run Reddit/X/YouTube searches
-- Output ALL results including YouTube transcripts
-
-**Read the ENTIRE output.** It contains THREE data sections in this order: Reddit items, X items, and YouTube items. If you miss the YouTube section, you will produce incomplete stats.
-
-**YouTube items in the output look like:** `**{video_id}** (score:N) {channel_name} [N views, N likes]` followed by a title, URL, and optional transcript snippet. Count them and include them in your synthesis and stats block.
+Drop anything dated outside the window. WebFetch a web page or YouTube page only when you need its substance.
 
 ---
 
-## STEP 2: DO WEBSEARCH AFTER SCRIPT COMPLETES
+## STEP 2: WEB SEARCHES BY QUERY TYPE
 
-After the script finishes, do WebSearch to supplement with blogs, tutorials, and news.
+Run these in the same batch as Step 1 to cover blogs, tutorials, and news.
 
-For **ALL modes**, do WebSearch to supplement (or provide all data in web-only mode).
+For **ALL modes**, run them.
 
 Choose search queries based on QUERY_TYPE:
 
@@ -126,15 +103,15 @@ Choose search queries based on QUERY_TYPE:
 
 For ALL query types:
 - **USE THE USER'S EXACT TERMINOLOGY** - don't substitute or add tech names based on your knowledge
-- EXCLUDE reddit.com, x.com, twitter.com (covered by script)
+- EXCLUDE x.com, twitter.com (covered in Step 1); reddit.com is unreachable
 - INCLUDE: blogs, tutorials, docs, news, GitHub repos
-- **DO NOT output "Sources:" list** - this is noise, we'll show stats at the end
+- **Keep inline citations as names, not links** (see URL FORMATTING); the "Sources:" link list WebSearch requires goes once, at the very end, after the invitation
 
 **Options** (passed through from user's command):
 - `--days=N` → Look back N days instead of 30 (e.g., `--days=7` for weekly roundup)
-- `--quick` → Faster, fewer sources (8-12 each)
-- (default) → Balanced (20-30 each)
-- `--deep` → Comprehensive (50-70 Reddit, 40-60 X)
+- `--quick` → Faster: one search per source
+- (default) → Balanced: two or three searches per source
+- `--deep` → Comprehensive: more query variants per source (synonyms, TARGET_TOOL, sub-topics)
 
 ---
 
@@ -143,12 +120,13 @@ For ALL query types:
 **After all searches complete, internally synthesize (don't display stats yet):**
 
 The Judge Agent must:
-1. Weight Reddit/X sources HIGHER (they have engagement signals: upvotes, likes)
-2. Weight YouTube sources HIGH (they have views, likes, and transcript content)
-3. Weight WebSearch sources LOWER (no engagement data)
-4. Identify patterns that appear across ALL sources (strongest signals)
-5. Note any contradictions between sources
-6. Extract the top 3-5 actionable insights
+1. Weight X posts HIGHER (first-hand practitioner voices)
+2. Weight YouTube videos HIGH (dated, practitioner-made; judge from titles and descriptions)
+3. Weight news and SEO blog pages LOWER
+4. Search results carry no reliable engagement counts: never estimate likes, views, or upvotes
+5. Identify patterns that appear across ALL sources (strongest signals)
+6. Note any contradictions between sources
+7. Extract the top 3-5 actionable insights
 
 **Do NOT display stats here - they come at the end, right before the invitation.**
 
@@ -172,7 +150,7 @@ Read the research output carefully. Pay attention to:
 When user asks "best X" or "top X", they want a LIST of specific things:
 - Scan research for specific product names, tool names, project names, skill names, etc.
 - Count how many times each is mentioned
-- Note which sources recommend each (Reddit thread, X post, blog)
+- Note which sources recommend each (X post, YouTube video, blog)
 - List them by popularity/mention count
 
 **BAD synthesis for "best Claude Code skills":**
@@ -203,34 +181,33 @@ Identify from the ACTUAL RESEARCH OUTPUT:
 
 [Tool Name] - {n}x mentions
 Use Case: [what it does]
-Sources: @handle1, @handle2, r/sub, blog.com
+Sources: @handle1, @handle2, [channel] on YouTube, blog.com
 
 [Tool Name] - {n}x mentions
 Use Case: [what it does]
-Sources: @handle3, r/sub2, Complex
+Sources: @handle3, [channel2] on YouTube, Complex
 
 Notable mentions: [other specific things with 1-2 mentions]
 ```
 
 **CRITICAL for RECOMMENDATIONS:**
 - Each item MUST have a "Sources:" line with actual @handles from X posts (e.g., @LONGLIVE47, @ByDobson)
-- Include subreddit names (r/hiphopheads) and web sources (Complex, Variety)
-- Parse @handles from research output and include the highest-engagement ones
+- Include YouTube channels and web sources (Complex, Variety)
+- Parse @handles from the X results and include the ones that recur or carry the substance
 - Format naturally - tables work well for wide terminals, stacked cards for narrow
 
 **If PROMPTING/NEWS/GENERAL** - Show synthesis and patterns:
 
 CITATION RULE: Cite sources sparingly to prove research is real.
 - In the "What I learned" intro: cite 1-2 top sources total, not every sentence
-- In KEY PATTERNS: cite 1 source per pattern, short format: "per @handle" or "per r/sub"
-- Do NOT include engagement metrics in citations (likes, upvotes) - save those for stats box
+- In KEY PATTERNS: cite 1 source per pattern, short format: "per @handle" or "per [channel] on YouTube"
+- Do NOT include engagement metrics in citations (likes, upvotes)
 - Do NOT chain multiple citations: "per @x, @y, @z" is too much. Pick the strongest one.
 
 CITATION PRIORITY (most to least preferred):
 1. @handles from X — "per @handle" (these prove the tool's unique value)
-2. r/subreddits from Reddit — "per r/subreddit"
-3. YouTube channels — "per [channel name] on YouTube" (transcript-backed insights)
-4. Web sources — ONLY when Reddit/X/YouTube don't cover that specific fact
+2. YouTube channels — "per [channel name] on YouTube"
+3. Web sources — ONLY when X/YouTube don't cover that specific fact
 
 The tool's value is surfacing what PEOPLE are saying, not what journalists wrote.
 When both a web article and an X post cover the same fact, cite the X post.
@@ -243,50 +220,48 @@ Use the publication name, not the URL. The user doesn't need links — they need
 
 **BAD:** "His album is set for March 20 (per Rolling Stone; Billboard; Complex)."
 **GOOD:** "His album BULLY drops March 20 — fans on X are split on the tracklist, per @honest30bgfan_"
-**GOOD:** "Ye's apology got massive traction on r/hiphopheads"
-**OK** (web, only when Reddit/X don't have it): "The Hellwatt Festival runs July 4-18 at RCF Arena, per Billboard"
+**GOOD:** "Ye's apology got massive traction on X, per @handle"
+**OK** (web, only when X/YouTube don't have it): "The Hellwatt Festival runs July 4-18 at RCF Arena, per Billboard"
 
-**Lead with people, not publications.** Start each topic with what Reddit/X
-users are saying/feeling, then add web context only if needed. The user came
+**Lead with people, not publications.** Start each topic with what X users
+and YouTube creators are saying/feeling, then add web context only if needed. The user came
 here for the conversation, not the press release.
 
 ```
 What I learned:
 
-**{Topic 1}** — [1-2 sentences about what people are saying, per @handle or r/sub]
+**{Topic 1}** — [1-2 sentences about what people are saying, per @handle or [channel] on YouTube]
 
-**{Topic 2}** — [1-2 sentences, per @handle or r/sub]
+**{Topic 2}** — [1-2 sentences, per @handle or [channel] on YouTube]
 
-**{Topic 3}** — [1-2 sentences, per @handle or r/sub]
+**{Topic 3}** — [1-2 sentences, per @handle or [channel] on YouTube]
 
 KEY PATTERNS from the research:
 1. [Pattern] — per @handle
-2. [Pattern] — per r/sub
+2. [Pattern] — per [channel] on YouTube
 3. [Pattern] — per @handle
 ```
 
 **THEN - Stats (right before invitation):**
 
-**CRITICAL: Calculate actual totals from the research output.**
-- Count posts/threads from each section
-- Sum engagement: parse `[Xlikes, Yrt]` from each X post, `[Xpts, Ycmt]` from Reddit
-- Identify top voices: highest-engagement @handles from X, most active subreddits
+**CRITICAL: Count only what you actually found inside the window.**
+- Count X posts (and distinct @handles), YouTube videos, and web pages
+- Search results carry no reliable engagement counts: never estimate likes, views, or upvotes
+- Top voices: the @handles and channels that recur or carry the substance
 
 **Copy this EXACTLY, replacing only the {placeholders}:**
 
 ```
 ---
-✅ All agents reported back!
-├─ 🟠 Reddit: {N} threads │ {N} upvotes │ {N} comments
-├─ 🔵 X: {N} posts │ {N} likes │ {N} reposts
-├─ 🔴 YouTube: {N} videos │ {N} views │ {N} with transcripts
-├─ 🌐 Web: {N} pages (supplementary)
-└─ 🗣️ Top voices: @{handle1} ({N} likes), @{handle2} │ r/{sub1}, r/{sub2}
+✅ Research complete
+├─ 🔵 X: {N} posts │ {N} distinct authors
+├─ 🔴 YouTube: {N} videos
+├─ 🌐 Web: {N} pages
+└─ 🗣️ Top voices: @{handle1}, @{handle2} │ {channel1} on YouTube
 ---
 ```
 
-If Reddit returned 0 threads, write: "├─ 🟠 Reddit: 0 threads (no results this cycle)"
-If YouTube returned 0 videos or yt-dlp is not installed, omit the YouTube line entirely.
+If a source returned 0 results in the window, write "0 (none in window)" on its line.
 NEVER use plain text dashes (-) or pipe (|). ALWAYS use ├─ └─ │ and the emoji.
 
 **SELF-CHECK before displaying**: Re-read your "What I learned" section. Does it match what the research ACTUALLY says? If you catch yourself projecting your own knowledge instead of the research, rewrite it.
@@ -347,7 +322,7 @@ For `/last30days kanye west` (GENERAL):
 > I'm now an expert on Kanye West. Some things I can help with:
 > - What's the real story behind the apology letter — genuine or PR move?
 > - Break down the BULLY tracklist reactions and what fans are expecting
-> - Compare how Reddit vs X are reacting to the Bianca narrative
+> - Compare how X vs YouTube creators are reacting to the Bianca narrative
 
 For `/last30days war in Iran` (NEWS):
 > I'm now an expert on the Iran situation. Some things you could ask:
@@ -433,7 +408,7 @@ For the rest of this conversation, remember:
 
 When the user asks follow-up questions:
 - **DO NOT run new WebSearches** - you already have the research
-- **Answer from what you learned** - cite the Reddit threads, X posts, and web sources
+- **Answer from what you learned** - cite the X posts, YouTube videos, and web sources
 - **If they ask a question** - answer it from your research findings
 - **If they ask for a prompt** - write one using your expertise
 
@@ -448,7 +423,7 @@ After delivering a prompt, end with:
 ```
 ---
 📚 Expert in: {TOPIC} for {TARGET_TOOL}
-📊 Based on: {n} Reddit threads ({sum} upvotes) + {n} X posts ({sum} likes) + {n} YouTube videos ({sum} views) + {n} web pages
+📊 Based on: {n} X posts + {n} YouTube videos + {n} web pages
 
 Want another prompt? Just tell me what you're creating next.
 ```

@@ -9,15 +9,21 @@ Build premium, award-winning interactive animations for Next.js/React web applic
 
 ## OPS Project Context
 
-The OPS web app (`try-ops/`) uses:
-- **Next.js 14** (App Router), **React 18**, **TypeScript**
-- **Tailwind CSS 3.4** with OPS design tokens (see `tailwind.config.ts`)
-- **Framer Motion 12** (already installed)
-- **Zustand** for state
-- **Fonts**: Mohave (headings), Kosugi (body), Bebas Neue (accent)
-- **Colors**: Dark theme - `#0A0A0A` background, `#597794` accent, `#F5F5F5` text
+For OPS work, load `animation-studio:animation-architect` first (the gateway for all motion) and `ops-design` for tokens; this skill supplies technique references.
 
-Before building any animation, read `try-ops/tailwind.config.ts` and `try-ops/lib/styles/OPSStyle.ts` to understand the design system.
+| Repo | Stack |
+|------|-------|
+| `ops-site/` (marketing site) | Next.js 16, React 19, Tailwind v4 (tokens in `src/app/globals.css`) |
+| `try-ops/` (ad landing pages) | Next.js 14 (App Router), React 18, Tailwind 3.4 (`tailwind.config.ts` + `lib/styles/OPSStyle.ts`) |
+| `ops-web/` (product web app) | Next.js 15, React 19, Tailwind 3.4 (`tailwind.config.ts`) |
+
+All three: TypeScript, **Zustand** for state, three + React Three Fiber + Drei, and **`framer-motion` ^12.34** (already installed — import from `'framer-motion'`, not the `motion` package). Check the target repo's `package.json` before installing anything.
+
+- **Fonts**: Mohave (body, hero), JetBrains Mono (numbers, labels), Cake Mono Light 300 (uppercase display). Kosugi and Bebas Neue were removed 2026-04-17.
+- **Colors**: `#000000` canvas, `#6F94B0` accent, `#EDEDED` text
+- **Motion**: one curve, `cubic-bezier(0.22, 1, 0.36, 1)`; no spring or bounce except drag-and-drop reorder; honor `prefers-reduced-motion` with a 150ms opacity fallback (DESIGN.md §8)
+
+Before building any animation, read `ops-design-system/project/DESIGN.md` (§8 motion) and the target repo's token files.
 
 ## Animation Tier System
 
@@ -26,13 +32,13 @@ Use for: fade-ins, slides, cursor-blink, simple hover states, gradient shifts.
 Existing Tailwind animations are in `tailwind.config.ts` under `animation` and `keyframes`.
 
 ### Tier 2: Framer Motion (Already installed)
-Use for: scroll-triggered reveals, layout animations, spring physics, drag, stagger sequences, `whileInView`, `whileHover`, `AnimatePresence` page transitions.
+Use for: scroll-triggered reveals, layout animations, drag (spring allowed only for drag-and-drop reorder), stagger sequences, `whileInView`, `whileHover`, `AnimatePresence` page transitions.
 
 ### Tier 3: GSAP + ScrollTrigger (Install when needed)
 Use for: timeline-based scroll animations, pinning sections, scrub-linked motion, morphing SVGs, complex sequenced animations. Install: `npm install gsap @gsap/react`.
 
-### Tier 4: React Three Fiber + Drei (Install when needed)
-Use for: interactive 3D particle fields, constellation/starburst effects, 3D device mockups, WebGL backgrounds, point clouds with raycasting. Install: `npm install three @react-three/fiber @react-three/drei @types/three`.
+### Tier 4: React Three Fiber + Drei (Already installed in ops-site, try-ops, ops-web)
+Use for: interactive 3D particle fields, constellation/starburst effects, 3D device mockups, WebGL backgrounds, point clouds with raycasting. Outside OPS, install: `npm install three @react-three/fiber @react-three/drei @types/three`.
 
 ### Tier 5: Raw Canvas/WebGL (No deps needed)
 Use for: custom particle systems, data stream effects, matrix rain, flowing lines, generative art when full control is needed over every pixel.
@@ -89,7 +95,7 @@ Magnetic buttons, morphing icons, text character-by-character reveals, stagger a
 2. **Check dependencies** - Read `package.json` to see what is installed
 3. **Install if needed** - Only install what the tier requires
 4. **Create as client component** - All animation components must use `"use client"`
-5. **Respect the design system** - Use OPS colors, fonts, spacing from Tailwind config
+5. **Respect the design system** - Use OPS colors, fonts, spacing from the target repo's tokens, and the DESIGN.md §8 motion rules
 6. **Add reduced motion support** - Always include `prefers-reduced-motion` handling
 7. **Lazy load heavy animations** - Use `dynamic()` import for Tier 3-5 components
 8. **Test performance** - Target 60fps, use `will-change` sparingly, clean up in `useEffect` returns
@@ -126,8 +132,8 @@ const y = useTransform(scrollYProgress, [0, 1], [0, -200])
   transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
 />
 
-// Spring physics
-<motion.div whileHover={{ scale: 1.05 }} transition={{ type: "spring", stiffness: 400, damping: 25 }} />
+// Hover — OPS curve at 150ms (no spring; DESIGN.md §8)
+<motion.div whileHover={{ scale: 1.05 }} transition={{ duration: 0.15, ease: [0.22, 1, 0.36, 1] }} />
 
 // Stagger children
 <motion.ul variants={{ show: { transition: { staggerChildren: 0.08 } } }} initial="hidden" whileInView="show">
@@ -154,4 +160,4 @@ const y = useTransform(scrollYProgress, [0, 1], [0, -200])
 - Codrops (tympanus.net/codrops) - WebGL hover effects, scroll animations
 - Three.js Journey (threejs-journey.com) - Three.js learning resource
 - GSAP docs (gsap.com) - ScrollTrigger, timeline, React integration
-- Motion docs (motion.dev) - Framer Motion scroll, springs, layout
+- Motion docs (motion.dev) - Framer Motion scroll, springs, layout (its examples import from `motion/react`; OPS imports from `framer-motion`)

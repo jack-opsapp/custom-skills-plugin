@@ -54,10 +54,10 @@ export default function MagneticButton({
       ref={ref}
       className={`
         relative px-8 py-3
-        bg-[#597794] hover:bg-[#6B8BA8]
-        text-[#F5F5F5] font-mohave font-semibold text-sm tracking-wider uppercase
+        bg-[#6F94B0] hover:bg-[#7FA3BD]
+        text-[#000000] font-mohave font-semibold text-sm tracking-wider uppercase
         rounded-[5px]
-        transition-colors duration-200
+        transition-colors duration-150
         ${className}
       `}
       style={{ x: springX, y: springY }}

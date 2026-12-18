@@ -131,7 +131,7 @@ export function GradientBorder({ children, className }: { children: React.ReactN
       <div
         className="absolute inset-0 animate-[spin_4s_linear_infinite]"
         style={{
-          background: 'conic-gradient(from 0deg, #597794, #A5B368, #C4A868, #597794)',
+          background: 'conic-gradient(from 0deg, #6F94B0, #9DB582, #C4A868, #6F94B0)',
           filter: 'blur(4px)',
         }}
       />
@@ -187,7 +187,7 @@ export function HoverCard({ children, className }: { children: React.ReactNode; 
       className={`relative bg-ops-card border border-ops-border rounded-ops-lg p-6 ${className}`}
       whileHover={{
         y: -8,
-        boxShadow: '0 20px 60px rgba(89, 119, 148, 0.15)',
+        boxShadow: '0 20px 60px rgba(111, 148, 176, 0.15)',
         transition: { duration: 0.3, ease: [0.22, 1, 0.36, 1] },
       }}
     >
@@ -203,7 +203,7 @@ export function HoverCard({ children, className }: { children: React.ReactNode; 
 // }
 // .hover-card:hover {
 //   transform: translateY(-8px);
-//   box-shadow: 0 20px 60px rgba(89, 119, 148, 0.15);
+//   box-shadow: 0 20px 60px rgba(111, 148, 176, 0.15);
 // }
 ```
 
@@ -353,7 +353,7 @@ function LineDrawing() {
       <motion.path
         d="M 50,50 L 350,50 L 350,350 L 50,350 Z"
         fill="none"
-        stroke="#597794"
+        stroke="#6F94B0"
         strokeWidth="2"
         style={{ pathLength }}
       />
@@ -364,13 +364,23 @@ function LineDrawing() {
 
 ## OPS Easing Constants
 
-Consistent easing across all animations:
+One easing curve for every OPS animation (DESIGN.md §8):
 
 ```tsx
 export const EASE = {
-  smooth: [0.22, 1, 0.36, 1] as const,        // Main ease-out
-  bounce: [0.34, 1.56, 0.64, 1] as const,      // Slight overshoot
-  sharp: [0.4, 0, 0.2, 1] as const,            // Material Design standard
-  spring: { type: 'spring', stiffness: 400, damping: 25 } as const,
+  smooth: [0.22, 1, 0.36, 1] as const,        // cubic-bezier(0.22, 1, 0.36, 1) — the only curve
 }
+
+// DESIGN.md §8 durations (seconds)
+export const DURATION = {
+  hover: 0.15,
+  panel: 0.2,
+  page: 0.25,
+  rowStagger: 0.3,   // + 0.05 per item
+  cardFlip: 0.35,
+  chartBar: 0.5,     // 400–600ms + index delay
+  countUp: 0.8,
+} as const
 ```
+
+No spring and no bounce — drag-and-drop reorder is the only exception. Under `prefers-reduced-motion`, fall back to a 150ms opacity transition.
