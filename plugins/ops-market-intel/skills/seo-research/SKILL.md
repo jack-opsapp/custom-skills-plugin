@@ -1,6 +1,6 @@
 ---
 name: SEO Research
-description: This skill should be used when the user asks to "research keywords", "find SEO opportunities", "what are trade workers searching for", "keyword research", "refresh SEO intel", "find high-intent keywords", "organic search opportunities", or wants to discover what trade contractors are discussing on Reddit, X, and forums about their software pain points.
+description: This skill should be used when the user asks to "research keywords", "find SEO opportunities", "what are trade workers searching for", "keyword research", "refresh SEO intel", "find high-intent keywords", "organic search opportunities", or wants to discover what the trades are discussing on Reddit, X, and forums about their software pain points.
 version: 0.1.0
 ---
 
@@ -23,10 +23,10 @@ Pull fresh keyword and pain-point data from Reddit, X, forums, and web sources f
 Read the stored keyword strategy:
 
 ```
-Read: C:\Users\j4cks\.claude\projects\C--OPS\memory\project_seo_keyword_strategy.md
+Read: /Users/jacksonsweet/.claude/projects/-Users-jacksonsweet-Projects-OPS/memory/project_seo_keyword_strategy.md
 ```
 
-This contains the baseline keyword clusters and industry priorities from March 2026.
+This holds the stored keyword clusters and industry priorities. If it doesn't exist, say so: this run becomes the baseline.
 
 ### Step 2: Define Research Scope
 

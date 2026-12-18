@@ -6,7 +6,7 @@ version: 0.1.0
 
 # Content Brief Generator
 
-Generate structured, SEO-optimized content briefs for landing pages, blog posts, comparison pages, and vertical pages targeting the FSM / trade contractor market. Each brief is ready to hand to a writer or use directly for content creation.
+Generate structured, SEO-optimized content briefs for landing pages, blog posts, comparison pages, and vertical pages targeting the trades (the FSM market). Each brief is ready to hand to a writer or use directly for content creation.
 
 ## When to Use
 
@@ -23,9 +23,11 @@ Generate structured, SEO-optimized content briefs for landing pages, blog posts,
 Read stored keyword strategy and competitor intelligence:
 
 ```
-Read: C:\Users\j4cks\.claude\projects\C--OPS\memory\project_seo_keyword_strategy.md
-Read: C:\Users\j4cks\.claude\projects\C--OPS\memory\project_competitor_intelligence.md
+Read: /Users/jacksonsweet/.claude/projects/-Users-jacksonsweet-Projects-OPS/memory/project_seo_keyword_strategy.md
+Read: /Users/jacksonsweet/.claude/projects/-Users-jacksonsweet-Projects-OPS/memory/project_competitor_intelligence.md
 ```
+
+If a file doesn't exist yet, say so and build the brief from fresh research.
 
 ### Step 2: Define the Brief Target
 
@@ -72,11 +74,14 @@ Use the template from `references/brief-templates.md` matching the content type.
 - Meta title and description drafts
 
 **OPS Voice Requirements:**
-- Crew-first framing (not owner-first)
+- Write to the person the feature serves (owner-operator, office operator or crew, per `ops-software-bible/14_FEATURE_POSITIONING.md`) and show the crew using it
 - Specific pain points to name (from competitor intelligence)
 - Competitor weaknesses to exploit (specific to this keyword)
 - Tone: direct, professional, trade-authentic
-- No anti-patterns (no "all-in-one", no "streamline", no buzzwords)
+- No anti-patterns (no "all-in-one", no "streamline", no buzzwords; nothing on bible 14's universal don't-say list)
+- Never "contractor" for the audience in rendered copy, including titles and meta descriptions. "Contractor" search terms stay as target keywords only
+- Never lead with "AI". Describe the behavior or say "intelligent"
+- Every OPS product claim traces to bible 14. No quoted OPS price, crew location tracking, Android, AI drafting, or invented testimonials and statistics
 
 **Differentiation Angles:**
 - What competitors say about this topic (and where they're wrong/weak)
@@ -97,7 +102,7 @@ Present the brief and ask:
 |---|---|---|---|
 | **Comparison page** | Buyer intent "[X] vs [Y]" | 1,500-2,500 | Side-by-side feature/price tables |
 | **Vertical landing page** | "[trade] software" | 800-1,500 | Trade-specific pain points + CTA |
-| **Problem-solution blog** | Problem-aware queries | 1,200-2,000 | Lead with pain, solve with OPS |
+| **Problem-solution journal post** (`/journal`) | Problem-aware queries | 1,000-1,400 | Lead with pain; OPS at most once, late, as one soft line (journal brief) |
 | **Switching guide** | "[competitor] alternative" | 1,500-2,500 | Migration steps + comparison |
 | **Pricing transparency** | "[competitor] pricing" | 800-1,200 | Clear pricing table + value comparison |
 

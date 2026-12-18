@@ -64,7 +64,7 @@ Prioritize keywords scoring 50+ for immediate content creation.
 | `[X] pricing` | Transparent pricing page | OPS pricing with competitor comparison |
 | `best [trade] app` | Listicle/roundup (own it) | "5 Best HVAC Scheduling Apps (2026)" |
 | `[pain point] solution` | Problem-solution blog post | "How to Stop Missing 60% of Your Calls" |
-| `[trade] software` | Vertical landing page | "OPS for Roofing Contractors" |
+| `[trade] software` | Vertical landing page | "Roofing Crew & Job Management App \| OPS" |
 | `how to [trade task]` | Educational guide (top-funnel) | "How to Schedule a 10-Person Crew" |
 
 ## Trade Vertical Keywords

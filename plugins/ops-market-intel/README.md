@@ -31,12 +31,12 @@ Keeps your market knowledge fresh and actionable. Scan competitors, research key
 
 ## Knowledge Base
 
-All skills share two memory files as persistent intelligence:
+All skills share two memory files as persistent intelligence, in the OPS project's Claude memory directory (`/Users/jacksonsweet/.claude/projects/-Users-jacksonsweet-Projects-OPS/memory/`):
 
 - `project_seo_keyword_strategy.md` — Keyword clusters, intent tiers, vertical priorities
 - `project_competitor_intelligence.md` — Competitor weaknesses, copy analysis, positioning gaps
 
-Skills read from these files and can update them with fresh findings.
+Skills read from these files and can update them with fresh findings. If a file doesn't exist yet, the next scan or research run becomes the baseline.
 
 ## Installation
 

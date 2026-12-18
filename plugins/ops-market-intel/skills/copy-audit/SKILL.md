@@ -22,9 +22,12 @@ Evaluate OPS landing pages, ads, or marketing copy against known competitor weak
 Read both stored intelligence files:
 
 ```
-Read: C:\Users\j4cks\.claude\projects\C--OPS\memory\project_competitor_intelligence.md
-Read: C:\Users\j4cks\.claude\projects\C--OPS\memory\project_seo_keyword_strategy.md
+Read: /Users/jacksonsweet/.claude/projects/-Users-jacksonsweet-Projects-OPS/memory/project_competitor_intelligence.md
+Read: /Users/jacksonsweet/.claude/projects/-Users-jacksonsweet-Projects-OPS/memory/project_seo_keyword_strategy.md
+Read: /Users/jacksonsweet/Projects/OPS/ops-software-bible/14_FEATURE_POSITIONING.md
 ```
+
+If an intelligence file doesn't exist yet, say so and audit against the positioning chapter alone. `14_FEATURE_POSITIONING.md` is the canonical source for approved feature lines and the universal don't-say list; where this skill disagrees with it, the chapter wins.
 
 ### Step 2: Get the Copy
 
@@ -42,21 +45,23 @@ Score each dimension 1-5 and flag specific issues.
 
 **Critical anti-patterns to catch** (things every competitor does wrong):
 1. Generic "all-in-one" or "streamline operations" language
-2. Talking to owners/admins instead of crews
+2. Talking to no one in particular instead of the person the feature serves (owner-operator, office operator or crew, per the bible 14 personas)
 3. Feature dumping without connecting to pain points
 4. Corporate SaaS tone instead of trade-authentic voice
-5. Hidden or unclear pricing
-6. "AI-powered" without explaining what AI does
+5. Hidden pricing or a demo wall
+6. Leading with "AI" or saying "AI-powered" (describe the behavior or say "intelligent"; the only sanctioned AI line is "We're working on supercharging your workflows with AI.")
 7. Desktop-first framing (mobile as "feature" not core)
 8. No trade-specific language
+9. "Contractor" for the OPS audience (use subtrades, the trades, crews, owner-operators, business owners)
+10. A product claim that doesn't trace to the bible: a quoted price, crew GPS or location tracking, Android, AI drafting or replying, an invented testimonial, customer result or statistic
 
 **OPS strengths to verify are present:**
-1. Crew-first messaging
+1. Crew-first messaging (the crew actually uses it)
 2. Specific pain points named (missed calls, slow quotes, text-chain chaos)
 3. Trade-authentic tone (direct, professional, not corporate)
 4. Mobile-native positioning
-5. Transparent pricing/access
-6. Glove-friendly / field-reality awareness
+5. No demo wall: free to start, with prices left to the plans page
+6. Field reality where it carries the point (jobs load in dead zones)
 7. Multi-trade inclusivity (not just HVAC/plumbing/electrical)
 
 ### Step 4: Report
@@ -97,17 +102,23 @@ After presenting the audit, offer to rewrite specific sections. Apply OPS voice 
 
 ## OPS Voice Guidelines
 
-**DO say:** "Know where your crew is. Know what's next."
+**DO say:** "See your whole crew at a glance."
 **DON'T say:** "Streamline your workforce management operations."
 
 **DO say:** "One app. Download it today."
 **DON'T say:** "Our comprehensive all-in-one platform empowers your business."
 
-**DO say:** "Your crew wears gloves. We built for that."
+**DO say:** "Built for the truck, not the desk."
 **DON'T say:** "Mobile-optimized for field technicians."
 
-**DO say:** "$X/month. No demo required."
+**DO say:** "Start free. No demo required."
 **DON'T say:** "Contact sales for custom pricing."
+
+**DO say:** "Built by trades, for trades."
+**DON'T say:** "Built by a contractor, for contractors."
+
+**DO say:** "OPS pulls every quote request out of your inbox."
+**DON'T say:** "AI-powered lead capture."
 
 ## Additional Resources
 

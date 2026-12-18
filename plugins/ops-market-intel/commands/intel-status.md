@@ -13,8 +13,10 @@ Display a quick summary of the current competitive intelligence and SEO research
 ## Instructions
 
 1. Read both intelligence files:
-   - `C:\Users\j4cks\.claude\projects\C--OPS\memory\project_seo_keyword_strategy.md`
-   - `C:\Users\j4cks\.claude\projects\C--OPS\memory\project_competitor_intelligence.md`
+   - `/Users/jacksonsweet/.claude/projects/-Users-jacksonsweet-Projects-OPS/memory/project_seo_keyword_strategy.md`
+   - `/Users/jacksonsweet/.claude/projects/-Users-jacksonsweet-Projects-OPS/memory/project_competitor_intelligence.md`
+
+   If a file doesn't exist, show its status as MISSING and recommend a baseline run of the matching skill.
 
 2. Extract and display:
 

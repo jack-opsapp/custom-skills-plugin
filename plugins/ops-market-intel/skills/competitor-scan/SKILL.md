@@ -22,10 +22,10 @@ Scan FSM competitor websites for copy, messaging, and positioning weaknesses tha
 Read the stored competitor intelligence from memory:
 
 ```
-Read: C:\Users\j4cks\.claude\projects\C--OPS\memory\project_competitor_intelligence.md
+Read: /Users/jacksonsweet/.claude/projects/-Users-jacksonsweet-Projects-OPS/memory/project_competitor_intelligence.md
 ```
 
-This contains the baseline findings from March 2026. All new scans diff against this.
+If the file exists, all new scans diff against it. If it doesn't, say so: this scan becomes the baseline.
 
 ### Step 2: Select Targets
 
@@ -89,10 +89,10 @@ After presenting, ask the user if they want to update the stored intelligence fi
 ## OPS Positioning Context
 
 OPS differentiates on these axes — evaluate competitors against them:
-- **Crew-first** (not owner/admin-first)
+- **Crew-first** (the crew actually uses it, not just the office)
 - **Transparent pricing** (no demo walls)
 - **Instant deployment** (no multi-month onboarding)
-- **Glove-friendly mobile** (56dp touch targets, works in sunlight)
+- **Glove-friendly mobile** (56pt touch targets, works in sunlight)
 - **Simple by design** (not ERP-level complexity)
 - **Multi-trade** (beyond HVAC/plumbing/electrical)
 
