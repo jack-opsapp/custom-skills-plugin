@@ -320,7 +320,7 @@ interface ProcessExplainerProps {
 
 ## Performance Considerations
 
-- SVG path animations are GPU-accelerated via `will-change: stroke-dashoffset`
+- SVG path draw-ons (`stroke-dashoffset`) repaint every frame. Only `transform` and `opacity` run on the compositor alone, and `will-change` doesn't change that, so keep animated paths few and simple
 - For > 20 nodes with connections, switch from SVG to Canvas
 - IntersectionObserver callbacks should be lightweight — set a flag and let `requestAnimationFrame` handle the actual animation
 - Avoid layout thrashing: batch all `getBoundingClientRect()` reads before writes

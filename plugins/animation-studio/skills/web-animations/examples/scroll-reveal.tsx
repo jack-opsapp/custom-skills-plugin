@@ -48,7 +48,7 @@ interface ScrollRevealProps {
 
 export function ScrollReveal({
   steps,
-  accentColor = "#597794",
+  accentColor = "#6F94B0",
   backgroundColor = "#0A0A0A",
   headingColor = "#FFFFFF",
   bodyColor = "#A1A1AA",

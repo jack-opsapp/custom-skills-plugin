@@ -4,7 +4,6 @@ description: iOS animation implementation — SwiftUI native, Core Animation, Me
 metadata:
   priority: 8
   pathPatterns:
-    - "**/*.swift"
     - "**/*.metal"
     - "**/Animations/**"
     - "**/Effects/**"
@@ -13,6 +12,11 @@ metadata:
     - "PhaseAnimator"
     - "KeyframeAnimator"
     - "CAAnimation"
+    - "CABasicAnimation"
+    - "CAKeyframeAnimation"
+    - "CASpringAnimation"
+    - "CAAnimationGroup"
+    - "CATransaction"
     - "CAEmitterLayer"
     - "MTLDevice"
     - "ShaderLibrary"
@@ -49,12 +53,12 @@ The default tier. Handles 80% of iOS animation needs with zero bridging, zero ma
 - `KeyframeAnimator` (iOS 17+) — keyframe-based per-property animation tracks
 - `Canvas` + `TimelineView` — high-performance custom drawing at display refresh rate
 - `.contentTransition(.numericText())` / `.contentTransition(.symbolEffect)` — semantic content transitions
-- `.symbolEffect()` — SF Symbol animations (bounce, pulse, variableColor, replace, scale, appear, disappear, rotate, breathe, wiggle)
+- `.symbolEffect()` — SF Symbol animations (bounce, pulse, variableColor, replace, scale, appear, disappear; rotate, breathe, wiggle are iOS 18+)
 - `MeshGradient` (iOS 18+) — two-dimensional gradient with animated control points
 - `matchedGeometryEffect` — hero transitions between views sharing a namespace
 - `.navigationTransition(.zoom)` (iOS 18+) — system zoom transitions for NavigationStack
 - `sensoryFeedback` modifier (iOS 17+) — declarative haptic pairing
-- `GeometryReader` / `.onScrollGeometryChange` — scroll-position-driven animation
+- `GeometryReader` / `.onScrollGeometryChange` (iOS 18+) — scroll-position-driven animation
 
 **When to use:** State-driven animations, view transitions, scroll effects, symbol animations, any animation that maps cleanly to a SwiftUI state change.
 
@@ -149,7 +153,7 @@ Always call `.prepare()` on feedback generators 100-200ms before the expected fi
 
 ## 3. ProMotion Awareness
 
-Devices with ProMotion displays (iPhone 13 Pro and later, iPad Pro) run at up to 120Hz. Animations on these devices must target 120fps to avoid visible frame drops that would not be noticeable on 60Hz displays.
+Devices with ProMotion displays (iPhone 13 Pro and later Pro models, iPhone 17 and later, iPhone Air, iPad Pro) run at up to 120Hz. Animations on these devices must target 120fps to avoid visible frame drops that would not be noticeable on 60Hz displays.
 
 ### Rules
 
@@ -168,7 +172,7 @@ let dt = displayLink.targetTimestamp - displayLink.timestamp
 position += velocity * dt
 ```
 
-4. **Metal render loops** must match the display's refresh rate. Set `CAMetalLayer.preferredFramesPerSecond` to 0 (system-managed) or the display's maximum rate.
+4. **Metal render loops** must match the display's refresh rate. `CAMetalLayer` has no frame-rate property: drive the loop from a `CADisplayLink` with `preferredFrameRateRange` (iOS 15+), or set `MTKView.preferredFramesPerSecond`. On iPhone, custom rates above 60Hz also require `CADisableMinimumFrameDurationOnPhone` = `true` in Info.plist (iPad Pro doesn't).
 
 5. **Thermal throttling check:** Under thermal pressure, the system may reduce ProMotion to 60Hz. Detect via `ProcessInfo.processInfo.thermalState` and reduce animation complexity if `.serious` or `.critical`.
 

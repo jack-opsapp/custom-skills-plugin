@@ -1,71 +1,94 @@
 ---
-name: OPS — Project Motion Identity
-version: 1
-created: 2026-05-06
+name: OPS Motion Identity
+version: 2
+created: 2026-04-21
+updated: 2026-09-28
 platforms: [web, ios]
 
-aesthetic: "Military tactical minimalist. Dark monochrome canvas, borders carry elevation, terse and refined. Designed for trades operators who live in the UI eight hours a day, often in gloves, sunlight, and patchy connectivity."
-motion_personality: "Crisp & precise — minimal & restrained. Instant-feel transitions. One easing curve, no spring or bounce. Motion confirms intent rather than celebrates it. The brand voice is 'hell. yeah.' not 'Hell yeah!' — motion follows."
+aesthetic: Military tactical minimalist — Apple-depth glass × defense-tech (xAI / SpaceX / Anduril / Palantir). Pure black canvas, glass + hairlines, zero box-shadows. Monochrome by default; color is meaning, never decoration.
+
+motion_personality: Crisp, precise, restrained. Things move with conviction and stop with conviction. No spring physics, no bounce — drag-and-drop reorder is the lone exception. Subtle staggered entries for hierarchy. Slow ambient pulses for breath. Draw-on sequences for moments that matter.
 
 speed:
-  enter: "180ms"      # spatial reveal — rail open, drawer slide, panel mount
-  exit: "120ms"       # dismiss, fade-out, draft swap
-  transition: "150ms" # default for color/state shifts (hover, focus, active)
-  complex: "240ms"    # coordinated multi-element reveal (rare; most motion stays in 120–180)
+  enter: 200ms          # panel / component enter
+  exit: 150ms           # hover, dismiss, exit
+  transition: 250ms     # page transitions
+  complex: 800ms        # hero count-up; row stagger 300ms + 50ms/item; card flip 350ms; chart bar grow 400-600ms
 
 easing:
-  enter: "cubic-bezier(0.22, 1, 0.36, 1)"
-  exit: "cubic-bezier(0.22, 1, 0.36, 1)"
-  spring: { stiffness: 0, damping: 0 }   # springs not used. drag-and-drop reorder is the lone exception — use library defaults there.
+  enter: cubic-bezier(0.22, 1, 0.36, 1)   # EASE_SMOOTH — single curve everywhere
+  exit:  cubic-bezier(0.22, 1, 0.36, 1)
+  spring: { stiffness: 0, damping: 0 }    # NO spring physics; drag-and-drop reorder is the only exception
 
-celebration: "Two-tier. Default for high-frequency actions (sending a reply, archiving, navigating, marking a task done): nothing — the result speaks. State changes, the item leaves the queue, the row disappears. For milestone moments only (thread closed, estimate accepted, invoice marked paid): a single 200ms olive #9DB582 fill or border pulse on the affected element, then gone. No confetti, no checkmark stamps, no scale bounces, no toast theatrics."
+celebration: Understated — the result speaks. State change is the celebration. Acceptable; subtle pulse on data refresh, draw-on sequence for moments that matter (hero count-up to a record, status transitions on long-tracked deals). Forbidden; confetti, particles, bounce, color flashes, sound.
 
-haptics: "Web: none. iOS: confirmations and errors only — never on every tap. Use OPSStyle.swift / OPSHaptics on iOS; honor reduce-motion as a haptic damper too."
+haptics: Sparingly — primary CTA only, light impact. Never on scroll, never on hover-equivalent (long-press), never decorative. iOS UIImpactFeedbackGenerator(.light) on commit / save. UINotificationFeedbackGenerator(.warning) reserved for destructive confirmation. Web has no haptics.
 
 colors:
-  background: "#0E0F12"   # page (OPS-Web inbox surfaces); #000000 elsewhere in OPS-Web spec v2
-  surface: "#16181C"      # panel — cards, rails, composer
-  accent: "#6F94B0"       # steel blue — primary CTA & focus ring ONLY (one element per screen max)
-  text: "#EDEDED"
-  success: "#9DB582"      # olive — done, paid, accepted
-  warning: "#C4A868"      # tan — overdue, awaiting, expiring (warning only)
-  error: "#B58289"        # rose — urgent / overdue collections
+  background: "#000000"                      # pure black canvas
+  surface:    rgba(18,18,20,0.58)            # .glass-surface + blur(28px) saturate(1.3) + 1px hairline
+  surface_dense: rgba(18,18,20,0.78)         # .glass-dense — modals, popovers, dropdowns, toasts
+  accent:     "#6F94B0"                      # steel blue — primary CTA fill + focus rings ONLY
+  text:       "#EDEDED"                      # primary; ladder: text-2 #B5B5B5 / text-3 #8A8A8A / text-mute #6A6A6A (decorative)
+  success:    "#9DB582"                      # olive
+  warning:    "#C4A868"                      # tan
+  error:      "#B58289"                      # rose; brick #93321A reserved for destructive borders only
+  border:     rgba(255,255,255,0.10)         # standard hairline
+  border_glass: rgba(255,255,255,0.09)       # on glass surfaces
 
 typography:
-  primary: "Mohave"                              # body, headings, UI labels
-  secondary: "JetBrains Mono"                    # numbers, timestamps, micro-labels — tabular + slashed zero
-  weights: [300, 400, 500, 600]
-  caps_labels: true                              # Cake Mono Light 300 for uppercase display (titles, buttons, badges)
-  tracking: "-0.003em body / 0.18em caps display / 0.2em mono meta"
+  primary:    Mohave                         # body, names, hero numbers (300 at 76-84px)
+  secondary:  JetBrains Mono                 # ALL numbers, timestamps, // prefixes, [brackets], 11px micro labels
+  display:    Cake Mono Light                # uppercase voice — page titles, buttons, badges, section headers (300 ONLY; never 400/700 in product UI)
+  weights:    [300, 400, 500]
+  caps_labels: true                          # UPPERCASE for authority, sentence case for content. Never Title Case Like This.
+  tracking:   "0em (Cake Mono natural); 0.16-0.20em on 11px JetBrains Mono category labels"
+  numbers:    "always mono; font-feature-settings: 'tnum' 1, 'zero' 1; 11px minimum, no exceptions"
 
 radii:
-  small: "4px"     # chip
-  medium: "5px"    # btn (sidebar uses 6, modal uses 12)
-  large: "10px"    # panel / card
+  small:  4px    # tags / chips
+  medium: 5px    # buttons, inputs
+  large:  10px   # panels, cards, widgets
+  modal:  12px   # modals, popovers, dropdowns, floating windows, toasts
+  bar:    2px    # funnel / progress tracks
+  hover:  6px    # sidebar item hover background
+  avatar: full   # the only fully-rounded element; no 999px pills anywhere else
+
+reduced_motion: required   # every animation checks prefers-reduced-motion (web) or UIAccessibility.isReduceMotionEnabled (iOS); fallback is opacity-only at 150ms
+
+source_of_truth: /Users/jacksonsweet/Projects/OPS/ops-design-system/project/DESIGN.md   # §8 MOTION, §3 COLOR, §4 TYPOGRAPHY, §5 SURFACES, §6 RADIUS; iOS adds mobile/MOBILE.md §11 MOTION. They win on any conflict with this file.
 ---
 
 ## Emotional Arc
 
-**Starting state.** A trades business owner — roofer, plumber, electrician — drowning in texts, paper, and chaos. Sticky notes on the dash. Twelve unread messages from the foreman. An estimate they were supposed to send three days ago. Tired, behind, wired, mistrustful of "tech." Walking into the app while juggling a phone in one hand and a customer waiting on a callback. Stress is the baseline.
+**Starting state:** Anxious. A trades business owner — roofer, plumber, electrician, landscaper, detailer — checking the dashboard between job sites or in the truck cab. Anxious about what's slipping. Unsure who owes what. Tomorrow is a question mark. Texts and paper compete for attention. The business runs on memory and luck.
 
-**Target state.** Quiet relief. The sense of finally having a hand on the wheel. Not "this software is cool" — "this is the thing that gives me my life back." The app feels like a lifeline, not a tech demo. Motion is in service of that: never showy, never decorative, always pointing at the next thing that needs them. When something resolves, it just resolves.
+**Target state:** Certainty. Quiet confidence. The deck shows the shape of the business and nothing surprises you. Every number formatted (no NaN, no raw timestamps, no `86.5671641`). Every status known. Motion never asks for attention — it confirms what just happened and gets out of the way.
 
 ## Brand Direction
 
-OPS sells confidence, not software. Every motion choice should pass the question: *does this make a stressed-out operator feel like they just found something they can trust?* If the animation says "look what I can do," delete it. If it says "here's what changed, you can move on," keep it.
+Motion serves certainty, not delight. Things move with the conviction of a well-built tool — no overshoot, no settling, no springiness. The single easing curve `cubic-bezier(0.22, 1, 0.36, 1)` is a contract: every transition starts decisively, eases into place, and stops with finality. No hesitation, no rebound.
 
-**Tempo and feel.** Fast and decisive. 120ms for low-meaning state changes (color shifts, draft swaps, hover-in/out). 180ms for spatial transitions (rail open, drawer reveal, modal mount). One easing curve everywhere — `cubic-bezier(0.22, 1, 0.36, 1)`, Framer Motion form `[0.22, 1, 0.36, 1]`. No spring physics. No bounce. The lone exception is drag-and-drop reorder, where library default springs are acceptable because the user is physically moving the element and the squish maps to direct manipulation.
+Animation has three legitimate jobs:
 
-**Celebration philosophy.** Two-tier. Most actions get nothing — the result speaks. The reply just sends. The thread just leaves the queue. The task just checks. For milestone moments only — a thread closing, an estimate being accepted, an invoice marked paid — a single 200ms olive `#9DB582` pulse (border or fill, depending on element) marks the transition, then vanishes. No checkmark stamps. No confetti. No scale bounces. No exclamation. The brand voice is "hell. yeah." not "Hell yeah!" — and motion follows.
+1. **Reveal hierarchy on entry** — staggered rows, 300ms + 50ms/item, so the eye finds the most important value first.
+2. **Confirm a state change** — a brief opacity/transform on commit, never longer than 250ms.
+3. **Honor a moment that matters** — the hero number count-up (800ms quadratic ease-out), a card flip (350ms perspective rotateY), a draw-on reveal on a record value. Used sparingly. Once a screen at most.
 
-**Provenance and the agent palette.** Anything Claude-authored renders in the lavender agent scale (`#8A7FB8` and the `agent*` tokens — `agentHi #B5ABDC`, `agentText #C9C0E6`, `agentText2 #A39CC9`, `agentBorder rgba(138,127,184,0.18)`, `agentBg rgba(138,127,184,0.04)`). Lavender is RESERVED for Claude surfaces — never for category chips, status pills, links, "Your turn" bands, or human-authored drafts. When motion happens on agent surfaces (an AI summary fading in, a Claude draft loading into the composer, the auto-sent banner appearing), easing and tempo stay identical to the rest of the system; only the color identity differs. This keeps the user's read of "who wrote what" instant and trustworthy.
+Decorative animation is a design failure. No bouncy buttons. No spring-physics modals. No confetti on save. No color flashes on success. No 2019 SaaS template moves. The result speaks. If a value just changed, it is now the new value — typewriter / draw-on reveal is permitted only when the value carries narrative weight (revenue total ticking up to a record, a long-tracked deal closing). Otherwise: snap.
 
-**Visual depth and shadows.** Borders carry elevation, not shadows. The only allowed shadow is the composer focus ring (`0 0 0 1px rgba(111,148,176,0.4)`). Motion respects this — no animated shadows, no drop-shadow lifts, no glow effects. The olive milestone pulse is a bordered/filled element on its own, not a glow.
+**Hover and press states.** Hover lightens — `rgba(255,255,255,0.05)` background, text brightens from `text-2` → `text`. Never a color change. Pressed adds `rgba(255,255,255,0.08)` background and `rgba(255,255,255,0.18)` border. No shrink, no shadow collapse. Focus is `1.5px solid #6F94B0` with 2px offset from black — the only place the steel-blue accent appears on a non-CTA element.
 
-**Reduced motion.** `prefers-reduced-motion: reduce` is honored everywhere. Replace duration-based transitions with instant state changes — never strip the state change itself. The user must still see *what* changed, just without the in-between. iOS: also damp haptics under reduce-motion.
+**Reduced motion is non-negotiable.** Every animation MUST check `prefers-reduced-motion` (web) or `UIAccessibility.isReduceMotionEnabled` (iOS) and fall back to a 150ms opacity-only transition. Equivalence, not compromise.
 
-**Platform implementations.**
-- **Web (OPS-Web)** — Framer Motion (canonical) + Tailwind + CSS transitions. Use `EASE_SMOOTH = [0.22, 1, 0.36, 1]` constant. Honor `prefers-reduced-motion` via `useReducedMotion()`. Loaded inbox/console surfaces live on `#0E0F12`; rest of OPS-Web spec v2 lives on `#000000`.
-- **iOS (ops-ios)** — SwiftUI native + Core Animation. Tokens live in `OPSStyle.swift`; haptics in `OPSHaptics`. Same easing curve translated to `Animation.timingCurve(0.22, 1, 0.36, 1, duration:)`. Same tempo bands (0.12 / 0.18 / 0.24).
+**Haptics on iOS are a privilege, not a habit.** Light impact on primary CTA confirmation. Heavier on destructive confirmation. Nothing on scroll, nothing on hover-equivalent (long-press), nothing on ambient updates. The phone is in a tool belt or on a dashboard mount — the operator may not even be looking.
 
-**The test.** Does this motion choice make a stressed-out operator feel like they found a lifeline? If yes, ship. If it feels like a tech demo, delete and try again.
+**Scope of "animation"** in this project: everything from a 150ms hover transition up to a 3D card flip. Marketing-site moments (hero scenes, scroll narratives, ambient backgrounds on `try-ops`) follow the same rules — no exception for "the marketing site is more expressive." It is not.
+
+**When in doubt: do less.** The OPS deck is a quiet room. Motion is the door clicking shut behind you.
+
+## Implementation (verified 2026-09-28)
+
+- **Web (ops-web, ops-site, try-ops):** the installed package is `framer-motion` ^12. Ease `[0.22, 1, 0.36, 1]`; gate motion with `useReducedMotion()`. In CSS use `cubic-bezier(0.22, 1, 0.36, 1)` inside a `prefers-reduced-motion: no-preference` check.
+- **iOS (ops-ios):** use `Animation.opsCurve200` / `.opsCurve300` / `.opsCurve350` from `ops-ios/OPS/Styles/Animation+OPS.swift`: the same curve via `Animation.timingCurve(0.22, 1, 0.36, 1, duration:)`. Mobile timings (screen push 300ms, pop 250ms, bottom sheet 250/200ms, swipe reveal 150ms, row press 100/150ms) are in `mobile/MOBILE.md` §11.
+- **ops-site** keeps its own motion file for marketing tempo. It holds the same curve, no-spring and reduced-motion rules.

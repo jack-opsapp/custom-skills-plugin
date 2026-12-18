@@ -22,22 +22,22 @@ Do NOT use Motion for React when:
 ## Installation & Import (2026)
 
 ```bash
-npm install motion
+npm install framer-motion
 ```
 
 ```tsx
 // Standard import — use this in client components
 "use client";
-import { motion, AnimatePresence, useScroll, useTransform, useSpring, useMotionValue, useReducedMotion, LayoutGroup } from "motion/react";
+import { motion, AnimatePresence, useScroll, useTransform, useSpring, useMotionValue, useReducedMotion, LayoutGroup } from "framer-motion";
 
 // For React Server Components (Next.js App Router)
-// Import from motion/react-client when you need motion in a server component tree
-import * as m from "motion/react-client";
+// Import from framer-motion/client when you need motion in a server component tree
+import * as m from "framer-motion/client";
 ```
 
-The package is `motion` (not `framer-motion`). Import path is `motion/react`. The `framer-motion` package still works as an alias but is deprecated.
+OPS installs `framer-motion` (v12), so import from `framer-motion`. `motion` is the same library under its upstream name: that package depends on `framer-motion` and re-exports it as `motion/react` (RSC: `motion/react-client`). Code samples below use `motion/react`; in a `framer-motion` project change only the import path. Never install both.
 
-Bundle size: ~27kb (full), ~12.5kb (motion component only).
+Bundle size: ~34kb for the `motion` component (it can't tree-shake smaller). `m` + `LazyMotion` starts near 4.6kb, plus ~15kb (`domAnimation`) or ~25kb (`domMax`) when features load.
 
 ---
 
@@ -182,7 +182,7 @@ interface StaggerListProps {
   accentColor?: string;
 }
 
-export function StaggerList({ items, accentColor = "#597794" }: StaggerListProps) {
+export function StaggerList({ items, accentColor = "#6F94B0" }: StaggerListProps) {
   return (
     <motion.ul
       variants={containerVariants}
@@ -227,7 +227,7 @@ interface AnimatedTabsProps {
   accentColor?: string;
 }
 
-export function AnimatedTabs({ tabs, accentColor = "#597794" }: AnimatedTabsProps) {
+export function AnimatedTabs({ tabs, accentColor = "#6F94B0" }: AnimatedTabsProps) {
   const [activeTab, setActiveTab] = useState(tabs[0].id);
 
   return (
@@ -278,7 +278,7 @@ interface ScrollProgressProps {
   color?: string;
 }
 
-export function ScrollProgress({ color = "#597794" }: ScrollProgressProps) {
+export function ScrollProgress({ color = "#6F94B0" }: ScrollProgressProps) {
   /* scrollYProgress: 0 at top of page, 1 at bottom */
   const { scrollYProgress } = useScroll();
 
@@ -361,7 +361,7 @@ For interactions that need frame-by-frame control (magnetic effects, cursor foll
 import { useMotionValue, useSpring, motion } from "motion/react";
 import { useCallback } from "react";
 
-export function CursorGlow({ color = "#597794" }: { color?: string }) {
+export function CursorGlow({ color = "#6F94B0" }: { color?: string }) {
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
 
@@ -412,7 +412,7 @@ interface AnimatedCheckProps {
 }
 
 export function AnimatedCheck({
-  color = "#597794",
+  color = "#6F94B0",
   size = 24,
   strokeWidth = 2,
 }: AnimatedCheckProps) {
@@ -527,7 +527,7 @@ export function AnimatedCard({ children, isVisible }: AnimatedCardProps) {
 ## 10. Performance Engineering
 
 1. **Hardware-accelerated properties** — Motion automatically uses `transform` and `opacity` via WAAPI (Web Animations API) when possible. Avoid animating `width`, `height`, `borderRadius` directly.
-2. **useScroll with ScrollTimeline** — In Motion 12.35+, `useScroll` can use the native CSS `ScrollTimeline` API for hardware-accelerated scroll animations. This happens automatically in supported browsers.
+2. **useScroll with ScrollTimeline** — Since 12.34, `useScroll` drives hardware-accelerated scroll animations through the native `ScrollTimeline` API; element `target` tracking (via `ViewTimeline`) followed in 12.35. This happens automatically in supported browsers.
 3. **layout="position"** — If you only need to animate position (not size), use `layout="position"` to skip the more expensive size interpolation.
 4. **layoutDependency** — Pass a value to `layoutDependency` so layout animations only recalculate when that value changes, not on every render.
 5. **Avoid re-renders** — `useMotionValue`, `useTransform`, and `useSpring` update without causing React re-renders. Use them instead of `useState` for continuously updating values (mouse position, scroll position).
@@ -555,14 +555,14 @@ interface MotionConfig {
   ease?: number[];  // cubic-bezier as [x1, y1, x2, y2]
 }
 
-// Sensible defaults that match OPS design system
+// Defaults that match the OPS design system (DESIGN.md §3 color, §8 motion)
 const defaults: Required<MotionConfig> = {
-  accentColor: "#597794",
-  backgroundColor: "#0A0A0A",
-  textColor: "#FFFFFF",
-  springStiffness: 300,
-  springDamping: 25,
-  duration: 0.35,
-  ease: [0.16, 1, 0.3, 1],
+  accentColor: "#6F94B0",
+  backgroundColor: "#000000",
+  textColor: "#EDEDED",
+  springStiffness: 500, // springs are for drag-and-drop reorder only
+  springDamping: 35,
+  duration: 0.2,        // panel enter
+  ease: [0.22, 1, 0.36, 1],
 };
 ```

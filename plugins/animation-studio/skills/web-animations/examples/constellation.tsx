@@ -51,7 +51,7 @@ interface ConstellationProps {
 
 export function Constellation({
   nodes,
-  accentColor = "#597794",
+  accentColor = "#6F94B0",
   backgroundColor = "#0A0A0A",
   connectionDistance = 3,
   spread = 8,

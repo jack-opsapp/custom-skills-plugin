@@ -146,11 +146,12 @@ Use sparingly alongside Lightformers for specific effects:
   shadow-normalBias={0.02}
 />
 
-{/* Accent fill — colored to match brand */}
+{/* Accent fill — colored to match brand. Skip it for brands that keep the
+    accent for CTAs and focus rings only (OPS does) */}
 <directionalLight
   position={[3, 2, -4]}
   intensity={0.15}
-  color="#597794"              // OPS accent as fill tint
+  color="#6F94B0"              // brand accent as fill tint (placeholder)
 />
 ```
 

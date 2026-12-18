@@ -36,7 +36,7 @@ The gateway skill for the `animation-studio` plugin. This skill is always loaded
 2. **What tool produces the best possible result?**
 3. **What performance engineering is required to ship it?**
 
-Every downstream skill (`web-animations`, `ios-animations`, `data-visualization`, `interactive-scenes`, `marketing-hero`) inherits the decisions made here. If this skill makes the wrong call, nothing downstream can fix it.
+Every downstream skill (`web-animations`, `ios-animations`, `data-visualization`, `interactive-scenes`, `marketing-hero`, `realistic-3d`) inherits the decisions made here. If this skill makes the wrong call, nothing downstream can fix it.
 
 ---
 
@@ -59,7 +59,7 @@ Pick the tool that produces the highest quality output. If that tool has a large
 A thousand lines of well-structured animation code that delivers perfection beats 200 lines that deliver 75%. Complexity is not the enemy. Unnecessary complexity is the enemy. If the animation demands a custom shader, write a custom shader. If it demands a CSS transition, write a CSS transition. Match the solution to the requirement, not to an arbitrary simplicity target.
 
 **Principle 3: Animations serve an emotional arc.**
-Every motion decision is measured against the brand's emotional transformation. For OPS: the user arrives skeptical, overwhelmed, drowning in chaos. The animation arc takes them from "this might work" through "this is impressive" to "I need this." Every easing curve, every duration, every particle trajectory either serves that arc or undermines it. There is no neutral animation.
+Every motion decision is measured against the brand's emotional transformation. For OPS: the user arrives overwhelmed, drowning in texts, paper, and chaos. The arc takes them to quiet confidence: "this is the thing that gives me my life back." Motion that says "look what I can do" reads as a tech demo and works against it. Every easing curve, every duration, every particle trajectory either serves that arc or undermines it. There is no neutral animation.
 
 **Principle 4: Visuals over numbers, always.**
 An animation that benchmarks at 58fps but looks incredible ships. An animation that benchmarks at 60fps but feels cheap does not. Frame rate is a means, not an end. Perceived smoothness, timing, weight, and emotional resonance are the actual metrics. When in doubt, trust the eye.
@@ -117,7 +117,7 @@ Every animation serves one of six emotional beats. Identifying the beat is the F
 
 **What the animation must do:** Counter skepticism with confidence. Arrive with precision — crisp, clean, assured. No wobble, no bounce, no playful overshoot. The animation says "we are serious, and we are very good at this."
 
-**Timing:** Fast entries (200-350ms). Sharp ease-out (`cubic-bezier(0.16, 1, 0.3, 1)` or equivalent spring with high stiffness, low damping). Elements arrive at their destination and stop — no settling, no ringing.
+**Timing:** Fast entries (200-350ms). Sharp ease-out (`cubic-bezier(0.16, 1, 0.3, 1)` or an equivalent critically damped spring: high stiffness, enough damping that it never overshoots). Elements arrive at their destination and stop — no settling, no ringing.
 
 **Haptic pairing:** Light impact (`.light` at 0.6 intensity on iOS) at the moment the element reaches its final position. Not at the start of the animation — at the landing.
 
@@ -313,7 +313,7 @@ The default is always the highest-quality result. No exceptions. No unilateral d
 
 ### When Tradeoffs Arise
 
-Sometimes a legitimate tension exists. The best visual result requires a 200KB library on a page with a strict 100KB JS budget. The ideal animation needs WebGL but the target audience is 40% Safari 15 on older iPads. The perfect haptic sequence requires CHHapticEngine but the app's minimum deployment target is iOS 15.
+Sometimes a legitimate tension exists. The best visual result requires a 200KB library on a page with a strict 100KB JS budget. The ideal animation needs WebGL but the target audience is 40% Safari 15 on older iPads. The perfect haptic sequence requires CHHapticEngine but the app's minimum deployment target is iOS 12.
 
 When the agent identifies a legitimate tradeoff — not a preference, not a shortcut, a genuine engineering constraint — it enters **plan mode**.
 
@@ -369,46 +369,68 @@ The animation-studio plugin supports per-project brand configuration via `.claud
 
 ### File Format
 
+The schema is `brand-config-template.md` at the plugin root. A filled example:
+
 ```markdown
 ---
-# Motion tokens
-easing_default: "cubic-bezier(0.16, 1, 0.3, 1)"
-easing_enter: "cubic-bezier(0.16, 1, 0.3, 1)"
-easing_exit: "cubic-bezier(0.4, 0, 1, 1)"
-duration_fast: "200ms"
-duration_normal: "350ms"
-duration_slow: "600ms"
-spring_stiffness: 400
-spring_damping: 30
-spring_mass: 1
-haptic_intensity_base: 0.6
-color_primary: "#597794"
-color_canvas: "#0A0A0A"
+name: Project Motion Identity
+version: 1
+created: 2026-09-28
+platforms: [web, ios]
+
+aesthetic: "Military tactical minimalist. Pure black canvas, glass + hairlines."
+motion_personality: "Crisp, precise, restrained. Motion confirms intent; it never performs."
+
+speed:
+  enter: "200ms"
+  exit: "150ms"
+  transition: "250ms"
+  complex: "800ms"
+
+easing:
+  enter: "cubic-bezier(0.22, 1, 0.36, 1)"
+  exit: "cubic-bezier(0.22, 1, 0.36, 1)"
+  spring: { stiffness: 0, damping: 0 }   # 0/0 = springs not used
+
+celebration: "The result speaks. Milestones get one subtle pulse, then gone."
+haptics: "iOS: light impact on commit only. Web: none."
+
+colors:
+  background: "#000000"
+  surface: "rgba(18,18,20,0.58)"
+  accent: "#6F94B0"
+  text: "#EDEDED"
+  success: "#9DB582"
+  warning: "#C4A868"
+  error: "#B58289"
+
+# typography: and radii: blocks follow the same template
 ---
 
-# Brand Motion Direction
+## Emotional Arc
 
-## Character
+**Starting state:** Overwhelmed, behind, mistrustful of "tech."
+
+**Target state:** Quiet confidence. A hand back on the wheel.
+
+## Brand Direction
+
 Military tactical minimalist. Every motion is deliberate, precise, earned.
-
-## Constraints
 - No bouncy/playful animations
 - No emoji-style celebrations
 - No bright confetti or party effects
-- Celebration = restraint. A clean stamp, a subtle pulse, a beat of silence.
+- Celebration = restraint. A subtle pulse, a beat of silence.
 
-## Easing Philosophy
-Sharp ease-out entries (things arrive with purpose).
-Clean ease-in exits (things leave without lingering).
-Spring physics only where weight/physicality serves the interaction.
+One easing curve for entries and exits. No spring physics except
+drag-and-drop reorder, where the user's hand is moving the element.
 ```
 
 ### Precedence Rules
 
 1. **Brand motion config** (`.claude/animation-studio.local.md`) takes precedence over all other sources for motion-specific decisions: easing curves, durations, spring parameters, haptic intensity, celebration style.
-2. **Interface design system** (`.interface-design/system.md`) takes precedence for spatial decisions: spacing, sizing, color, typography, layout.
+2. **The project's visual design system** (for OPS: `ops-design-system/project/DESIGN.md`) takes precedence for spatial decisions: spacing, sizing, color, typography, layout.
 3. When they conflict on a motion decision, brand motion config wins.
-4. When they conflict on a spatial/visual decision, interface design system wins.
+4. When they conflict on a spatial/visual decision, the design system wins.
 5. When neither provides guidance, the animation-architect defaults in this document apply.
 
 ### Reading the Config
@@ -418,22 +440,17 @@ The YAML frontmatter contains machine-readable tokens. Use these directly in cod
 ```typescript
 // Web — apply brand tokens
 const MOTION = {
-  easing: { default: [0.16, 1, 0.3, 1], exit: [0.4, 0, 1, 1] },
-  duration: { fast: 0.2, normal: 0.35, slow: 0.6 },
-  spring: { stiffness: 400, damping: 30, mass: 1 },
+  easing: { enter: [0.22, 1, 0.36, 1], exit: [0.22, 1, 0.36, 1] },
+  duration: { enter: 0.2, exit: 0.15, transition: 0.25 },
+  spring: null, // stiffness 0 / damping 0 in the config = no springs
 };
 ```
 
 ```swift
 // iOS — apply brand tokens
 extension Animation {
-    static let brandSpring = Animation.spring(
-        response: 0.35,
-        dampingFraction: 0.75,
-        blendDuration: 0
-    )
-    static let brandEntry = Animation.easeOut(duration: 0.2)
-    static let brandExit = Animation.easeIn(duration: 0.2)
+    static let brandEntry = Animation.timingCurve(0.22, 1, 0.36, 1, duration: 0.2)
+    static let brandExit = Animation.timingCurve(0.22, 1, 0.36, 1, duration: 0.15)
 }
 ```
 
@@ -462,6 +479,9 @@ Is this a tutorial, demo, walkthrough, or interactive explainer?
 │
 Is this a hero section, landing page, or marketing surface?
 ├── Yes → animation-studio:marketing-hero
+│
+Is this photorealistic 3D (PBR materials, studio lighting, product renders)?
+├── Yes → animation-studio:realistic-3d (with web-animations for scene setup)
 │
 None of the above?
 └── Stay in animation-architect — provide framework-level guidance only

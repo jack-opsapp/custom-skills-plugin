@@ -13,8 +13,8 @@
  *   nodes={Array.from({ length: 80 }, (_, i) => ({ id: String(i) }))}
  *   connectionRadius={150}
  *   interactionStrength={0.6}
- *   nodeColor="#597794"
- *   connectionColor="#597794"
+ *   nodeColor="#6F94B0"
+ *   connectionColor="#6F94B0"
  *   className="absolute inset-0"
  * />
  * ```
@@ -50,9 +50,9 @@ export interface ConstellationFieldProps {
   connectionRadius?: number;
   /** Max opacity of connection lines (0-1). Default 0.25. */
   connectionOpacity?: number;
-  /** Connection line color. Default "#597794". */
+  /** Connection line color. Default "#6F94B0". */
   connectionColor?: string;
-  /** Default node color. Default "#597794". */
+  /** Default node color. Default "#6F94B0". */
   nodeColor?: string;
   /** Default node radius. Default 2.5. */
   nodeRadius?: number;
@@ -356,8 +356,8 @@ export function ConstellationField({
   nodes,
   connectionRadius = 150,
   connectionOpacity = 0.25,
-  connectionColor = "#597794",
-  nodeColor = "#597794",
+  connectionColor = "#6F94B0",
+  nodeColor = "#6F94B0",
   nodeRadius = 2.5,
   interactionRadius = 200,
   interactionStrength = 0.5,

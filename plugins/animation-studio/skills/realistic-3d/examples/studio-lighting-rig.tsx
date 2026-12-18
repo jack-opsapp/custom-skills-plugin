@@ -119,12 +119,13 @@ export function DramaticRig() {
         target={[0, 0, 0]}
       />
 
-      {/* ACCENT — small, colored, adds brand-tinted catch light
-          Uses OPS accent color as a subtle brand fingerprint in reflections */}
+      {/* ACCENT — small, colored, adds brand-tinted catch light.
+          Optional: drop it for brands that keep the accent for CTAs and
+          focus rings only (OPS does — no decorative accent) */}
       <Lightformer
         form="circle"
         intensity={1.5}
-        color="#597794" // OPS accent
+        color="#6F94B0" // brand accent (placeholder)
         scale={0.5}
         position={[-3, 1, 3]}
         target={[0, 0, 0]}

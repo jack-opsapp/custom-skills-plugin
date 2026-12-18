@@ -12,7 +12,7 @@
  * @example
  * ```tsx
  * <AmbientMeshGradient
- *   colors={["#0A0A0A", "#1a2a3a", "#0d1b2a", "#597794"]}
+ *   colors={["#0A0A0A", "#1a2a3a", "#0d1b2a", "#6F94B0"]}
  *   speed={0.4}
  *   grainOpacity={0.04}
  *   enableVignette

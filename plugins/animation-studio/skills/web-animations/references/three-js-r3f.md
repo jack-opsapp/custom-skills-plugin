@@ -109,7 +109,7 @@ interface FloatingBoxProps {
 }
 
 export function FloatingBox({
-  color = "#597794",
+  color = "#6F94B0",
   position = [0, 0, 0],
   speed = 1,
 }: FloatingBoxProps) {
@@ -171,7 +171,7 @@ import { Float, Text } from "@react-three/drei";
 >
   <mesh>
     <sphereGeometry args={[0.5, 32, 32]} />
-    <meshStandardMaterial color="#597794" />
+    <meshStandardMaterial color="#6F94B0" />
   </mesh>
 </Float>
 ```
@@ -305,7 +305,7 @@ interface WavePlaneProps {
 
 export function WavePlane({
   colorA = "#0A0A0A",
-  colorB = "#597794",
+  colorB = "#6F94B0",
 }: WavePlaneProps) {
   const materialRef = useRef<THREE.ShaderMaterial>(null);
 
@@ -368,10 +368,11 @@ export function PostProcessing() {
         modulationOffset={0.5}
       />
 
-      {/* Depth of field — blur based on distance from focus */}
+      {/* Depth of field — blur based on distance from focus.
+          World units since postprocessing 6.38 (older normalized 0-1 values blur everything) */}
       <DepthOfField
-        focusDistance={0.01}
-        focalLength={0.02}
+        focusDistance={5}   // camera-to-subject distance (Scene above puts the camera at z=5)
+        focusRange={2}      // depth kept sharp around the focus point (replaces focalLength)
         bokehScale={3}
       />
     </EffectComposer>
@@ -413,7 +414,7 @@ export function PhysicsScene() {
         >
           <mesh>
             <boxGeometry args={[0.4, 0.4, 0.4]} />
-            <meshStandardMaterial color="#597794" />
+            <meshStandardMaterial color="#6F94B0" />
           </mesh>
         </RigidBody>
       ))}
@@ -466,7 +467,7 @@ interface ParticleFieldProps {
 
 export function ParticleField({
   count = 1000,
-  color = "#597794",
+  color = "#6F94B0",
   size = 0.02,
   spread = 10,
 }: ParticleFieldProps) {
@@ -524,32 +525,22 @@ Three.js r171 shipped production-ready WebGPU support. As of 2026, WebGPU is ava
 "use client";
 
 import { Canvas } from "@react-three/fiber";
-import { useState, useEffect } from "react";
 
 export function AdaptiveCanvas({ children }: { children: React.ReactNode }) {
-  const [supportsWebGPU, setSupportsWebGPU] = useState(false);
-
-  useEffect(() => {
-    async function checkWebGPU() {
-      if ("gpu" in navigator) {
-        const adapter = await navigator.gpu?.requestAdapter();
-        setSupportsWebGPU(!!adapter);
-      }
-    }
-    checkWebGPU();
-  }, []);
-
   return (
     <Canvas
-      gl={(canvas) => {
-        if (supportsWebGPU) {
-          // Three.js r171+ WebGPURenderer — auto-fallback to WebGL2
-          // Import dynamically to avoid bundling unused renderer
-          const { WebGPURenderer } = require("three/webgpu");
-          return new WebGPURenderer({ canvas, antialias: true });
+      // R3F v9: the gl callback receives the default renderer props (canvas
+      // included), may be async, and runs once, when the canvas is created
+      gl={async (props) => {
+        const adapter = await navigator.gpu?.requestAdapter();
+        if (adapter) {
+          // Import dynamically to avoid bundling the WebGPU renderer for everyone
+          const { WebGPURenderer } = await import("three/webgpu");
+          const renderer = new WebGPURenderer(props as any);
+          await renderer.init(); // must finish before the first frame
+          return renderer;
         }
-        // Default WebGL2 renderer
-        return undefined; // Let R3F create default
+        return undefined; // not a renderer, so R3F builds its default WebGL2 renderer
       }}
       dpr={[1, 2]}
     >
@@ -627,7 +618,7 @@ interface R3FSceneConfig {
 }
 
 const defaults: Required<R3FSceneConfig> = {
-  accentColor: "#597794",
+  accentColor: "#6F94B0",
   backgroundColor: "#0A0A0A",
   ambientIntensity: 0.4,
   bloomIntensity: 0.5,

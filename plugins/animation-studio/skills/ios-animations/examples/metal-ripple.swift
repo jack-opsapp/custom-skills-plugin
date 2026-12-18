@@ -157,7 +157,7 @@ struct MetalRippleDemo: View {
 
     var body: some View {
         ZStack {
-            Color(red: 0.04, green: 0.04, blue: 0.04)
+            Color(red: 0, green: 0, blue: 0)
                 .ignoresSafeArea()
 
             VStack(spacing: 32) {
@@ -209,7 +209,7 @@ struct MetalRippleDemo: View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
                 Circle()
-                    .fill(Color(red: 0.35, green: 0.47, blue: 0.58))
+                    .fill(Color(red: 0.435, green: 0.580, blue: 0.690))
                     .frame(width: 36, height: 36)
 
                 VStack(alignment: .leading, spacing: 2) {
@@ -242,7 +242,7 @@ struct MetalRippleDemo: View {
                 LinearGradient(
                     colors: [
                         Color(red: 0.15, green: 0.25, blue: 0.35),
-                        Color(red: 0.35, green: 0.47, blue: 0.58),
+                        Color(red: 0.435, green: 0.580, blue: 0.690),
                         Color(red: 0.15, green: 0.25, blue: 0.35),
                     ],
                     startPoint: .topLeading,

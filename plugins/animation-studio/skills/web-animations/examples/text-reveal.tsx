@@ -67,7 +67,7 @@ export function TextReveal({
   play = false,
   staggerDelay = 0.03,
   speed = 1,
-  accentColor = "#597794",
+  accentColor = "#6F94B0",
   color,
   fontFamily,
   className = "",

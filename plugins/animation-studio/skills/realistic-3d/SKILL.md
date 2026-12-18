@@ -6,22 +6,18 @@ metadata:
   pathPatterns:
     - "**/phone-scene/**"
     - "**/phone-model*"
-    - "**/*scene*/*.tsx"
-    - "**/*model*/*.tsx"
     - "**/3d/**"
-    - "**/product-*/**"
-    - "**/*environment*"
-    - "**/*lighting*"
-    - "**/*material*"
   importPatterns:
     - "MeshPhysicalMaterial"
     - "MeshTransmissionMaterial"
     - "MeshReflectorMaterial"
+    - "meshPhysicalMaterial"
+    - "meshTransmissionMaterial"
+    - "meshReflectorMaterial"
     - "Lightformer"
     - "AccumulativeShadows"
     - "ContactShadows"
     - "Caustics"
-    - "Stage"
     - "EffectComposer"
     - "postprocessing"
     - "@react-three/postprocessing"
@@ -162,7 +158,7 @@ import { ToneMappingMode } from 'postprocessing'
 <Canvas gl={{ toneMapping: THREE.NoToneMapping }}>
   {/* ... scene ... */}
   <EffectComposer multisampling={8}>
-    <N8AO aoRadius={0.5} intensity={3} quality="High" />
+    <N8AO aoRadius={0.5} intensity={3} quality="high" />
     <Bloom intensity={0.3} luminanceThreshold={0.9} mipmapBlur />
     <ToneMapping mode={ToneMappingMode.NEUTRAL} />
     <Vignette offset={0.3} darkness={0.4} />

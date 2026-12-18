@@ -101,7 +101,7 @@ Values: `replace` (default — overwrites), `add` (combines additively), `accumu
 The `linear()` easing function accepts a list of output values at evenly spaced (or explicitly positioned) stops, enabling spring and bounce effects impossible with `cubic-bezier()`:
 
 ```css
-/* Spring easing — overshoots to ~1.05 then settles back to 1.0 */
+/* Spring easing — overshoots to ~1.16 then settles back to 1.0 */
 /* Physics: underdamped spring with damping ratio ~0.5, stiffness ~200 */
 .spring-enter {
   transition: transform 0.5s linear(
@@ -142,7 +142,7 @@ Generate `linear()` values using the [Linear Easing Generator](https://linear-ea
 
 ## 3. @starting-style — Entry Animations from display:none
 
-Baseline 2025 (Chrome 117+, Safari 17.5+, Firefox 129+). Enables CSS-only entry animations when an element transitions from `display: none` to visible.
+Baseline 2024 (Chrome 117+, Safari 17.5+, Firefox 129+). Enables CSS-only entry animations when an element transitions from `display: none` to visible.
 
 ### Complete Pattern: Dialog Entry
 
@@ -308,7 +308,7 @@ Ties animation progress to scroll position of a container:
   left: 0;
   width: 100%;
   height: 3px;
-  background: var(--accent-color, #597794);
+  background: var(--accent-color, #6F94B0);
   transform-origin: left;
   animation: scaleX linear both;
   animation-timeline: scroll(root block);
@@ -373,7 +373,7 @@ Ties animation progress to an element's visibility within its scroll container:
 
 ### Browser Support
 
-Baseline 2025: Chrome 115+, Edge 115+, Safari 26+, Firefox 110+. Fully cross-browser as of Safari 26 (2026).
+Not Baseline (MDN: limited availability). Chrome 115+, Edge 115+, Safari 26+. Firefox ships it in Nightly only, not in stable releases. Wrap it in `@supports (animation-timeline: scroll())` and treat it as progressive enhancement.
 
 ### Reduced Motion
 
@@ -526,7 +526,7 @@ CSS custom properties are the bridge between brand tokens and animation paramete
     1.159, 1.151 32%, 1.017 45.9%, 0.991, 0.977 55%,
     0.975 58.9%, 1.003 72.8%, 1.009 81.4%, 1
   );
-  --accent-color: #597794;
+  --accent-color: #6F94B0;
   --surface-color: #0A0A0A;
   --card-bg: #111111;
   --radius: 12px;

@@ -49,8 +49,8 @@ struct ParticleConfig {
     var spinRange: CGFloat = 1.0
 
     /// Base color of particles.
-    var color: UIColor = UIColor(red: 0.35, green: 0.47, blue: 0.58, alpha: 1.0)
-    // Brand accent #597794
+    var color: UIColor = UIColor(red: 0.435, green: 0.580, blue: 0.690, alpha: 1.0)
+    // Brand accent #6F94B0
 
     /// Color variance in each channel (0-1).
     var colorRange: (red: Float, green: Float, blue: Float) = (0.1, 0.1, 0.15)
@@ -312,7 +312,7 @@ struct ParticleEmitterDemo: View {
 
     var body: some View {
         ZStack {
-            Color(red: 0.04, green: 0.04, blue: 0.04)
+            Color(red: 0, green: 0, blue: 0)
                 .ignoresSafeArea()
 
             if !reduceMotion {
@@ -350,7 +350,7 @@ struct ParticleEmitterDemo: View {
                         .padding(.vertical, 14)
                         .background(
                             Capsule()
-                                .fill(Color(red: 0.35, green: 0.47, blue: 0.58))
+                                .fill(Color(red: 0.435, green: 0.580, blue: 0.690))
                         )
                 }
                 .sensoryFeedback(
@@ -359,7 +359,7 @@ struct ParticleEmitterDemo: View {
                 )
 
                 Toggle("Emitting", isOn: $isEmitting)
-                    .tint(Color(red: 0.35, green: 0.47, blue: 0.58))
+                    .tint(Color(red: 0.435, green: 0.580, blue: 0.690))
                     .padding(.horizontal, 40)
                     .sensoryFeedback(.selection, trigger: isEmitting)
 

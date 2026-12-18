@@ -11,7 +11,7 @@ Performance engineering is what makes the best tool shippable. Every technique i
 | Framework | Parse Time | Bundle Size (gzipped) | LCP Impact | Mitigation |
 |-----------|-----------|----------------------|------------|------------|
 | CSS | 0ms JS | 0KB JS | None | Already optimal |
-| Framer Motion 12 | ~2ms parse | ~15KB | Negligible if tree-shaken | Include in main bundle — small enough |
+| Framer Motion 12 | ~2ms parse | ~34KB (`m` + `LazyMotion`: ~4.6KB initial) | Low | Include in main bundle — small enough |
 | GSAP core | ~5ms parse | ~23KB | Low | Dynamic import if not above fold |
 | GSAP + ScrollTrigger | ~8ms parse | ~30KB | Low-Medium | Dynamic import, init on scroll |
 | GSAP + SplitText + ScrollTrigger | ~10ms parse | ~38KB | Medium | Dynamic import all plugins |
@@ -162,7 +162,7 @@ function deferAnimation(initFn: () => void) {
   if ("requestIdleCallback" in window) {
     requestIdleCallback(initFn, { timeout: 2000 }); // Max 2s wait
   } else {
-    // Safari fallback (requestIdleCallback landed in Safari 17.4 but may not be available on older targets)
+    // Safari fallback (stable Safari has no requestIdleCallback; Technology Preview only, behind a flag)
     setTimeout(initFn, 100);
   }
 }

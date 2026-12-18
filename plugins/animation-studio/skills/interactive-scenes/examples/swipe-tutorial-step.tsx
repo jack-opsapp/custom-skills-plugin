@@ -448,7 +448,7 @@ export default function SwipeTutorialStep({
               <div
                 style={{
                   fontSize: 10,
-                  fontFamily: '"Kosugi", sans-serif',
+                  fontFamily: '"JetBrains Mono", monospace',
                   textTransform: 'uppercase',
                   letterSpacing: '0.15em',
                   color: 'rgba(255, 255, 255, 0.4)',
@@ -478,7 +478,7 @@ export default function SwipeTutorialStep({
             <div
               style={{
                 fontSize: 13,
-                fontFamily: '"Kosugi", sans-serif',
+                fontFamily: '"Mohave", sans-serif',
                 lineHeight: 1.55,
                 color: 'rgba(255, 255, 255, 0.65)',
               }}
@@ -497,7 +497,7 @@ export default function SwipeTutorialStep({
                 style={{
                   marginTop: 12,
                   fontSize: 10,
-                  fontFamily: '"Kosugi", sans-serif',
+                  fontFamily: '"JetBrains Mono", monospace',
                   textTransform: 'uppercase',
                   letterSpacing: '0.15em',
                   color: 'rgba(255, 255, 255, 0.35)',

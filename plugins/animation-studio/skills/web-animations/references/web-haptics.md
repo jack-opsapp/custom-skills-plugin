@@ -2,25 +2,25 @@
 
 ## Overview
 
-Haptic feedback on the web is fragmented. Android has solid support via the Vibration API. iOS Safari has no official Vibration API support but allows haptics through a hidden checkbox hack (Safari 17.4+). This reference covers what's actually possible, what's a workaround, and how to feature-detect honestly.
+Haptic feedback on the web is fragmented. Chromium-based Android browsers support the Vibration API. iOS Safari has no official Vibration API support but allows haptics through a hidden checkbox hack (iOS 18+). This reference covers what's actually possible, what's a workaround, and how to feature-detect honestly.
 
 ---
 
-## Browser Support Matrix (Honest — March 2026)
+## Browser Support Matrix (Honest — September 2026)
 
 | Platform | API | Support | Notes |
 |----------|-----|---------|-------|
-| Android Chrome | `navigator.vibrate()` | Full | Works in all Android browsers |
-| Android Firefox | `navigator.vibrate()` | Full | |
+| Android Chrome | `navigator.vibrate()` | Full | Chromium browsers (Chrome, Edge). Needs a user gesture since Chrome 60 |
+| Android Firefox | `navigator.vibrate()` | None | Disabled since Firefox 79: returns `true`, never vibrates |
 | Android Samsung Internet | `navigator.vibrate()` | Full | |
-| iOS Safari 17.4+ | Hidden checkbox trick | Partial | Non-standard. Only one haptic pattern. See below. |
-| iOS Safari <17.4 | None | None | No haptic API of any kind |
+| iOS Safari 18+ | Hidden checkbox trick | Partial | Non-standard. Only one haptic pattern. See below. |
+| iOS Safari <18 | None | None | No haptic path (the switch control exists from 17.4 but plays no haptic) |
 | iOS Chrome/Firefox | None | None | All iOS browsers use WebKit — same as Safari |
 | Desktop Chrome | `navigator.vibrate()` | Returns true, no hardware | No physical vibration on laptops/desktops |
-| Desktop Firefox | `navigator.vibrate()` | Returns true, no hardware | Same |
+| Desktop Firefox | None | None | `navigator.vibrate` removed in Firefox 129 |
 | Desktop Safari | None | None | Not supported |
 
-**Bottom line:** ~60% of mobile users can receive haptics (Android). ~35% of mobile users (iOS 17.4+) can receive haptics via workaround. ~5% get nothing.
+**Bottom line:** ~60% of mobile users can receive haptics (Android). ~35% of mobile users (iOS 18+) can receive haptics via workaround. ~5% get nothing.
 
 ---
 
@@ -85,9 +85,9 @@ function haptic(pattern: HapticPattern): void {
 
 ---
 
-## 2. iOS Safari Haptic Trick (Safari 17.4+)
+## 2. iOS Safari Haptic Trick (iOS 18+)
 
-Safari 17.4 introduced `<input type="checkbox" switch>` — a toggle that triggers native iOS haptic feedback when toggled. By creating a hidden one and programmatically clicking its label, you can trigger haptics.
+Safari 17.4 introduced `<input type="checkbox" switch>`; Safari on iOS 18 added native haptic feedback when it toggles. By creating a hidden one and programmatically clicking its label, you can trigger haptics.
 
 ### How It Works
 
@@ -107,7 +107,7 @@ class iOSHaptics {
   constructor() {
     if (typeof document === "undefined") return;
 
-    /* Detect iOS Safari 17.4+ with switch support */
+    /* Detect iOS with switch support (the haptic itself needs iOS 18+) */
     this.isSupported = this.detectSupport();
     if (!this.isSupported) return;
 
@@ -120,13 +120,14 @@ class iOSHaptics {
       (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
     if (!isIOS) return false;
 
-    /* Test if the switch attribute is supported by creating a test input */
-    const testInput = document.createElement("input");
-    testInput.type = "checkbox";
-    /* The switch attribute is non-standard — Safari-only */
-    testInput.setAttribute("switch", "");
-    /* If the browser supports it, the attribute persists */
-    return testInput.hasAttribute("switch");
+    /* Engines with the switch control expose a reflected `switch` property on
+       HTMLInputElement. (setAttribute + hasAttribute proves nothing: any
+       attribute name round-trips in every browser.) Sources:
+       https://github.com/WebKit/WebKit/blob/main/Source/WebCore/html/HTMLInputElement.idl
+       https://github.com/whatwg/html/pull/9546 (proposal, not yet merged)
+       This detects the switch (Safari 17.4+), not its haptic (iOS 18+):
+       iOS 17.4–17.x passes but stays silent. */
+    return "switch" in HTMLInputElement.prototype;
   }
 
   private createElements(): void {
@@ -208,6 +209,7 @@ function sleep(ms: number): Promise<void> {
 - **Only one haptic type** — The checkbox toggle always produces the same light tap. No intensity control.
 - **Requires user gesture context** — The first trigger must be within a user gesture (tap, click). Subsequent triggers within the same event handler chain work.
 - **Non-standard** — This is a Safari implementation detail, not a web standard. It could change or break in future Safari versions.
+- **The haptic can't be detected** — `detectSupport()` finds the switch control, which iOS 17.4–17.x has without the haptic. Treat the switch path as best-effort.
 - **No pattern control** — Unlike `navigator.vibrate()` which accepts duration arrays, the iOS trick is binary: tap or no tap.
 
 ---

@@ -175,7 +175,7 @@ export default function ComparisonGauge({
   max: maxProp,
   size = 220,
   strokeWidth = 14,
-  actualColor = "#597794",
+  actualColor = "#B5B5B5",
   targetColor = "rgba(255,255,255,0.6)",
   trackColor = "rgba(255,255,255,0.06)",
   overTargetColor = "#22C55E",

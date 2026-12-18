@@ -27,7 +27,7 @@ export interface LiveMetricCardProps {
   suffix?: string;
   /** Sparkline data points (at least 2) */
   sparklineData?: number[];
-  /** Sparkline color (default: brand accent) */
+  /** Sparkline color as a 6-digit hex (default: neutral #B5B5B5; pass a semantic color when the trend carries meaning) */
   sparklineColor?: string;
   /** Card background */
   background?: string;
@@ -390,7 +390,7 @@ function useValueChangeFlash(value: number): React.CSSProperties {
 
   return {
     boxShadow: flashing
-      ? "inset 0 0 0 1px rgba(89, 119, 148, 0.25)"
+      ? "inset 0 0 0 1px rgba(255, 255, 255, 0.25)"
       : "inset 0 0 0 1px transparent",
     transition: flashing
       ? "box-shadow 100ms ease-out"
@@ -410,7 +410,7 @@ export default function LiveMetricCard({
   prefix = "",
   suffix = "",
   sparklineData,
-  sparklineColor = "#597794",
+  sparklineColor = "#B5B5B5",
   background = "rgba(255,255,255,0.03)",
   borderColor = "rgba(255,255,255,0.06)",
   width = 280,

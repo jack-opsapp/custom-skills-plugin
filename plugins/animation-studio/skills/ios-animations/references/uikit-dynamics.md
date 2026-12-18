@@ -340,7 +340,7 @@ struct PhysicsPlayground: UIViewRepresentable {
                 )
                 view.layer.cornerRadius = size / 2
                 view.backgroundColor = UIColor(
-                    red: 0.35, green: 0.47, blue: 0.58,
+                    red: 0.435, green: 0.580, blue: 0.690,
                     alpha: CGFloat.random(in: 0.5...1.0)
                 )
                 containerView.addSubview(view)

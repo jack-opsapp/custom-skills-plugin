@@ -17,15 +17,15 @@ Each tier represents a distinct level of capability. Higher tiers are not "bette
 | API | What It Does | Browser Support |
 |-----|-------------|-----------------|
 | `@starting-style` | Defines initial styles for elements entering the DOM — enables CSS-only enter animations for `display: none` → `display: block` | Chrome 117+, Safari 17.5+, Firefox 129+ |
-| `transition-behavior: allow-discrete` | Allows transitioning discrete properties like `display` and `visibility` | Chrome 117+, Safari 17.5+, Firefox 129+ |
+| `transition-behavior: allow-discrete` | Allows transitioning discrete properties like `display` and `visibility` | Chrome 117+, Safari 17.4+, Firefox 129+ |
 | `@property` | Registers custom properties with type, enabling smooth interpolation of gradients, colors, lengths | Chrome 85+, Safari 16.4+, Firefox 128+ |
 | `linear()` easing | Define arbitrary easing curves as a series of linear stops — replaces need for cubic-bezier for complex curves, enables spring-like easing | Chrome 113+, Safari 17.2+, Firefox 112+ |
-| `scroll-timeline` / `animation-timeline: scroll()` | Bind animation progress to scroll position — declarative scroll-driven animations with zero JS | Chrome 115+, Safari TP, Firefox 110+ (behind flag) |
-| `view-timeline` / `animation-timeline: view()` | Bind animation to an element's position within the scroll viewport — entrance/exit animations on scroll | Chrome 115+, Safari TP, Firefox 110+ (behind flag) |
-| `view-transition-name` / `::view-transition-*` | Browser-native shared element transitions between DOM states or pages | Chrome 111+, Safari 18+, Firefox (in development) |
+| `scroll-timeline` / `animation-timeline: scroll()` | Bind animation progress to scroll position — declarative scroll-driven animations with zero JS | Chrome 115+, Safari 26+, Firefox Nightly only |
+| `view-timeline` / `animation-timeline: view()` | Bind animation to an element's position within the scroll viewport — entrance/exit animations on scroll | Chrome 115+, Safari 26+, Firefox Nightly only |
+| `view-transition-name` / `::view-transition-*` | Browser-native shared element transitions between DOM states or pages | Chrome 111+, Safari 18+, Firefox 144+ (cross-page `@view-transition`: Chrome 126+, Safari 18.2+, no Firefox) |
 | `interpolate-size: allow-keywords` | Enables smooth transitions to/from `auto`, `min-content`, `max-content` for height/width | Chrome 129+, Safari (in development) |
 | `calc-size()` | Explicit size calculation including keyword sizes — `calc-size(auto, size + 20px)` | Chrome 129+ |
-| `anchor()` positioning | Position elements relative to anchors — enables tooltip/popover animations relative to triggers | Chrome 125+, Safari (in development) |
+| `anchor()` positioning | Position elements relative to anchors — enables tooltip/popover animations relative to triggers | Chrome 125+, Safari 26+, Firefox 147+ |
 
 **When it produces the best result:** When the animation is a direct response to a state change (hover on/off, class toggle, route change, scroll position) and does not require JavaScript-driven sequencing, spring physics, or layout animation. If CSS can do it, CSS should do it — zero runtime cost is unbeatable.
 
@@ -37,13 +37,13 @@ Each tier represents a distinct level of capability. Higher tiers are not "bette
 
 **What it excels at:** React component animations, layout animations (elements smoothly moving when siblings change), shared layout transitions (morphing between components), spring physics, gesture-driven animations (drag, hover, tap, pan), AnimatePresence (mount/unmount animations), scroll-linked motion values.
 
-**Bundle size:** ~15KB gzipped (core). Tree-shakeable — only pay for features used.
+**Bundle size:** ~34KB gzipped for the `motion` component, which can't tree-shake smaller. `m` + `LazyMotion` starts near 4.6KB and loads features on demand.
 
 **Key APIs:**
 
 | API | What It Does |
 |-----|-------------|
-| `motion.div` / `motion()` | Animated component wrapper — accepts `animate`, `initial`, `exit`, `whileHover`, `whileTap` props |
+| `motion.div` / `motion.create()` | Animated component wrapper — accepts `animate`, `initial`, `exit`, `whileHover`, `whileTap` props |
 | `AnimatePresence` | Tracks component mount/unmount, enables exit animations before DOM removal |
 | `layoutId` | Shared layout animation — elements with the same `layoutId` morph between positions when one mounts and the other unmounts |
 | `layout` prop | Enables automatic layout animation when an element's position/size changes due to sibling changes |
@@ -63,7 +63,7 @@ Each tier represents a distinct level of capability. Higher tiers are not "bette
 
 ---
 
-### Tier 3: GSAP 3.12+
+### Tier 3: GSAP 3.13+
 
 **What it excels at:** Complex timelines, scroll-driven narratives, text animation (SplitText), SVG morphing (MorphSVG), path following (MotionPath), FLIP animations, pin-and-scrub scroll effects, stagger orchestration, and any animation requiring precise timeline control across many elements.
 

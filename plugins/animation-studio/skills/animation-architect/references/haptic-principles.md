@@ -432,14 +432,14 @@ navigator.vibrate([]);
 |---------|---------|
 | Chrome (Android) | Full support |
 | Edge (Android) | Full support |
-| Firefox (Android) | Full support |
+| Firefox (Android) | **Not supported** — disabled since Firefox 79 (`vibrate()` returns `true`, nothing fires) |
 | Samsung Internet | Full support |
 | Safari (iOS) | **Not supported** — no vibration API on iOS Safari |
 | Chrome (iOS) | **Not supported** — all iOS browsers use WebKit |
 | Safari (macOS) | Not applicable |
 | Chrome (desktop) | Not applicable |
 
-**The honest truth about web haptics:** On iOS — which is a primary target for many web apps — `navigator.vibrate()` does not work at all. iOS Safari does not expose the Taptic Engine to web content. This means web haptics are Android-only. Design your web animations to be complete without haptics. Where haptics are available, they are a bonus enhancement.
+**The honest truth about web haptics:** On iOS — which is a primary target for many web apps — `navigator.vibrate()` does not work at all. The only iOS path is the single tap Safari 18+ plays when the user toggles an `<input type="checkbox" switch>` (see web-animations `references/web-haptics.md`). Patterned web haptics are Chromium-on-Android only. Design your web animations to be complete without haptics. Where haptics are available, they are a bonus enhancement.
 
 ### Web Haptic Patterns for Common Beats
 

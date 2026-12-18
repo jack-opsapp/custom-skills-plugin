@@ -46,7 +46,7 @@ export function MagneticButton({
   strength = 0.35,
   stiffness = 150,
   damping = 12,
-  accentColor = "#597794",
+  accentColor = "#6F94B0",
   className = "",
   onClick,
 }: MagneticButtonProps) {

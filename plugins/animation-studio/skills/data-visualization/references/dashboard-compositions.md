@@ -602,7 +602,7 @@ function useValueChangeFlash(value: number): React.CSSProperties {
 
   return {
     boxShadow: flashing
-      ? 'inset 0 0 0 1px rgba(89, 119, 148, 0.3)'
+      ? 'inset 0 0 0 1px rgba(255, 255, 255, 0.3)'
       : 'inset 0 0 0 1px transparent',
     transition: flashing
       ? 'box-shadow 100ms ease-out'
@@ -635,4 +635,4 @@ For dashboards with reduced motion:
 3. **Grid reflow:** Instant position change. No FLIP animation.
 4. **Loading skeletons:** Static (no pulse animation). Show a simple "Loading..." text instead.
 5. **Value change flash:** Instant appearance/disappearance of the highlight border. No fade transition.
-6. **Internal chart animations:** All charts render at their final state immediately (see charts-graphs.md reduced motion section).
+6. **Internal chart animations:** All charts render at their final state immediately (see the Reduced Motion section of the data-visualization SKILL.md).

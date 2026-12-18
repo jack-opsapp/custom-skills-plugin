@@ -326,7 +326,7 @@ export default function AppDemoMockup({
                     transform: 'translateX(-50%)',
                     whiteSpace: 'nowrap',
                     fontSize: 11,
-                    fontFamily: '"Kosugi", sans-serif',
+                    fontFamily: '"JetBrains Mono", monospace',
                     color: 'rgba(255, 255, 255, 0.8)',
                     textTransform: 'uppercase',
                     letterSpacing: '0.1em',

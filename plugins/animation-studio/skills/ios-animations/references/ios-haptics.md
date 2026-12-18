@@ -6,7 +6,9 @@ Every haptic API on iOS: UIFeedbackGenerator family, CHHapticEngine custom patte
 
 ## 1. UIFeedbackGenerator Family
 
-Three generators, each for a different class of haptic feedback. Available on iPhone 7+ (all devices with Taptic Engine).
+Three general-purpose generators, each for a different class of haptic feedback. Available on iPhone 7+ (all devices with Taptic Engine). iOS 17.5 added a fourth, `UICanvasFeedbackGenerator`, for drawing-canvas events (`alignmentOccurred(at:)`, `pathCompleted(at:)`).
+
+**Initializers (iOS 17.5+).** Apple now marks the view-less initializers — `UIImpactFeedbackGenerator(style:)` and the plain `init()` behind `UISelectionFeedbackGenerator()` / `UINotificationFeedbackGenerator()` — for deprecation in favor of `init(style:view:)` / `init(view:)`. They still compile without warnings (iOS 27 SDK: `API_TO_BE_DEPRECATED`), so the snippets below keep the short form; new UIKit code should attach the generator to its view and pass the touch point via `impactOccurred(intensity:at:)` / `notificationOccurred(_:at:)`. In SwiftUI, prefer `.sensoryFeedback` (section 4).
 
 ### UIImpactFeedbackGenerator
 
@@ -407,6 +409,14 @@ Declarative haptic pairing in SwiftUI. Fires when the trigger value changes.
 .sensoryFeedback(.stop, trigger: state)         // Activity ending
 .sensoryFeedback(.alignment, trigger: state)    // Snap/align
 .sensoryFeedback(.levelChange, trigger: state)  // Discrete level step
+
+// iOS 17.5+
+.sensoryFeedback(.pathComplete, trigger: state) // Drawn path completed
+
+// iOS 26+ — gate with `if #available(iOS 26, *)` on earlier targets
+.sensoryFeedback(.press(.button), trigger: state)   // Control touch-down (.button, .buttonIconOnly, .slider, .tab, .toggle)
+.sensoryFeedback(.release(.slider), trigger: state) // Control touch-up
+.sensoryFeedback(.selection(.on), trigger: state)   // Control value change (.on, .off, .minimum, .maximum)
 ```
 
 ### Conditional Firing
@@ -652,7 +662,8 @@ if ProcessInfo.processInfo.thermalState == .serious
 // CHHapticEngine requires iPhone 8 or later
 let supportsCustomHaptics = CHHapticEngine.capabilitiesForHardware().supportsHaptics
 
-// iPads: some models support haptics (iPad Pro with M-chip), most do not
+// iPads: no built-in haptics — Apple Pencil Pro and some trackpads can play haptics
+// on certain iPad models, and connected game controllers can (Apple HIG: Playing haptics)
 // iPod touch: no haptic support
 // Simulator: no haptic hardware (calls succeed but produce nothing)
 

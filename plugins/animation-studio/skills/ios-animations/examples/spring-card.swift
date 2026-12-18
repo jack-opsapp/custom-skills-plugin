@@ -156,8 +156,8 @@ struct SpringCard: View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
                 Circle()
-                    .fill(Color(red: 0.35, green: 0.47, blue: 0.58))
-                    // Brand accent #597794
+                    .fill(Color(red: 0.435, green: 0.580, blue: 0.690))
+                    // Brand accent #6F94B0
                     .frame(width: 40, height: 40)
 
                 VStack(alignment: .leading, spacing: 2) {
@@ -190,7 +190,7 @@ struct SpringCard: View {
                     .fill(
                         progress >= 1.0
                             ? Color.green
-                            : Color(red: 0.35, green: 0.47, blue: 0.58)
+                            : Color(red: 0.435, green: 0.580, blue: 0.690)
                     )
                     .frame(width: progress * 100, height: 4)
                     .animation(.easeOut(duration: 0.1), value: progress)
@@ -217,7 +217,7 @@ struct SpringCard: View {
 
 #Preview {
     ZStack {
-        Color(red: 0.04, green: 0.04, blue: 0.04)
+        Color(red: 0, green: 0, blue: 0)
             .ignoresSafeArea()
 
         SpringCard()

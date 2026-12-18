@@ -246,8 +246,8 @@ func createParticleEmitter(in bounds: CGRect) -> CAEmitterLayer {
     cell.scaleRange = 0.1           // ±0.1 scale variance
     cell.scaleSpeed = -0.03         // Shrink over lifetime
     cell.alphaSpeed = -0.3          // Fade over lifetime
-    cell.color = UIColor(red: 0.35, green: 0.47, blue: 0.58, alpha: 1.0).cgColor
-    // Brand accent #597794
+    cell.color = UIColor(red: 0.435, green: 0.580, blue: 0.690, alpha: 1.0).cgColor
+    // Brand accent #6F94B0
     cell.redRange = 0.1             // Color variance in red channel
     cell.greenRange = 0.1
     cell.blueRange = 0.1
@@ -322,7 +322,7 @@ func createCheckmarkDrawAnimation(in bounds: CGRect) -> (CAShapeLayer, CABasicAn
     path.addLine(to: CGPoint(x: inset.maxX, y: inset.minY))
 
     shapeLayer.path = path.cgPath
-    shapeLayer.strokeColor = UIColor(red: 0.35, green: 0.47, blue: 0.58, alpha: 1.0).cgColor
+    shapeLayer.strokeColor = UIColor(red: 0.435, green: 0.580, blue: 0.690, alpha: 1.0).cgColor
     shapeLayer.fillColor = UIColor.clear.cgColor
     shapeLayer.lineWidth = 3
     shapeLayer.lineCap = .round
@@ -359,7 +359,7 @@ func createLoadingDots(count: Int = 3, spacing: CGFloat = 16) -> CAReplicatorLay
     let dot = CALayer()
     dot.frame = CGRect(x: 0, y: 0, width: 8, height: 8)
     dot.cornerRadius = 4
-    dot.backgroundColor = UIColor(red: 0.35, green: 0.47, blue: 0.58, alpha: 1.0).cgColor
+    dot.backgroundColor = UIColor(red: 0.435, green: 0.580, blue: 0.690, alpha: 1.0).cgColor
 
     replicator.addSublayer(dot)
     replicator.instanceCount = count
@@ -450,7 +450,7 @@ class DisplayLinkAnimator {
         let elapsed = link.timestamp - startTime
 
         // IMPORTANT: Use delta time, not hardcoded frame duration
-        // On ProMotion displays, link fires at 120Hz
+        // On ProMotion displays the link can fire at up to 120Hz (iPhone: needs CADisableMinimumFrameDurationOnPhone)
         let dt = link.targetTimestamp - link.timestamp
         _ = dt  // Available for physics calculations
 
@@ -480,8 +480,8 @@ class DisplayLinkAnimator {
 
 ### ProMotion Notes
 
-- `CADisplayLink` automatically fires at the display's native refresh rate.
-- On ProMotion devices, this is up to 120Hz (8.3ms per frame).
+- `CADisplayLink` fires in sync with the display refresh; Core Animation decides the actual rate (it drops in Low Power Mode or when the device is hot).
+- On ProMotion devices this can reach 120Hz (8.3ms per frame). On iPhone, custom `CADisplayLink`/`CAAnimation` timing stays at 60Hz or below unless Info.plist sets `CADisableMinimumFrameDurationOnPhone` to `true`; iPad Pro doesn't need the key.
 - Use `link.targetTimestamp - link.timestamp` for delta time — never assume 1/60 or 1/120.
 - Set `link.preferredFrameRateRange` to control the range:
 
@@ -564,7 +564,7 @@ struct AnimatedCheckmark: UIViewRepresentable {
         view.backgroundColor = .clear
 
         let shape = CAShapeLayer()
-        shape.strokeColor = UIColor(red: 0.35, green: 0.47, blue: 0.58, alpha: 1.0).cgColor
+        shape.strokeColor = UIColor(red: 0.435, green: 0.580, blue: 0.690, alpha: 1.0).cgColor
         shape.fillColor = UIColor.clear.cgColor
         shape.lineWidth = 3
         shape.lineCap = .round

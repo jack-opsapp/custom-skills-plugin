@@ -478,7 +478,7 @@ export default function BranchingFlow({
               ? 0.2 + (1 - selProgress) * 0.2
               : 0.6;
 
-        ctx.font = (isSelected || isHovered) ? '600 13px "Kosugi", sans-serif' : '400 12px "Kosugi", sans-serif';
+        ctx.font = (isSelected || isHovered) ? '600 13px "JetBrains Mono", monospace' : '400 12px "JetBrains Mono", monospace';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'top';
         ctx.fillStyle = `rgba(255, 255, 255, ${labelAlpha})`;

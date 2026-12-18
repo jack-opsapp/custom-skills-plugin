@@ -174,7 +174,7 @@ struct RippleView: View {
     @ViewBuilder
     var content: some View {
         RoundedRectangle(cornerRadius: 16)
-            .fill(Color(red: 0.35, green: 0.47, blue: 0.58))
+            .fill(Color(red: 0.435, green: 0.580, blue: 0.690))
             .frame(height: 200)
     }
 }
@@ -249,7 +249,7 @@ half4 dissolve(float2 position, half4 color, float progress, float scale) {
     // Bright edge glow at the dissolve boundary
     float glow = smoothstep(progress - 0.08, progress, n) - smoothstep(progress, progress + 0.08, n);
 
-    half4 glowColor = half4(0.35, 0.47, 0.58, 1.0); // Brand accent
+    half4 glowColor = half4(0.435, 0.580, 0.690, 1.0); // Brand accent
     half4 result = mix(color, color + half4(glowColor.rgb * half(glow * 3.0), 0), half(glow));
     result.a *= half(edge);
 
@@ -549,7 +549,7 @@ struct GPUParticleView: View {
                     context.opacity = Double(lifeRatio)
                     context.fill(
                         Circle().path(in: rect),
-                        with: .color(Color(red: 0.35, green: 0.47, blue: 0.58))
+                        with: .color(Color(red: 0.435, green: 0.580, blue: 0.690))
                     )
                 }
             }
@@ -585,9 +585,9 @@ struct MetalView: UIViewRepresentable {
         let view = MTKView()
         view.device = MTLCreateSystemDefaultDevice()
         view.delegate = context.coordinator
-        view.preferredFramesPerSecond = 120  // ProMotion
+        view.preferredFramesPerSecond = 120  // ProMotion (iPhone also needs CADisableMinimumFrameDurationOnPhone = true in Info.plist)
         view.colorPixelFormat = .bgra8Unorm
-        view.clearColor = MTLClearColor(red: 0.04, green: 0.04, blue: 0.04, alpha: 1.0)
+        view.clearColor = MTLClearColor(red: 0, green: 0, blue: 0, alpha: 1.0)
         view.isOpaque = false
         return view
     }

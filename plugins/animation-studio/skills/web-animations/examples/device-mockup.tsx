@@ -43,7 +43,7 @@ interface DeviceMockupProps {
 export function DeviceMockup({
   width = 280,
   aspectRatio = 2.0,
-  accentColor = "#597794",
+  accentColor = "#6F94B0",
   frameColor = "#1A1A1A",
   screenColor = "#0A0A0A",
   maxRotation = 12,

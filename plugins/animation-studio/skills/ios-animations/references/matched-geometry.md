@@ -250,7 +250,7 @@ struct CustomTabBar: View {
                         .background {
                             if selectedTab == index {
                                 Capsule()
-                                    .fill(Color(red: 0.35, green: 0.47, blue: 0.58))
+                                    .fill(Color(red: 0.435, green: 0.580, blue: 0.690))
                                     .matchedGeometryEffect(id: "tab-indicator", in: tabNamespace)
                             }
                         }
@@ -507,7 +507,7 @@ struct DetailPage: View {
 
 | Aspect | matchedGeometryEffect | NavigationTransition.zoom |
 |--------|----------------------|--------------------------|
-| iOS requirement | iOS 15+ | iOS 18+ |
+| iOS requirement | iOS 14+ | iOS 18+ |
 | Use case | Any view transition | NavigationStack push/pop |
 | Manual state management | Yes (if/else toggle) | No (NavigationStack handles it) |
 | Overlay management | Manual (zIndex, ZStack) | Automatic |

@@ -357,7 +357,7 @@ export default function NetworkGraph({
   damping = 0.9,
   edgeLength = 120,
   defaultRadius = 10,
-  defaultNodeColor = "#597794",
+  defaultNodeColor = "#B5B5B5",
   defaultEdgeColor = "rgba(255,255,255,0.08)",
   backgroundColor = "transparent",
   labelColor = "rgba(255,255,255,0.8)",

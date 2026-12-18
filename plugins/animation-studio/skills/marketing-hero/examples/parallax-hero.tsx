@@ -20,7 +20,7 @@
  *   ctaHref="/signup"
  *   deviceImageSrc="/phone-mockup.png"
  *   backgroundImageSrc="/hero-bg.jpg"
- *   accentColor="#597794"
+ *   accentColor="#6F94B0"
  * />
  * ```
  *
@@ -58,7 +58,7 @@ export interface ParallaxHeroProps {
   deviceImageAlt?: string;
   /** Background image URL (deepest layer). */
   backgroundImageSrc?: string;
-  /** Accent color for CTA button and highlights. Default "#597794". */
+  /** Accent color for CTA button and highlights. Default "#6F94B0". */
   accentColor?: string;
   /** Total scrollable height as a multiplier of viewport height. Default 2. */
   scrollDepth?: number;
@@ -253,7 +253,7 @@ export function ParallaxHero({
   deviceImageSrc,
   deviceImageAlt = "Product preview",
   backgroundImageSrc,
-  accentColor = "#597794",
+  accentColor = "#6F94B0",
   scrollDepth = 2,
   className,
 }: ParallaxHeroProps) {

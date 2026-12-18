@@ -269,8 +269,8 @@ Shallow depth of field creates a photographic quality but can feel gimmicky. Use
 import { DepthOfField } from '@react-three/postprocessing';
 
 <DepthOfField
-  focusDistance={0}        // Focus at center
-  focalLength={0.02}       // Depth of field range
+  target={[0, 0, 0]}       // Focus at center (world point; postprocessing 6.38+ uses world units)
+  focusRange={2}           // Depth of field range, world units (replaces focalLength)
   bokehScale={2}           // Bokeh circle size
 />
 ```

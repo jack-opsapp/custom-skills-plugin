@@ -179,7 +179,7 @@ function RadialProgress({
   value,
   size = 120,
   strokeWidth = 8,
-  color = '#597794',
+  color = '#B5B5B5',
   trackColor = 'rgba(255,255,255,0.08)',
   showValue = true,
   label,

@@ -57,6 +57,8 @@ The notch/dynamic island can be a CSS pseudo-element positioned at the top cente
 
 ### SceneKit Patterns (iOS)
 
+> Apple deprecated SceneKit at WWDC25 (soft deprecation: existing apps keep working, maintenance mode, not recommended for new apps or significant updates). For new 3D work prefer RealityKit — `RealityView` requires iOS 18+, so iOS 17 targets gate it with `if #available(iOS 18, *)` or keep the SceneKit path below.
+
 For iOS, use a `SCNNode` hierarchy:
 
 ```

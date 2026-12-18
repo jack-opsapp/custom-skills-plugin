@@ -357,7 +357,7 @@ struct HapticSequenceDemo: View {
                 sequenceButton("Delete Confirm", .deleteConfirm)
             }
         }
-        .background(Color(red: 0.04, green: 0.04, blue: 0.04))
+        .background(Color(red: 0, green: 0, blue: 0))
         .preferredColorScheme(.dark)
         .onDisappear {
             player.shutdown()
@@ -383,7 +383,7 @@ struct HapticSequenceDemo: View {
 
                 Image(systemName: "waveform")
                     .font(.body)
-                    .foregroundStyle(Color(red: 0.35, green: 0.47, blue: 0.58))
+                    .foregroundStyle(Color(red: 0.435, green: 0.580, blue: 0.690))
             }
             .padding(.horizontal, 20)
             .padding(.vertical, 14)

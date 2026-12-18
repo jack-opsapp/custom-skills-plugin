@@ -234,8 +234,8 @@ struct BrandLoadingIndicator: View {
                 ZStack {
                     ForEach(0..<3, id: \.self) { index in
                         Circle()
-                            .fill(Color(red: 0.35, green: 0.47, blue: 0.58))
-                            // Brand accent #597794
+                            .fill(Color(red: 0.435, green: 0.580, blue: 0.690))
+                            // Brand accent #6F94B0
                             .frame(width: 8, height: 8)
                             .offset(y: -16)
                             .phaseAnimator(LoadingPhase.allCases) { content, phase in
@@ -506,7 +506,7 @@ struct SubmitButton: View {
                             .frame(width: reduceMotion ? 48 : phase.width, height: 48)
                             .background(
                                 RoundedRectangle(cornerRadius: reduceMotion ? 24 : phase.cornerRadius)
-                                    .fill(Color(red: 0.35, green: 0.47, blue: 0.58))
+                                    .fill(Color(red: 0.435, green: 0.580, blue: 0.690))
                             )
                     } animation: { phase in
                         switch phase {

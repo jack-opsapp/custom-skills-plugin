@@ -56,7 +56,7 @@ The ForcedChoiceFork pattern in detail: particle field physics with three distin
 | Technique | Web | iOS |
 |-----------|-----|-----|
 | Particle fields | Canvas 2D API | Core Animation + CAEmitterLayer |
-| 3D device mockups | CSS `perspective` + `transform-style: preserve-3d` | SceneKit SCNNode |
+| 3D device mockups | CSS `perspective` + `transform-style: preserve-3d` | SceneKit SCNNode (soft-deprecated since WWDC25; prefer RealityKit `RealityView`, iOS 18+, for new work) |
 | Spotlight cutouts | CSS `clip-path` / SVG mask | UIView mask + CAShapeLayer |
 | SVG path drawing | `stroke-dasharray` + `stroke-dashoffset` | CAShapeLayer `strokeEnd` |
 | Physics drag/toss | `requestAnimationFrame` + velocity tracking | UIDynamicAnimator / SwiftUI gesture |

@@ -104,8 +104,8 @@ Springs are the gold standard for iOS animation. They feel physical and respond 
 //   0.85-1.0 = smooth arrival (serious/tactical)
 // blendDuration: how to blend when interrupted. 0 = instant retarget.
 
-// Stiffness-based spring (when you need physics params)
-.spring(mass: 1, stiffness: 300, damping: 20)
+// Stiffness-based spring (when you need physics params) — Spring(mass:stiffness:damping:), iOS 17+
+.spring(Spring(mass: 1, stiffness: 300, damping: 20))
 // Higher stiffness = faster, more energetic
 // Higher damping = less oscillation
 // Higher mass = slower, heavier feel
@@ -146,11 +146,11 @@ struct BrandEntryAnimation: CustomAnimation {
         // Deceleration curve: 1 - (1 - t)^3
         let eased = 1.0 - pow(1.0 - progress, 3)
 
-        // Interpolate from start (stored in context) toward target
-        let start = context.environment.accessibilityReduceMotion
+        // `value` is the vector to animate towards: scale it by eased progress (0 → 1)
+        let current = context.environment.accessibilityReduceMotion
             ? value  // Skip to end if reduce motion
-            : value.scaled(by: 1.0 - eased)
-        return start
+            : value.scaled(by: eased)
+        return current
     }
 
     func shouldMerge<V: VectorArithmetic>(
@@ -366,17 +366,17 @@ struct AnimatedMeshBackground: View {
                     SIMD2<Float>(1.0, 1.0),
                 ],
                 colors: [
-                    Color(red: 0.04, green: 0.04, blue: 0.04), // #0A0A0A (brand canvas)
+                    Color(red: 0, green: 0, blue: 0), // #000000 (brand canvas)
                     Color(red: 0.15, green: 0.25, blue: 0.35),
-                    Color(red: 0.04, green: 0.04, blue: 0.04),
+                    Color(red: 0, green: 0, blue: 0),
 
                     Color(red: 0.12, green: 0.20, blue: 0.30),
-                    Color(red: 0.35, green: 0.47, blue: 0.58), // #597794 (brand accent)
+                    Color(red: 0.435, green: 0.580, blue: 0.690), // #6F94B0 (brand accent)
                     Color(red: 0.12, green: 0.20, blue: 0.30),
 
-                    Color(red: 0.04, green: 0.04, blue: 0.04),
+                    Color(red: 0, green: 0, blue: 0),
                     Color(red: 0.15, green: 0.25, blue: 0.35),
-                    Color(red: 0.04, green: 0.04, blue: 0.04),
+                    Color(red: 0, green: 0, blue: 0),
                 ],
                 smoothsColors: true
             )
@@ -390,9 +390,9 @@ struct MeshGradientFallback: View {
     var body: some View {
         LinearGradient(
             colors: [
-                Color(red: 0.04, green: 0.04, blue: 0.04),
+                Color(red: 0, green: 0, blue: 0),
                 Color(red: 0.20, green: 0.32, blue: 0.42),
-                Color(red: 0.04, green: 0.04, blue: 0.04),
+                Color(red: 0, green: 0, blue: 0),
             ],
             startPoint: .topLeading,
             endPoint: .bottomTrailing
@@ -422,10 +422,11 @@ struct ScrollParallax: View {
             LazyVStack(spacing: 0) {
                 ForEach(0..<20, id: \.self) { index in
                     GeometryReader { proxy in
-                        let minY = proxy.frame(in: .global).minY
-                        let screenHeight = UIScreen.main.bounds.height
-                        // 0 when at top of screen, 1 when at bottom
-                        let progress = min(max(minY / screenHeight, 0), 1)
+                        let minY = proxy.frame(in: .scrollView).minY
+                        // Viewport height from the enclosing ScrollView (UIScreen.main is deprecated in iOS 26)
+                        let viewportHeight = proxy.bounds(of: .scrollView)?.height ?? 1
+                        // 0 when at top of the viewport, 1 when at bottom
+                        let progress = min(max(minY / viewportHeight, 0), 1)
 
                         ItemCard(index: index)
                             .opacity(0.3 + progress * 0.7)
@@ -532,6 +533,8 @@ struct HapticExamples: View {
 | `.stop` | Deactivation feel | Process stopped |
 | `.alignment` | Precise snap | Item snapped to grid/guide |
 | `.levelChange` | Detent step | Discrete level changed |
+
+Newer types: `.pathComplete` (iOS 17.5+); `.press(_:)`, `.release(_:)`, `.selection(_:)` (iOS 26+ — control touch-down, touch-up, and value-change feedback; gate with `if #available(iOS 26, *)` on earlier targets).
 
 **Conditional firing:**
 ```swift

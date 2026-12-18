@@ -8,14 +8,14 @@ Three approaches to scroll-driven animation on the web. This reference compares 
 
 | Criterion | CSS `animation-timeline` | Motion `useScroll` | GSAP ScrollTrigger |
 |-----------|-------------------------|--------------------|--------------------|
-| **Bundle cost** | 0kb | ~27kb (Motion) | ~28kb (GSAP) + ~12kb (ScrollTrigger) |
-| **Thread** | Compositor (off-main-thread) | Main thread (WAAPI fallback in 12.35+) | Main thread |
+| **Bundle cost** | 0kb | ~34kb (Motion) | ~28kb (GSAP) + ~12kb (ScrollTrigger) |
+| **Thread** | Compositor (off-main-thread) | Compositor via native `ScrollTimeline` where supported (12.34+; element targets 12.35+), else main thread | Main thread |
 | **Choreography** | Simple — single element per animation | Moderate — useTransform chains | Complex — multi-element timelines |
 | **Pinning** | No | No (requires `position: sticky` workaround) | Yes — first-class `pin: true` |
 | **Scrubbing** | Yes — native | Yes — via motion values | Yes — `scrub: true/number` |
 | **Snapping** | No | No | Yes — `snap: { snapTo }` |
 | **Text splitting** | No | No | Yes — SplitText plugin |
-| **Browser support** | Chrome 115+, Safari 26+, FF 110+ | All (React requirement) | All (IE11+) |
+| **Browser support** | Chrome 115+, Safari 26+; Firefox Nightly only | All (React requirement) | All (IE11+) |
 | **React integration** | CSS modules/Tailwind only | Native — props/state driven | `useGSAP` hook, but DOM-centric |
 | **Reduced motion** | `@media` query | `useReducedMotion()` hook | `gsap.matchMedia()` |
 
@@ -351,7 +351,7 @@ interface PinnedNarrativeProps {
 
 export function PinnedNarrative({
   steps,
-  accentColor = "#597794",
+  accentColor = "#6F94B0",
 }: PinnedNarrativeProps) {
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -438,7 +438,7 @@ export function PinnedNarrative({
   left: 0;
   width: 100%;
   height: 3px;
-  background: var(--accent, #597794);
+  background: var(--accent, #6F94B0);
   transform-origin: left;
   animation: scaleX linear both;
   animation-timeline: scroll(root block);
@@ -455,7 +455,7 @@ export function PinnedNarrative({
 "use client";
 import { motion, useScroll, useSpring } from "motion/react";
 
-export function ScrollProgress({ color = "#597794" }: { color?: string }) {
+export function ScrollProgress({ color = "#6F94B0" }: { color?: string }) {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 400, damping: 40 });
 
@@ -473,7 +473,7 @@ export function ScrollProgress({ color = "#597794" }: { color?: string }) {
 "use client";
 import { useGSAP } from "@gsap/react";
 
-export function ScrollProgressGSAP({ color = "#597794" }: { color?: string }) {
+export function ScrollProgressGSAP({ color = "#6F94B0" }: { color?: string }) {
   useGSAP(async () => {
     const { gsap } = await import("gsap");
     const { ScrollTrigger } = await import("gsap/ScrollTrigger");

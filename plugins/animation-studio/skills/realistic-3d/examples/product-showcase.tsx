@@ -105,7 +105,7 @@ function PostProcessing() {
       {/* N8AO — screen-space ambient occlusion.
           Adds subtle shadows in creases and contact points.
           aoRadius 0.5 world units, intensity 3 for visible but not overdone. */}
-      <N8AO aoRadius={0.5} intensity={3} quality="High" halfRes={false} />
+      <N8AO aoRadius={0.5} intensity={3} quality="high" halfRes={false} />
 
       {/* Bloom — subtle glow on bright specular highlights.
           luminanceThreshold 0.9 ensures only the brightest reflections bloom.

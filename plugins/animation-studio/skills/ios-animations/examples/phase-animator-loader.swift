@@ -98,7 +98,7 @@ struct PhaseAnimatorLoader: View {
     private let dotSize: CGFloat = 8
 
     /// Brand accent color
-    private let accentColor = Color(red: 0.35, green: 0.47, blue: 0.58) // #597794
+    private let accentColor = Color(red: 0.435, green: 0.580, blue: 0.690) // #6F94B0
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -235,7 +235,7 @@ struct CompletionStamp: View {
     var body: some View {
         Image(systemName: "checkmark.circle.fill")
             .font(.system(size: 48))
-            .foregroundStyle(Color(red: 0.35, green: 0.47, blue: 0.58))
+            .foregroundStyle(Color(red: 0.435, green: 0.580, blue: 0.690))
             .phaseAnimator(
                 CompletionPhase.allCases,
                 trigger: triggerCount
@@ -278,7 +278,7 @@ struct CompletionStamp: View {
 
 #Preview("Loading Indicator") {
     ZStack {
-        Color(red: 0.04, green: 0.04, blue: 0.04)
+        Color(red: 0, green: 0, blue: 0)
             .ignoresSafeArea()
 
         VStack(spacing: 40) {

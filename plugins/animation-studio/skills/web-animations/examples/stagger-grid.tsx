@@ -61,7 +61,7 @@ export function StaggerGrid({
   staggerDuration = 0.6,
   itemDuration = 0.45,
   gap = "12px",
-  accentColor = "#597794",
+  accentColor = "#6F94B0",
   cellBackground = "#111111",
   cellRadius = "12px",
   className = "",

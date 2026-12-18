@@ -411,7 +411,7 @@ import { useRef, useEffect } from "react";
 export function WorkerCanvas({
   width = 800,
   height = 600,
-  color = "#597794",
+  color = "#6F94B0",
 }: {
   width?: number;
   height?: number;
@@ -649,7 +649,7 @@ interface DataStreamProps {
 
 export function DataStream({
   className,
-  particleColor = "#597794",
+  particleColor = "#6F94B0",
   backgroundColor = "#0A0A0A",
   particleCount = 200,
   speed = 1,
@@ -807,9 +807,9 @@ interface CanvasAnimationConfig {
 }
 
 const defaults: Required<CanvasAnimationConfig> = {
-  particleColor: "#597794",
+  particleColor: "#6F94B0",
   backgroundColor: "#0A0A0A",
-  trailColor: "#597794",
+  trailColor: "#6F94B0",
   particleCount: 200,
   speed: 1,
   gravity: 0,

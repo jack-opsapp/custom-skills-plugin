@@ -228,7 +228,7 @@ npx gltfjsx model.glb -S -T -t
 - Excellent metal/titanium/steel textures
 - Download: [polyhaven.com/textures](https://polyhaven.com/textures)
 
-### Quixel Megascans (Free with Unreal, paid otherwise)
+### Quixel Megascans (paid — sold on Fab under the Fab Standard License)
 
 - Photoscanned PBR materials at extreme resolution
 - Best for cinematic quality

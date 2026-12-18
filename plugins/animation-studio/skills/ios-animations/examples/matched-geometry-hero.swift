@@ -35,7 +35,7 @@ struct MatchedGeometryHeroDemo: View {
     var body: some View {
         ZStack {
             // Background
-            Color(red: 0.04, green: 0.04, blue: 0.04)
+            Color(red: 0, green: 0, blue: 0)
                 .ignoresSafeArea()
 
             // List layer

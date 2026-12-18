@@ -4,11 +4,11 @@ description: Web animation implementation — CSS, Framer Motion, GSAP, Three.js
 metadata:
   priority: 8
   pathPatterns:
-    - "**/*.tsx"
-    - "**/*.jsx"
     - "**/animations/**/*.ts"
+    - "**/animations/**/*.tsx"
     - "**/components/animated/**"
     - "**/effects/**/*.ts"
+    - "**/effects/**/*.tsx"
   importPatterns:
     - "framer-motion"
     - "gsap"
@@ -38,14 +38,15 @@ Production-grade web animation implementation across five capability tiers, from
 Pure CSS. Zero JavaScript. Best for: hover states, entry animations, page transitions, scroll-driven effects.
 - `@keyframes` with `animation-composition` for layered effects
 - `transition` with `linear()` easing for spring/bounce curves in pure CSS
-- `@starting-style` for entry animations from `display: none` (Baseline 2025)
+- `@starting-style` for entry animations from `display: none` (Baseline 2024)
 - `animation-timeline: scroll()` and `animation-timeline: view()` for scroll-driven effects
 - View Transition API (`document.startViewTransition` + `@view-transition` CSS at-rule) for SPA and MPA page transitions
 - Container queries for responsive animation parameters
 
-### Tier 2 — Motion for React (formerly Framer Motion)
+### Tier 2 — Framer Motion (Motion for React)
 React-native declarative animations. Best for: component mount/unmount, layout shifts, gesture responses, shared layout transitions.
-- Import from `motion/react` (v12.x+). Use `motion/react-client` for RSC compatibility.
+- Import from `framer-motion` (v12.x — the package OPS installs). Use `framer-motion/client` for RSC compatibility.
+- `motion/react` / `motion/react-client` are the upstream names for the same API in projects that install the `motion` package. Code samples here use them; in a `framer-motion` project change only the import path. Never add `motion` alongside `framer-motion`.
 - `motion` components, `AnimatePresence`, `LayoutGroup`
 - `useScroll` + `useTransform` + `useSpring` for scroll-linked physics
 - `useMotionValue` for imperative spring-physics interactions (magnetic buttons, cursor followers)
@@ -98,8 +99,8 @@ Every animation must respect `prefers-reduced-motion: reduce`. Patterns:
 Never hardcode colors, font families, or timing values. Accept them as props:
 ```tsx
 interface AnimationConfig {
-  accentColor?: string;     // e.g. "#597794"
-  backgroundColor?: string; // e.g. "#0A0A0A"
+  accentColor?: string;     // e.g. "#6F94B0"
+  backgroundColor?: string; // e.g. "#000000"
   fontFamily?: string;      // e.g. "Mohave, sans-serif"
   duration?: number;        // base duration in seconds
 }
@@ -122,8 +123,8 @@ Every non-obvious formula (spring constants, damping ratios, easing curves, forc
 
 ### Web Haptics
 Haptic feedback on web is limited but useful where available:
-- Android: `navigator.vibrate()` — well-supported
-- iOS Safari: Hidden `<input type="checkbox" switch>` + label click hack (Safari 17.4+)
+- Android (Chrome, Edge, Samsung Internet): `navigator.vibrate()`. Firefox for Android accepts the call but never vibrates.
+- iOS Safari: Hidden `<input type="checkbox" switch>` + label click hack (iOS 18+; the switch shipped in Safari 17.4, its haptic in iOS 18)
 - Always feature-detect. Never assume availability. Haptics are enhancement, never requirement.
 
 ## Reference File Index

@@ -38,7 +38,7 @@ interface ProcessExplainerProps {
   connectionStyle?: 'straight' | 'curved';
   /** Step that should be highlighted as active */
   activeStepId?: string;
-  /** Accent color as CSS color string (default: 'rgba(89, 119, 148, 1)') */
+  /** Accent color as a 6-digit hex string; hex alpha is appended for tints (default: '#6F94B0') */
   accentColor?: string;
   /** Whether to animate on scroll or show all immediately (default: true) */
   animateOnScroll?: boolean;
@@ -224,7 +224,7 @@ function StepNode({
         ) : (
           <span
             style={{
-              fontFamily: '"Mohave", sans-serif',
+              fontFamily: '"JetBrains Mono", monospace',
               fontSize: 14,
               fontWeight: 600,
               color: isActive || isComplete ? accentColor : 'rgba(255, 255, 255, 0.3)',
@@ -268,7 +268,7 @@ function StepNode({
         </div>
         <div
           style={{
-            fontFamily: '"Kosugi", sans-serif',
+            fontFamily: '"Mohave", sans-serif',
             fontSize: 13,
             lineHeight: 1.55,
             color: isActive ? 'rgba(255, 255, 255, 0.65)' : 'rgba(255, 255, 255, 0.35)',
@@ -291,7 +291,7 @@ export default function ProcessExplainer({
   layout = 'vertical',
   connectionStyle = 'curved',
   activeStepId,
-  accentColor = 'rgba(89, 119, 148, 1)',
+  accentColor = '#6F94B0',
   animateOnScroll = true,
   threshold = 0.3,
   staggerDelay = 150,

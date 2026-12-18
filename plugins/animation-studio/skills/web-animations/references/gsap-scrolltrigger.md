@@ -1,4 +1,4 @@
-# GSAP 3.12+ & ScrollTrigger Reference
+# GSAP 3.13+ & ScrollTrigger Reference
 
 ## When This Produces the Best Result
 
@@ -235,7 +235,7 @@ const split = SplitText.create(".hero-heading", {
   type: "chars, words, lines",
   autoSplit: true,      // Re-splits on resize and font load
   mask: "lines",        // Wraps each line in overflow:hidden for reveal effects
-  aria: true,           // Adds aria-label to parent, aria-hidden to fragments
+  aria: "auto",         // Default. Adds aria-label to parent, aria-hidden to fragments
   onSplit: () => {
     // Callback after every split (including re-splits on resize)
     // Re-run animations here if needed
@@ -259,7 +259,7 @@ gsap.from(split.chars, {
 | `autoSplit` | Automatically re-splits when container resizes or fonts load |
 | `mask: "lines"` | Wraps lines in `overflow: hidden` containers for clean clip-reveal |
 | `deepSlice` | Handles `<a>`, `<strong>`, `<em>` spanning multiple lines without vertical stretch |
-| `aria: true` | Screen reader accessible — `aria-label` on parent, `aria-hidden` on fragments |
+| `aria: "auto"` (default) | Screen reader accessible — `aria-label` on parent, `aria-hidden` on fragments. Also `"hidden"` / `"none"` |
 | `onSplit` | Callback on every split (initial + resize re-splits) |
 | `tag` | Custom wrapper tag (default: `div` for lines, `span` for words/chars) |
 
@@ -403,7 +403,7 @@ interface ScrollNarrativeProps {
 
 export function ScrollNarrative({
   steps,
-  accentColor = "#597794",
+  accentColor = "#6F94B0",
   pinDuration = 3000,
 }: ScrollNarrativeProps) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -520,7 +520,7 @@ interface GSAPAnimationConfig {
 }
 
 const defaults: Required<GSAPAnimationConfig> = {
-  accentColor: "#597794",
+  accentColor: "#6F94B0",
   backgroundColor: "#0A0A0A",
   duration: 0.7,
   ease: "power3.out",

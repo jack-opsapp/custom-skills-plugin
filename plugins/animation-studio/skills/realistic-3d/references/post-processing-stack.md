@@ -58,7 +58,7 @@ import { N8AO } from '@react-three/postprocessing'
   distanceFalloff={1.0}       // how fast AO fades with distance
   intensity={3}               // pow(ao, intensity) — higher = darker shadows
   color={new THREE.Color(0, 0, 0)}  // AO tint (black = natural)
-  quality="High"              // Performance | Low | Medium | High | Ultra
+  quality="high"              // performance | low | medium | high | ultra
   halfRes={false}             // true = 2-4x faster, slight quality loss
   screenSpaceRadius={false}   // true = pixels instead of world units
   depthAwareUpsampling={true} // sharper AO edges
@@ -75,7 +75,7 @@ import { N8AO } from '@react-three/postprocessing'
 | High | 64 | 8 | 6 | High |
 | Ultra | 64 | 16 | 6 | Highest |
 
-**Guideline:** `High` for hero product shots, `Medium` for interactive scenes, `Performance` for mobile.
+**Guideline:** `"high"` for hero product shots, `"medium"` for interactive scenes, `"performance"` for mobile. The `quality` prop takes these lowercase values.
 
 ### Bloom
 
@@ -167,11 +167,13 @@ Simulates camera focus — sharp subject, blurred background.
 import { DepthOfField } from '@react-three/postprocessing'
 
 <DepthOfField
-  focusDistance={0.02}       // normalized [0, 1]: 0=near, 1=far
-  focalLength={0.02}        // lens focal length [0, 1]
+  target={[0, 0, 0]}         // world point kept in focus (or focusDistance, in world units)
+  focusRange={2}             // world-unit depth kept sharp (replaces focalLength)
   bokehScale={2}             // bokeh disc size
 />
 ```
+
+Since postprocessing 6.38, `focusDistance` and `focusRange` are world units. Old normalized 0–1 values now put the focus plane at the lens and blur the whole frame.
 
 **When to use:** Dramatic product shots with shallow depth of field. Not appropriate for interactive scenes where the user rotates the camera (focus point would change).
 
@@ -210,7 +212,7 @@ For product shots embedded in web pages:
 <Canvas gl={{ toneMapping: THREE.NoToneMapping }}>
   {/* ... scene ... */}
   <EffectComposer multisampling={8}>
-    <N8AO aoRadius={0.5} intensity={3} quality="High" />
+    <N8AO aoRadius={0.5} intensity={3} quality="high" />
     <Bloom intensity={0.3} luminanceThreshold={0.9} mipmapBlur />
     <ToneMapping mode={ToneMappingMode.NEUTRAL} />
     <Vignette offset={0.3} darkness={0.4} />
@@ -226,8 +228,8 @@ For standalone 3D hero sections:
 <Canvas gl={{ toneMapping: THREE.NoToneMapping }}>
   {/* ... scene ... */}
   <EffectComposer multisampling={8}>
-    <N8AO aoRadius={0.8} intensity={5} quality="High" />
-    <DepthOfField focusDistance={0.02} focalLength={0.03} bokehScale={3} />
+    <N8AO aoRadius={0.8} intensity={5} quality="high" />
+    <DepthOfField target={[0, 0, 0]} focusRange={2} bokehScale={3} />
     <Bloom intensity={0.5} luminanceThreshold={0.8} mipmapBlur />
     <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
     <ChromaticAberration offset={[0.0005, 0.0005]} />
@@ -246,7 +248,7 @@ For interactive scenes on mobile:
   {/* ... scene ... */}
   {/* If any post-processing needed: */}
   <EffectComposer multisampling={0} resolutionScale={0.5}>
-    <N8AO aoRadius={0.5} intensity={2} quality="Performance" halfRes />
+    <N8AO aoRadius={0.5} intensity={2} quality="performance" halfRes />
     <Bloom intensity={0.2} luminanceThreshold={0.95} mipmapBlur />
   </EffectComposer>
 </Canvas>
